@@ -17,7 +17,7 @@ npm run preview  # serve o dist/
 ## Onde mexer
 - `src/data/perfil.ts`: nome, textos do topo, serviços, experiência, stack, e-mail e links. A foto também entra aqui (`FOTO`).
 - `src/content/cases/`: um arquivo Markdown por case, com as imagens numa pasta de mesmo nome.
-- `src/components/Logo.astro` e `public/favicon.svg`: logo (monograma VT).
+- `src/components/Logo.astro` e `public/favicon.svg`: logo (chaves com o v).
 - `src/pages/index.astro`: a página e os estilos das seções. `src/styles/global.css`: cores e estilos gerais (modo claro e escuro).
 
 ## Como acrescentar um case

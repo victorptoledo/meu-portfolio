@@ -7,6 +7,7 @@
   --destaque: #2b4acb;
   --destaque-texto: #2b4acb;
   --destaque-fundo: #eef1fc;
+  --logo-borda: #161a22;
   --raio: 14px;
   --largura: 1080px;
   color-scheme: light dark;
@@ -22,6 +23,7 @@
     --destaque: #3d5ce0;
     --destaque-texto: #94a8ff;
     --destaque-fundo: #1c2340;
+    --logo-borda: #3a4050;
   }
 }
 
