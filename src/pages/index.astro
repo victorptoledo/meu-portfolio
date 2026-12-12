@@ -1,0 +1,575 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import {
+  NOME,
+  CARGO,
+  STACK_CURTA,
+  EMAIL,
+  LINKEDIN,
+  GITHUB,
+  FOTO,
+  APRESENTACAO,
+  DESTAQUES,
+  ENTREGAS,
+  TRAJETORIA,
+  STACK,
+} from '../data/perfil';
+
+const cases = (await getCollection('cases', ({ data }) => !data.rascunho)).sort(
+  (a, b) => a.data.ordem - b.data.ordem || b.data.ano - a.data.ano,
+);
+const casesRenderizados = await Promise.all(
+  cases.map(async (c) => ({ ...c, Conteudo: (await render(c)).Content })),
+);
+---
+
+<Base>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="container topo-linha">
+      <a class="marca" href="#inicio" aria-label={`${NOME}, início`}>
+        <Logo tamanho={34} />
+        <span>{NOME}</span>
+      </a>
+      <nav aria-label="Seções">
+        <a href="#servicos">Serviços</a>
+        <a href="#cases">Cases</a>
+        <a href="#contato" class="nav-contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section id="inicio" class="hero">
+      <div class="container hero-grade">
+        <div>
+          <p class="rotulo">{CARGO} · {STACK_CURTA}</p>
+          <h1>Sites, APIs e sistemas web feitos para funcionar bem e durar.</h1>
+          <p class="hero-texto">{APRESENTACAO}</p>
+          <div class="hero-botoes">
+            <a class="botao botao-primario" href="#cases">Ver projetos</a>
+            <a class="botao botao-secundario" href="#contato">Falar comigo</a>
+          </div>
+        </div>
+        <div class="retrato">
+          {
+            FOTO ? (
+              <Picture
+                src={FOTO}
+                alt={`Foto de ${NOME}`}
+                formats={['avif', 'webp']}
+                widths={[280, 420, 560]}
+                sizes="280px"
+                loading="eager"
+              />
+            ) : (
+              <Logo tamanho={180} class="retrato-logo" />
+            )
+          }
+        </div>
+      </div>
+      <div class="container">
+        <ul class="destaques">
+          {
+            DESTAQUES.map((d) => (
+              <li>
+                <strong>{d.valor}</strong>
+                <span>{d.rotulo}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <p class="rotulo">O que eu entrego</p>
+        <h2 class="secao-titulo">Do layout ao banco de dados, com uma pessoa só cuidando do todo.</h2>
+        <div class="cartoes">
+          {
+            ENTREGAS.map((e) => (
+              <article class="cartao">
+                <h3>{e.titulo}</h3>
+                <p>{e.texto}</p>
+                <ul class="tags">
+                  {e.tags.map((t) => (
+                    <li>{t}</li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+        <div class="experiencia">
+          <div>
+            <h3>Experiência</h3>
+            <ul class="trajetoria">
+              {TRAJETORIA.map((t) => <li>{t}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Stack</h3>
+            <ul class="tags">
+              {STACK.map((t) => <li>{t}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="container">
+        <p class="rotulo">Cases</p>
+        <h2 class="secao-titulo">Projetos entregues</h2>
+        {
+          casesRenderizados.map(({ id, data, Conteudo }) => (
+            <article class="case" id={`case-${id}`}>
+              <div class="case-cabecalho">
+                <div>
+                  <p class="case-cliente">
+                    {data.cliente} · {data.ano}
+                  </p>
+                  <h3>{data.titulo}</h3>
+                  <p class="case-resumo">{data.resumo}</p>
+                  <ul class="tags">
+                    {data.stack.map((t) => (
+                      <li>{t}</li>
+                    ))}
+                  </ul>
+                  {data.link && (
+                    <a class="botao botao-secundario case-link" href={data.link} target="_blank" rel="noopener">
+                      Ver o site no ar ↗
+                    </a>
+                  )}
+                </div>
+                {data.numeros.length > 0 && (
+                  <div class="case-numeros-bloco">
+                    <ul class="case-numeros">
+                      {data.numeros.map((n) => (
+                        <li>
+                          <strong>{n.valor}</strong>
+                          <span>{n.rotulo}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {data.fonteNumeros && <p class="case-fonte">{data.fonteNumeros}</p>}
+                  </div>
+                )}
+              </div>
+              <div class="case-imagens">
+                <figure class="tela-desktop">
+                  <Picture
+                    src={data.imagens.desktop}
+                    alt={`${data.imagens.alt}, no computador`}
+                    formats={['avif', 'webp']}
+                    widths={[640, 960, 1440]}
+                    sizes="(min-width: 1080px) 760px, 100vw"
+                  />
+                </figure>
+                {data.imagens.mobile && (
+                  <figure class="tela-mobile">
+                    <Picture
+                      src={data.imagens.mobile}
+                      alt={`${data.imagens.alt}, no celular`}
+                      formats={['avif', 'webp']}
+                      widths={[240, 360, 480]}
+                      sizes="240px"
+                    />
+                  </figure>
+                )}
+              </div>
+              <div class="case-texto">
+                <Conteudo />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="contato" class="contato">
+      <div class="container">
+        <p class="rotulo">Contato</p>
+        <h2 class="secao-titulo">Tem um projeto em mente? Me conte.</h2>
+        <p class="contato-texto">
+          Respondo por e-mail ou pelo LinkedIn. Diga o que precisa e o prazo, e eu volto com perguntas ou uma proposta.
+        </p>
+        <div class="contato-links">
+          <a class="botao botao-primario" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <a class="botao botao-secundario" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="botao botao-secundario" href={GITHUB} target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>© {new Date().getFullYear()} {NOME}. Site feito em Astro, código aberto no <a href={`${GITHUB}/meu-portfolio`}>GitHub</a>.</p>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .topo {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: color-mix(in srgb, var(--fundo) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borda);
+  }
+  .topo-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 700;
+    color: var(--texto);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  nav a {
+    color: var(--texto-suave);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  nav a:hover {
+    color: var(--texto);
+  }
+  .nav-contato {
+    color: var(--destaque-texto) !important;
+  }
+  @media (max-width: 520px) {
+    .marca span {
+      display: none;
+    }
+  }
+
+  .hero {
+    padding-block: 5rem 3.5rem;
+  }
+  .hero-grade {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 5vw, 3.3rem);
+    letter-spacing: -0.03em;
+    max-width: 17ch;
+  }
+  .hero-texto {
+    color: var(--texto-suave);
+    font-size: 1.15rem;
+    max-width: 56ch;
+    margin: 1.25rem 0 2rem;
+  }
+  .hero-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .retrato {
+    width: 280px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: var(--destaque-fundo);
+    border: 1px solid var(--borda);
+  }
+  .retrato :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .retrato :global(.retrato-logo) {
+    width: 46%;
+    height: auto;
+    border-radius: 22%;
+    box-shadow: 0 20px 40px -18px rgb(43 74 203 / 0.6);
+  }
+  @media (max-width: 800px) {
+    .hero {
+      padding-top: 3rem;
+    }
+    .hero-grade {
+      grid-template-columns: 1fr;
+    }
+    .retrato {
+      order: -1;
+      width: 120px;
+    }
+  }
+
+  .destaques {
+    list-style: none;
+    padding: 0;
+    margin: 3.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .destaques li {
+    padding: 1.1rem 1.25rem;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    display: flex;
+    flex-direction: column;
+  }
+  .destaques strong {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+  .destaques span {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+  }
+  @media (max-width: 700px) {
+    .destaques {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .cartao {
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .cartao h3 {
+    font-size: 1.2rem;
+  }
+  .cartao p {
+    margin: 0;
+    color: var(--texto-suave);
+    flex: 1;
+  }
+
+  .experiencia {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+  .experiencia h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.9rem;
+  }
+  .trajetoria {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--texto-suave);
+  }
+  .trajetoria li + li {
+    margin-top: 0.4rem;
+  }
+  @media (max-width: 800px) {
+    .experiencia {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .case {
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: calc(var(--raio) + 6px);
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  .case + .case {
+    margin-top: 2rem;
+  }
+  .case-cabecalho {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+  }
+  .case-cliente {
+    margin: 0 0 0.4rem;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+  }
+  .case h3 {
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+  }
+  .case-resumo {
+    color: var(--texto-suave);
+    max-width: 62ch;
+    margin: 0.75rem 0 1.25rem;
+  }
+  .case-link {
+    margin-top: 1.5rem;
+  }
+  .case-numeros {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .case-numeros li {
+    background: var(--destaque-fundo);
+    border-radius: var(--raio);
+    padding: 0.9rem 1.2rem;
+    min-width: 170px;
+    display: flex;
+    flex-direction: column;
+  }
+  .case-numeros strong {
+    font-size: 1.6rem;
+    color: var(--destaque-texto);
+    letter-spacing: -0.02em;
+  }
+  .case-numeros span {
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+  }
+  .case-fonte {
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+    max-width: 200px;
+    margin: 0.6rem 0 0;
+  }
+  @media (max-width: 800px) {
+    .case-cabecalho {
+      grid-template-columns: 1fr;
+    }
+    .case-numeros {
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      grid-auto-flow: column;
+    }
+    .case-numeros li {
+      min-width: 0;
+      padding: 0.75rem 0.85rem;
+    }
+    .case-numeros strong {
+      font-size: 1.3rem;
+    }
+    .case-numeros span {
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+    .case-fonte {
+      max-width: none;
+    }
+  }
+
+  .case-imagens {
+    position: relative;
+    margin: 2.5rem 0;
+    padding-right: 140px;
+  }
+  .case-imagens figure {
+    margin: 0;
+  }
+  .tela-desktop :global(img) {
+    border-radius: 10px;
+    border: 1px solid var(--borda);
+    box-shadow: 0 24px 50px -30px rgb(0 0 0 / 0.45);
+  }
+  .tela-mobile {
+    position: absolute;
+    right: 0;
+    bottom: -1.5rem;
+    width: 220px;
+  }
+  .tela-mobile :global(img) {
+    border-radius: 22px;
+    border: 6px solid var(--texto);
+    box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.5);
+  }
+  @media (max-width: 700px) {
+    .case-imagens {
+      padding-right: 0;
+    }
+    .tela-mobile {
+      position: static;
+      width: 60%;
+      margin: 1.25rem auto 0 !important;
+    }
+  }
+
+  .case-texto {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 2.5rem;
+    margin-top: 3.5rem;
+  }
+  .case-texto :global(h2) {
+    font-size: 1.15rem;
+    margin: 1.5rem 0 0.5rem;
+    grid-column: 1 / -1;
+  }
+  .case-texto :global(p),
+  .case-texto :global(ul) {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--texto-suave);
+    max-width: 75ch;
+  }
+  .case-texto :global(li + li) {
+    margin-top: 0.5rem;
+  }
+  .case-texto :global(strong) {
+    color: var(--texto);
+  }
+  .case-texto :global(code) {
+    font-size: 0.9em;
+  }
+
+  .contato {
+    text-align: center;
+  }
+  .contato .secao-titulo {
+    margin-bottom: 1rem;
+  }
+  .contato-texto {
+    color: var(--texto-suave);
+    max-width: 52ch;
+    margin: 0 auto 2rem;
+  }
+  .contato-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .rodape {
+    border-top: 1px solid var(--borda);
+    padding-block: 2rem;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+  }
+  .rodape p {
+    margin: 0;
+  }
+</style>
