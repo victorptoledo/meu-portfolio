@@ -1,15 +1,13 @@
 ---
-titulo: Site novo da Nat Psicologia
+titulo: Site de psicologia para Natália
 cliente: Natália Toledo, psicóloga clínica
-resumo: Troca de um site em WordPress com construtor pago por um site estático em Astro, mais rápido, com hospedagem gratuita e dentro das regras da LGPD e do Conselho Federal de Psicologia.
+resumo: Site novo para uma psicóloga clínica que atende online, feito em Astro, rápido, com agendamento online e dentro das regras da LGPD e do Conselho Federal de Psicologia.
 link: https://natpsicologia.com
 linkTexto: natpsicologia.com
 ano: 2026
 ordem: 1
 stack: [Astro, TypeScript, CSS, Cloudflare Pages, Google Tag Manager, Search Console]
 numeros:
-  - valor: R$ 0
-    rotulo: de hospedagem por mês
   - valor: '100'
     rotulo: em acessibilidade no Lighthouse
   - valor: '100'
@@ -23,11 +21,11 @@ imagens:
 
 ## O problema
 
-O site antigo rodava em WordPress com um construtor de páginas pago, numa hospedagem também paga. A psicóloga queria baixar esse custo sem perder o domínio, a posição no Google, o contato por WhatsApp e a conformidade com as regras do Conselho Federal de Psicologia (CFP) e com a LGPD.
+O site antigo rodava em WordPress com um construtor de páginas. A psicóloga queria um site próprio, mais leve e rápido, sem perder o domínio, a posição no Google e o contato por WhatsApp, e que seguisse as regras do Conselho Federal de Psicologia (CFP) e a LGPD.
 
 ## A solução
 
-Um site novo de página única em **Astro**, gerado como arquivos estáticos e hospedado no plano gratuito do **Cloudflare Pages**, com publicação automática a cada alteração no repositório. A troca de servidor foi feita sem tirar o site do ar e com o caminho de volta documentado. Depois do site novo, vieram a agenda online (página de agendamento do Google Agenda ligada aos botões do site) e a medição dos contatos.
+Um site novo de página única em **Astro**, gerado como arquivos estáticos e hospedado no **Cloudflare Pages**, com publicação automática a cada alteração no repositório. A troca de servidor foi feita sem tirar o site do ar e com o caminho de volta documentado. Depois do site novo, vieram a agenda online (página de agendamento do Google Agenda ligada aos botões do site) e a medição dos contatos.
 
 ## Decisões técnicas
 
@@ -40,4 +38,4 @@ Um site novo de página única em **Astro**, gerado como arquivos estáticos e h
 
 ## Resultado
 
-O site novo está no ar em [natpsicologia.com](https://natpsicologia.com) desde dezembro de 2026, com hospedagem a custo zero, identidade visual nova e agendamento online.
+O site novo está no ar em [natpsicologia.com](https://natpsicologia.com) desde dezembro de 2026, com identidade visual nova, agendamento online e medição dos contatos que chegam pelo site.

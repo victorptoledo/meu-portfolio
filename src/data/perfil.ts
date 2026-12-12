@@ -29,7 +29,7 @@ export const ENTREGAS = [
   {
     titulo: 'Sites e landing pages',
     texto:
-      'Páginas rápidas e responsivas, prontas para o Google, com aviso de cookies (LGPD), medição de contatos e hospedagem de baixo custo.',
+      'Páginas rápidas e responsivas, prontas para o Google, com aviso de cookies (LGPD), medição de contatos e publicação automática.',
     tags: ['Astro', 'TypeScript', 'SEO', 'Cloudflare'],
   },
   {
