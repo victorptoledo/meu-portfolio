@@ -1,7 +1,7 @@
 ---
 titulo: Site de psicologia para Natália
 cliente: Natália Toledo, psicóloga clínica
-resumo: Site novo para uma psicóloga clínica que atende online, feito em Astro, rápido e com agendamento online.
+resumo: Site novo em Astro para uma psicóloga clínica que atende online, com agendamento pelo Google Agenda.
 link: https://natpsicologia.com
 linkTexto: natpsicologia.com
 ano: 2026
