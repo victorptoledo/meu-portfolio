@@ -1,13 +1,13 @@
 :root {
-  --fundo: #f7f8fa;
-  --superficie: #ffffff;
+  --fundo: #f3f1ec;
+  --superficie: #f9f8f5;
   --texto: #161a22;
-  --texto-suave: #4b5363;
-  --borda: #dfe3ea;
+  --texto-suave: #4a4f5c;
+  --borda: #dcd8cf;
   --destaque: #2f4bd0;
   --destaque-forte: #2640b4;
   --destaque-texto: #2a45c4;
-  --destaque-fundo: #ebeffd;
+  --destaque-fundo: #e4e8f8;
   --logo-borda: #161a22;
   --sombra: 22 26 34;
   --fonte-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Consolas, monospace;
