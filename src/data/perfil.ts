@@ -1,8 +1,8 @@
 // Dados pessoais e textos da página num lugar só.
 
 export const NOME = 'Victor Toledo';
-export const CARGO = 'Desenvolvedor full stack';
-export const STACK_CURTA = 'Java/Spring Boot + React';
+export const CARGO = 'Desenvolvedor web';
+export const STACK_CURTA = 'sites e sistemas';
 export const EMAIL = 'victorptoledo@protonmail.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/victor-toledo-dev/';
 export const GITHUB = 'https://github.com/victorptoledo';
@@ -12,44 +12,44 @@ export const GITHUB = 'https://github.com/victorptoledo';
 // Enquanto for undefined, o topo mostra o logo no lugar da foto.
 export const FOTO: ImageMetadata | undefined = undefined;
 
-export const TITULO_PAGINA = 'Victor Toledo | Desenvolvedor full stack Java/Spring Boot + React';
+export const TITULO_PAGINA = 'Criação de sites profissionais | Victor Toledo';
 export const DESCRICAO =
-  'Desenvolvedor full stack com mais de 7 anos de experiência, quase todos no setor financeiro. Sites rápidos, APIs em Java/Spring Boot e sistemas web em React.';
+  'Sou o Victor, desenvolvedor web com mais de 7 anos de experiência, quase todos no setor financeiro. Faço sites profissionais e sistemas para o seu negócio.';
 
 export const APRESENTACAO =
-  'Desenvolvo sites, APIs e sistemas web de ponta a ponta. São mais de 7 anos de experiência, quase todos no setor financeiro, com Java e Spring Boot no back end e React e TypeScript no front end.';
+  'Sou o Victor e tenho mais de 7 anos de experiência, quase todos no setor financeiro. Cuido de cada projeto do começo ao fim.';
 
 export const DESTAQUES = [
-  { valor: '7+ anos', rotulo: 'de experiência em desenvolvimento' },
-  { valor: 'Pagamentos', rotulo: 'PIX, captura de cartão e e-commerce' },
-  { valor: 'FIAP', rotulo: 'pós em Arquitetura e Desenvolvimento Java' },
+  { valor: '7+ anos', rotulo: 'de experiência criando sistemas e sites' },
+  { valor: 'Pagamentos', rotulo: 'PIX, cartão e lojas virtuais' },
+  { valor: 'Pós-graduação', rotulo: 'em Arquitetura e Desenvolvimento Java, pela FIAP' },
 ];
 
 export const ENTREGAS = [
   {
-    titulo: 'Sites e landing pages',
+    titulo: 'Site para o seu negócio',
     texto:
-      'Páginas rápidas e responsivas, prontas para o Google, com aviso de cookies (LGPD), medição de contatos e publicação automática.',
-    tags: ['Astro', 'TypeScript', 'SEO', 'Cloudflare'],
+      'Um site que abre bem no celular e no computador, organizado para o Google listar nas buscas. Inclui aviso de cookies e a contagem de quantas pessoas clicam para falar com você.',
+    tags: ['Celular', 'Google', 'Aviso de cookies', 'Contagem de contatos'],
   },
   {
-    titulo: 'APIs e back end',
+    titulo: 'Sistemas e integrações',
     texto:
-      'APIs REST em Java e Spring Boot, integrações com outros sistemas, filas de mensagens e bancos relacionais e não relacionais.',
-    tags: ['Java', 'Spring Boot', 'PostgreSQL', 'MongoDB', 'RabbitMQ'],
+      'A parte que o visitante não vê: cadastros, ligação com outros sistemas e tarefas que o sistema faz sozinho, com tudo guardado em banco de dados.',
+    tags: ['Integrações', 'Banco de dados', 'Java'],
   },
   {
-    titulo: 'Sistemas web',
+    titulo: 'Painéis e áreas internas',
     texto:
-      'Painéis e áreas internas em React e TypeScript, ligados à sua API, com deploy em contêiner quando o projeto pede.',
-    tags: ['React', 'TypeScript', 'Docker', 'Kubernetes'],
+      'Telas para você ou sua equipe cadastrar, consultar e acompanhar informações pelo navegador, ligadas ao sistema que guarda os dados.',
+    tags: ['Painel', 'Cadastros', 'Consultas'],
   },
 ];
 
 export const TRAJETORIA = [
-  'APIs de PIX no lançamento do sistema, na Wipro.',
-  'Integração de PIX para pessoa jurídica do Bradesco, pela 7COMm.',
-  'Desde 2021 na Getnet, em captura de cartão e e-commerce, onde também fui líder de suporte.',
+  'Na Wipro, trabalhei nas APIs de PIX no lançamento do sistema.',
+  'Pela 7COMm, trabalhei na integração de PIX para empresas (pessoa jurídica) do Bradesco.',
+  'Desde 2021 na Getnet, com pagamentos por cartão e em lojas virtuais, onde também fui líder de suporte.',
 ];
 
 export const STACK = [

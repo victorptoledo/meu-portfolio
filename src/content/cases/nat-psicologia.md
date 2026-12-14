@@ -1,41 +1,43 @@
 ---
-titulo: Site de psicologia para Natália
+titulo: Site novo para a psicóloga Natália
 cliente: Natália Toledo, psicóloga clínica
-resumo: Site novo em Astro para uma psicóloga clínica que atende online, com agendamento pelo Google Agenda.
+resumo: Troquei o site antigo por um novo, no mesmo endereço, com agendamento das consultas online pelo Google Agenda.
 link: https://natpsicologia.com
 linkTexto: natpsicologia.com
 ano: 2026
 ordem: 1
-stack: [Astro, TypeScript, CSS, Cloudflare Pages, Google Tag Manager, Search Console]
+stack: [Site novo, Agendamento online, Aviso de cookies, Contagem de contatos]
 numeros:
   - valor: '100'
-    rotulo: em acessibilidade no Lighthouse
+    rotulo: de 100 em acessibilidade
   - valor: '100'
-    rotulo: em SEO no Lighthouse
-fonteNumeros: Lighthouse, modo celular, no código publicado, em 12/12/2026.
+    rotulo: de 100 em SEO (otimização para buscas)
+fonteNumeros: Lighthouse (ferramenta do Google), modo celular, no código publicado, em 12/12/2026.
 imagens:
   desktop: ./nat-psicologia/desktop.jpg
   mobile: ./nat-psicologia/mobile.jpg
   alt: Página inicial do site da psicóloga Natália Toledo
 ---
 
-## O problema
+## O que ela precisava
 
-O site antigo rodava em WordPress com um construtor de páginas. A psicóloga queria um site próprio, mais leve e rápido, sem perder o domínio, a posição no Google e o contato por WhatsApp, e que seguisse as regras do Conselho Federal de Psicologia (CFP) e a LGPD.
+O site antigo da Natália rodava em WordPress. Ela queria um site próprio, mais leve e rápido, no mesmo endereço, sem perder a posição no Google nem o contato por WhatsApp, e com cuidado no texto e nos dados coletados, por ser um site de saúde.
 
-## A solução
+## O que fiz
 
-Um site novo de página única em **Astro**, gerado como arquivos estáticos e hospedado no **Cloudflare Pages**, com publicação automática a cada alteração no repositório. A troca de servidor foi feita sem tirar o site do ar e com o caminho de volta documentado. Depois do site novo, vieram a agenda online (página de agendamento do Google Agenda ligada aos botões do site) e a medição dos contatos.
+Fiz um site novo, de uma página só, e publiquei no endereço dela. O site é feito em Astro e fica hospedado no Cloudflare Pages. Cada mudança que faço vai ao ar de forma automática. A troca do site antigo pelo novo aconteceu sem tirar o site do ar, e deixei anotado o caminho de volta, caso algo desse errado.
 
-## Decisões técnicas
+Depois do site novo, entraram a agenda online (a página de agendamento do Google Agenda, ligada aos botões do site) e a contagem dos contatos que chegam pelo site.
 
-- **LGPD:** aviso de cookies próprio. O Google Tag Manager carrega com o consentimento negado (Consent Mode v2) e só grava cookies de medição e anúncios depois do "Aceitar". Política de privacidade com uma seção para cada ferramenta usada.
-- **Fotos otimizadas:** as fotos passam pelo `astro:assets`, que gera versões em AVIF e WebP em vários tamanhos. O navegador baixa só a que cabe na tela.
-- **Regras do CFP:** sem valor da sessão, sem depoimentos e sem promessas de resultado no site. A titulação aparece como "formação em TCC" até o título de especialista ser registrado no conselho.
-- **SEO:** títulos com os termos que os pacientes buscam, dados estruturados, sitemap enviado ao Search Console e redirecionamento do `www` para o domínio principal, mantendo os parâmetros dos anúncios.
-- **Medição:** cliques no WhatsApp e na agenda viram conversões no Google Ads, pelo Tag Manager.
-- **Segurança e fluxo:** cabeçalhos HTTP de segurança (HSTS, bloqueio de iframe, permissões do navegador) e git flow com prévia de cada mudança antes de ir ao ar.
+## O que o site tem
 
-## Resultado
+- **Cookies e privacidade:** aviso de cookies próprio. As ferramentas de medição só gravam cookies depois que a pessoa clica em "Aceitar". A política de privacidade tem uma seção para cada ferramenta usada.
+- **Fotos no tamanho certo:** cada foto existe em vários tamanhos e formatos, e o celular baixa só a versão que cabe na tela.
+- **O que ficou fora do texto:** valor da sessão, depoimentos e promessas de resultado. A formação aparece exatamente como está registrada.
+- **Busca no Google:** os títulos usam as palavras que as pessoas digitam ao procurar um psicólogo, o mapa do site foi enviado ao Google e o endereço com "www" leva ao endereço principal.
+- **Contagem de contatos:** cliques no botão de WhatsApp e na agenda são contados, para ela saber de onde vêm os contatos.
+- **Segurança:** o site manda ao navegador instruções de proteção (por exemplo, não deixar que ele seja aberto dentro de outra página) e cada mudança passa por uma prévia antes de ir ao ar.
 
-O site novo está no ar em [natpsicologia.com](https://natpsicologia.com) desde dezembro de 2026, com identidade visual nova, agendamento online e medição dos contatos que chegam pelo site.
+## Como ficou
+
+O site novo está no ar em [natpsicologia.com](https://natpsicologia.com) desde dezembro de 2026, com identidade visual nova.

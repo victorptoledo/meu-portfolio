@@ -36,7 +36,7 @@ const casesRenderizados = await Promise.all(
       </a>
       <nav aria-label="Seções">
         <a href="#servicos">Serviços</a>
-        <a href="#cases">Cases</a>
+        <a href="#cases">Trabalhos</a>
         <a href="#contato" class="nav-contato">Contato</a>
       </nav>
     </div>
@@ -47,10 +47,10 @@ const casesRenderizados = await Promise.all(
       <div class="container hero-grade">
         <div>
           <p class="rotulo">{CARGO} · {STACK_CURTA}</p>
-          <h1>Sites, APIs e sistemas web feitos para funcionar bem e durar.</h1>
+          <h1>Crio o site do seu negócio e deixo no ar.</h1>
           <p class="hero-texto">{APRESENTACAO}</p>
           <div class="hero-botoes">
-            <a class="botao botao-primario" href="#cases">Ver projetos</a>
+            <a class="botao botao-primario" href="#cases">Ver trabalhos</a>
             <a class="botao botao-secundario" href="#contato">Falar comigo</a>
           </div>
         </div>
@@ -87,8 +87,8 @@ const casesRenderizados = await Promise.all(
 
     <section id="servicos">
       <div class="container">
-        <p class="rotulo">O que eu entrego</p>
-        <h2 class="secao-titulo revela">Do layout ao banco de dados, com uma pessoa só cuidando do todo.</h2>
+        <p class="rotulo">O que eu faço</p>
+        <h2 class="secao-titulo revela">Você fala com uma pessoa só, da conversa inicial até o site no ar.</h2>
         <div class="cartoes">
           {
             ENTREGAS.map((e, i) => (
@@ -112,7 +112,7 @@ const casesRenderizados = await Promise.all(
             </ul>
           </div>
           <div>
-            <h3>Stack</h3>
+            <h3>Ferramentas que uso</h3>
             <ul class="tags">
               {STACK.map((t) => <li>{t}</li>)}
             </ul>
@@ -123,7 +123,7 @@ const casesRenderizados = await Promise.all(
 
     <section id="cases">
       <div class="container">
-        <p class="rotulo">Cases</p>
+        <p class="rotulo">Trabalhos</p>
         <h2 class="secao-titulo revela">Projetos entregues</h2>
         {
           casesRenderizados.map(({ id, data, Conteudo }) => (
@@ -194,9 +194,9 @@ const casesRenderizados = await Promise.all(
     <section id="contato" class="contato">
       <div class="container">
         <p class="rotulo">Contato</p>
-        <h2 class="secao-titulo revela">Tem um projeto em mente? Me conte.</h2>
+        <h2 class="secao-titulo revela">Precisa de um site ou de um sistema? Me conte.</h2>
         <p class="contato-texto">
-          Respondo por e-mail ou pelo LinkedIn. Diga o que precisa e o prazo, e eu volto com perguntas ou uma proposta.
+          Escreva por e-mail ou pelo LinkedIn. Diga o que você precisa e para quando, e eu volto com perguntas ou com uma proposta.
         </p>
         <div class="contato-links">
           <a class="botao botao-primario" href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -209,7 +209,7 @@ const casesRenderizados = await Promise.all(
 
   <footer class="rodape">
     <div class="container">
-      <p>© {new Date().getFullYear()} {NOME}. Site feito em Astro, código aberto no <a href={`${GITHUB}/meu-portfolio`}>GitHub</a>.</p>
+      <p>© {new Date().getFullYear()} {NOME}. Código deste site aberto no <a href={`${GITHUB}/meu-portfolio`}>GitHub</a>.</p>
     </div>
   </footer>
 </Base>
