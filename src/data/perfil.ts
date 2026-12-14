@@ -17,7 +17,7 @@ export const DESCRICAO =
   'Sou o Victor, desenvolvedor web com mais de 7 anos de experiência, quase todos no setor financeiro. Faço sites profissionais e sistemas para o seu negócio.';
 
 export const ALT_IMAGEM_OG =
-  'Logo de chaves de código com um v azul, o nome Victor Toledo, o rótulo Desenvolvedor web e a frase: Crio o site do seu negócio e deixo no ar.';
+  'Logo com a letra v entre chaves, o nome Victor Toledo, o cargo Desenvolvedor web e a frase: Crio o site do seu negócio e deixo no ar.';
 
 export const APRESENTACAO =
   'Sou o Victor e tenho mais de 7 anos de experiência, quase todos no setor financeiro. Cuido de cada projeto do começo ao fim.';
