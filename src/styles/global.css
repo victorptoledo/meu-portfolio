@@ -26,16 +26,16 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema='claro']) {
     color-scheme: dark;
-    --fundo: #0e1116;
-    --superficie: #161a22;
-    --texto: #e8ebf1;
-    --texto-suave: #a2aaba;
-    --borda: #272e3b;
+    --fundo: #1a1c21;
+    --superficie: #23262d;
+    --texto: #eceef1;
+    --texto-suave: #aab0bb;
+    --borda: #363a45;
     --destaque: #3a58dc;
     --destaque-forte: #3350cc;
     --destaque-texto: #7f98ff;
-    --destaque-fundo: #1a2140;
-    --logo-borda: #6b7488;
+    --destaque-fundo: #262d4a;
+    --logo-borda: #7a8191;
     --logo-fundo: #161a22;
     --logo-chaves: #ffffff;
     --logo-v: #7f98ff;
@@ -45,16 +45,16 @@
 
 html[data-tema='escuro'] {
   color-scheme: dark;
-  --fundo: #0e1116;
-  --superficie: #161a22;
-  --texto: #e8ebf1;
-  --texto-suave: #a2aaba;
-  --borda: #272e3b;
+  --fundo: #1a1c21;
+  --superficie: #23262d;
+  --texto: #eceef1;
+  --texto-suave: #aab0bb;
+  --borda: #363a45;
   --destaque: #3a58dc;
   --destaque-forte: #3350cc;
   --destaque-texto: #7f98ff;
-  --destaque-fundo: #1a2140;
-  --logo-borda: #6b7488;
+  --destaque-fundo: #262d4a;
+  --logo-borda: #7a8191;
   --logo-fundo: #161a22;
   --logo-chaves: #ffffff;
   --logo-v: #7f98ff;
