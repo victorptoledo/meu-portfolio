@@ -88,11 +88,11 @@ const casesRenderizados = await Promise.all(
     <section id="servicos">
       <div class="container">
         <p class="rotulo">O que eu entrego</p>
-        <h2 class="secao-titulo">Do layout ao banco de dados, com uma pessoa só cuidando do todo.</h2>
+        <h2 class="secao-titulo revela">Do layout ao banco de dados, com uma pessoa só cuidando do todo.</h2>
         <div class="cartoes">
           {
-            ENTREGAS.map((e) => (
-              <article class="cartao">
+            ENTREGAS.map((e, i) => (
+              <article class="cartao revela" style={`--i: ${Math.min(i, 2)}`}>
                 <h3>{e.titulo}</h3>
                 <p>{e.texto}</p>
                 <ul class="tags">
@@ -104,7 +104,7 @@ const casesRenderizados = await Promise.all(
             ))
           }
         </div>
-        <div class="experiencia">
+        <div class="experiencia revela">
           <div>
             <h3>Experiência</h3>
             <ul class="trajetoria">
@@ -124,10 +124,10 @@ const casesRenderizados = await Promise.all(
     <section id="cases">
       <div class="container">
         <p class="rotulo">Cases</p>
-        <h2 class="secao-titulo">Projetos entregues</h2>
+        <h2 class="secao-titulo revela">Projetos entregues</h2>
         {
           casesRenderizados.map(({ id, data, Conteudo }) => (
-            <article class="case" id={`case-${id}`}>
+            <article class="case revela" id={`case-${id}`}>
               <div class="case-cabecalho">
                 <div>
                   <p class="case-cliente">
@@ -194,7 +194,7 @@ const casesRenderizados = await Promise.all(
     <section id="contato" class="contato">
       <div class="container">
         <p class="rotulo">Contato</p>
-        <h2 class="secao-titulo">Tem um projeto em mente? Me conte.</h2>
+        <h2 class="secao-titulo revela">Tem um projeto em mente? Me conte.</h2>
         <p class="contato-texto">
           Respondo por e-mail ou pelo LinkedIn. Diga o que precisa e o prazo, e eu volto com perguntas ou uma proposta.
         </p>
@@ -305,7 +305,7 @@ const casesRenderizados = await Promise.all(
     width: 46%;
     height: auto;
     border-radius: 22%;
-    box-shadow: 0 20px 40px -18px rgb(22 26 34 / 0.55);
+    box-shadow: 0 20px 40px -18px rgb(var(--sombra) / 0.55);
   }
   @media (max-width: 800px) {
     .hero {
@@ -444,9 +444,11 @@ const casesRenderizados = await Promise.all(
     flex-direction: column;
   }
   .case-numeros strong {
+    font-family: var(--fonte-mono);
+    font-weight: 600;
     font-size: 1.6rem;
     color: var(--destaque-texto);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
   .case-numeros span {
     font-size: 0.9rem;
@@ -493,7 +495,7 @@ const casesRenderizados = await Promise.all(
   .tela-desktop :global(img) {
     border-radius: 10px;
     border: 1px solid var(--borda);
-    box-shadow: 0 24px 50px -30px rgb(0 0 0 / 0.45);
+    box-shadow: 0 24px 50px -30px rgb(var(--sombra) / 0.45);
   }
   .tela-mobile {
     position: absolute;
@@ -504,7 +506,7 @@ const casesRenderizados = await Promise.all(
   .tela-mobile :global(img) {
     border-radius: 22px;
     border: 6px solid var(--texto);
-    box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.5);
+    box-shadow: 0 24px 50px -24px rgb(var(--sombra) / 0.5);
   }
   @media (max-width: 700px) {
     .case-imagens {
