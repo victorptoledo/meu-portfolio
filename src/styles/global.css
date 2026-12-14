@@ -16,8 +16,13 @@
   color-scheme: light dark;
 }
 
+/* Tema escuro: as duas cópias abaixo (sistema escuro sem escolha do visitante e
+   data-tema="escuro") andam juntas. Mude uma, mude a outra.
+   Nomes que o logo e outros componentes podem usar: --fundo, --superficie, --texto,
+   --texto-suave, --borda, --destaque*, --logo-borda. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema='claro']) {
+    color-scheme: dark;
     --fundo: #0e1116;
     --superficie: #161a22;
     --texto: #e8ebf1;
@@ -30,6 +35,25 @@
     --logo-borda: #6b7488;
     --sombra: 0 0 0;
   }
+}
+
+html[data-tema='escuro'] {
+  color-scheme: dark;
+  --fundo: #0e1116;
+  --superficie: #161a22;
+  --texto: #e8ebf1;
+  --texto-suave: #a2aaba;
+  --borda: #272e3b;
+  --destaque: #3a58dc;
+  --destaque-forte: #3350cc;
+  --destaque-texto: #7f98ff;
+  --destaque-fundo: #1a2140;
+  --logo-borda: #6b7488;
+  --sombra: 0 0 0;
+}
+
+html[data-tema='claro'] {
+  color-scheme: light;
 }
 
 *,
