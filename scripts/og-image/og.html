@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Fonte do public/og.png (1200x630). Para regenerar: com o npm run dev no ar, abra no Playwright http://localhost:4321/meu-portfolio/@fs/C:/dev/meu-portfolio/scripts/og-image/og.html (file:// é bloqueado) com viewport 1200x630 e deviceScaleFactor 1, espere document.fonts.ready, confira document.fonts.check('800 66px Manrope') e salve o print em public/og.png. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>og:image Victor Toledo</title>
+<style>
+  /* Fontes locais do projeto (OFL-1.1), nada da internet. */
+  @font-face {
+    font-family: 'Manrope';
+    font-weight: 200 800;
+    src: url('../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-weight: 100 800;
+    src: url('../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  }
+  /* Tokens do tema claro Névoa (D004) e logo do claro, sem borda (D010). */
+  :root {
+    --fundo: #e9ecf1;
+    --texto: #161a22;
+    --destaque-texto: #2a45c4;
+    --logo-fundo: #161a22;
+    --logo-chaves: #ffffff;
+    --logo-v: #7f98ff;
+  }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: 'Manrope', sans-serif;
+    padding: 84px 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .marca { display: flex; align-items: center; gap: 28px; }
+  .marca svg { width: 112px; height: 112px; display: block; }
+  .nome { font-size: 50px; font-weight: 700; letter-spacing: -0.01em; }
+  .rotulo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 34px;
+    font-weight: 600;
+    color: var(--destaque-texto);
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 66px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    max-width: 960px;
+  }
+</style>
+</head>
+<body>
+  <div class="marca">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#161A22"/>
+      <path d="M10.5 6.5C8 6.5 7.5 7.8 7.5 9.8v3.4c0 1.7-.9 2.8-2.5 2.8 1.6 0 2.5 1.1 2.5 2.8v3.4c0 2 .5 3.3 3 3.3M21.5 6.5c2.5 0 3 1.3 3 3.3v3.4c0 1.7.9 2.8 2.5 2.8-1.6 0-2.5 1.1-2.5 2.8v3.4c0 2-.5 3.3-3 3.3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m11.8 12 4.2 9 4.2-9" fill="none" stroke="#7F98FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="nome">Victor Toledo</span>
+  </div>
+  <div>
+    <p class="rotulo">Desenvolvedor web</p>
+    <h1>Crio o site do seu negócio e deixo no ar.</h1>
+  </div>
+</body>
+</html>
