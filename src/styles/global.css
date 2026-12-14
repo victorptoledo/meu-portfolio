@@ -9,6 +9,9 @@
   --destaque-texto: #2a45c4;
   --destaque-fundo: #dde3f8;
   --logo-borda: #161a22;
+  --logo-fundo: #161a22;
+  --logo-chaves: #ffffff;
+  --logo-v: #7f98ff;
   --sombra: 22 26 34;
   --fonte-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Consolas, monospace;
   --raio: 14px;
@@ -33,6 +36,9 @@
     --destaque-texto: #7f98ff;
     --destaque-fundo: #1a2140;
     --logo-borda: #6b7488;
+    --logo-fundo: #161a22;
+    --logo-chaves: #ffffff;
+    --logo-v: #7f98ff;
     --sombra: 0 0 0;
   }
 }
@@ -49,6 +55,9 @@ html[data-tema='escuro'] {
   --destaque-texto: #7f98ff;
   --destaque-fundo: #1a2140;
   --logo-borda: #6b7488;
+  --logo-fundo: #161a22;
+  --logo-chaves: #ffffff;
+  --logo-v: #7f98ff;
   --sombra: 0 0 0;
 }
 
