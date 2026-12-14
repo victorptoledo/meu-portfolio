@@ -7,6 +7,13 @@ export const EMAIL = 'victorptoledo@protonmail.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/victor-toledo-dev/';
 export const GITHUB = 'https://github.com/victorptoledo';
 
+// WhatsApp: só dígitos, no formato 55DDDNÚMERO (sem +, espaço ou traço).
+// Se ficar vazio, o botão some e a frase do contato deixa de citar o WhatsApp.
+export const WHATSAPP = '5511982342568';
+// Mensagem que já vem escrita quando a pessoa abre a conversa.
+export const MENSAGEM_WHATSAPP =
+  'Olá, Victor! Vi seu portfólio e gostaria de conversar sobre um site para o meu negócio.';
+
 // Quando tiver a foto, coloque o arquivo em src/assets/ e importe aqui, por exemplo:
 // import foto from '../assets/victor-toledo.jpg'; export const FOTO = foto;
 // Enquanto for undefined, o topo mostra o logo no lugar da foto.

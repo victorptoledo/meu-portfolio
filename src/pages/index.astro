@@ -10,6 +10,8 @@ import {
   EMAIL,
   LINKEDIN,
   GITHUB,
+  WHATSAPP,
+  MENSAGEM_WHATSAPP,
   FOTO,
   APRESENTACAO,
   DESTAQUES,
@@ -207,12 +209,25 @@ const casesRenderizados = await Promise.all(
         <p class="rotulo">Contato</p>
         <h2 class="secao-titulo revela">Precisa de um site ou de um sistema? Me conte.</h2>
         <p class="contato-texto">
-          Escreva por e-mail ou pelo LinkedIn. Diga o que você precisa e para quando, e eu volto com perguntas ou com uma proposta.
+          {WHATSAPP ? 'Escreva por e-mail, WhatsApp ou LinkedIn.' : 'Escreva por e-mail ou pelo LinkedIn.'} Diga o que você precisa e para quando, e eu volto com perguntas ou com uma proposta.
         </p>
         <div class="contato-links">
           <a class="botao botao-primario" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          <a class="botao botao-secundario" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="botao botao-secundario" href={GITHUB} target="_blank" rel="noopener">GitHub ↗</a>
+          {
+            WHATSAPP && (
+              <a
+                class="botao botao-secundario"
+                href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}`}
+                target="_blank"
+                rel="noopener"
+                aria-label="WhatsApp, abre em nova aba"
+              >
+                WhatsApp ↗
+              </a>
+            )
+          }
+          <a class="botao botao-secundario" href={LINKEDIN} target="_blank" rel="noopener" aria-label="LinkedIn, abre em nova aba">LinkedIn ↗</a>
+          <a class="botao botao-secundario" href={GITHUB} target="_blank" rel="noopener" aria-label="GitHub, abre em nova aba">GitHub ↗</a>
         </div>
       </div>
     </section>
