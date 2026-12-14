@@ -188,9 +188,12 @@ section + section {
     opacity 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
     transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-@media (hover: hover) and (pointer: fine) {
+/* Especificidade >= .revela-js .revela.visivel, senão o transform: none da revelação vence o hover */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .cartao:hover,
-  .case:hover {
+  .case:hover,
+  .revela-js .cartao.visivel:hover,
+  .revela-js .case.visivel:hover {
     transform: translateY(-3px);
   }
 }
