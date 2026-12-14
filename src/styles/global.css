@@ -4,11 +4,15 @@
   --texto: #161a22;
   --texto-suave: #465063;
   --borda: #d2d8e1;
-  --destaque: #2f4bd0;
-  --destaque-forte: #2640b4;
   --destaque-texto: #2a45c4;
   --destaque-fundo: #dde3f8;
+  --botao-fundo: #161a22;
+  --botao-texto: #ffffff;
+  --botao-hover: #2b313d;
   --logo-borda: #161a22;
+  --logo-fundo: #161a22;
+  --logo-chaves: #ffffff;
+  --logo-v: #7f98ff;
   --sombra: 22 26 34;
   --fonte-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Consolas, monospace;
   --raio: 14px;
@@ -16,20 +20,52 @@
   color-scheme: light dark;
 }
 
+/* Tema escuro: as duas cópias abaixo (sistema escuro sem escolha do visitante e
+   data-tema="escuro") andam juntas. Mude uma, mude a outra.
+   Nomes que o logo e outros componentes podem usar: --fundo, --superficie, --texto,
+   --texto-suave, --borda, --destaque*, --botao-*, --logo-borda. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --fundo: #0e1116;
-    --superficie: #161a22;
-    --texto: #e8ebf1;
-    --texto-suave: #a2aaba;
-    --borda: #272e3b;
-    --destaque: #3a58dc;
-    --destaque-forte: #3350cc;
+  :root:not([data-tema='claro']) {
+    color-scheme: dark;
+    --fundo: #1a1c21;
+    --superficie: #23262d;
+    --texto: #eceef1;
+    --texto-suave: #aab0bb;
+    --borda: #363a45;
     --destaque-texto: #7f98ff;
-    --destaque-fundo: #1a2140;
-    --logo-borda: #6b7488;
+    --destaque-fundo: #262d4a;
+    --botao-fundo: #eceef1;
+    --botao-texto: #161a22;
+    --botao-hover: #ffffff;
+    --logo-borda: #7a8191;
+    --logo-fundo: #161a22;
+    --logo-chaves: #ffffff;
+    --logo-v: #7f98ff;
     --sombra: 0 0 0;
   }
+}
+
+html[data-tema='escuro'] {
+  color-scheme: dark;
+  --fundo: #1a1c21;
+  --superficie: #23262d;
+  --texto: #eceef1;
+  --texto-suave: #aab0bb;
+  --borda: #363a45;
+  --destaque-texto: #7f98ff;
+  --destaque-fundo: #262d4a;
+  --botao-fundo: #eceef1;
+  --botao-texto: #161a22;
+  --botao-hover: #ffffff;
+  --logo-borda: #7a8191;
+  --logo-fundo: #161a22;
+  --logo-chaves: #ffffff;
+  --logo-v: #7f98ff;
+  --sombra: 0 0 0;
+}
+
+html[data-tema='claro'] {
+  color-scheme: light;
 }
 
 *,
@@ -127,11 +163,11 @@ h3 {
   transform: translateY(-1px);
 }
 .botao-primario {
-  background: var(--destaque);
-  color: #fff;
+  background: var(--botao-fundo);
+  color: var(--botao-texto);
 }
 .botao-primario:hover {
-  background: var(--destaque-forte);
+  background: var(--botao-hover);
 }
 .botao-secundario {
   border-color: var(--borda);

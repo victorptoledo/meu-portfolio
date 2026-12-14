@@ -33,6 +33,17 @@ const dadosEstruturados = {
     <meta property="og:url" content={canonical.href} />
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
     <script is:inline>
+      // Tema: aplica a escolha salva antes da pintura. Sem escolha, segue o sistema.
+      (() => {
+        const raiz = document.documentElement;
+        raiz.classList.add('tema-js');
+        try {
+          const salvo = localStorage.getItem('tema');
+          if (salvo === 'claro' || salvo === 'escuro') raiz.dataset.tema = salvo;
+        } catch (e) {}
+      })();
+    </script>
+    <script is:inline>
       if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const raiz = document.documentElement;
         raiz.classList.add('revela-js');
@@ -48,6 +59,30 @@ const dadosEstruturados = {
   </head>
   <body>
     <slot />
+    <script is:inline>
+      (() => {
+        const botao = document.getElementById('tema-botao');
+        if (!botao) return;
+        const raiz = document.documentElement;
+        const sistema = matchMedia('(prefers-color-scheme: dark)');
+        const escuro = () => (raiz.dataset.tema ? raiz.dataset.tema === 'escuro' : sistema.matches);
+        const atualiza = () => {
+          const ativo = escuro();
+          botao.setAttribute('aria-pressed', String(ativo));
+          botao.title = ativo ? 'Mudar para o modo claro' : 'Mudar para o modo escuro';
+        };
+        botao.addEventListener('click', () => {
+          const novo = escuro() ? 'claro' : 'escuro';
+          raiz.dataset.tema = novo;
+          try {
+            localStorage.setItem('tema', novo);
+          } catch (e) {}
+          atualiza();
+        });
+        sistema.addEventListener('change', atualiza);
+        atualiza();
+      })();
+    </script>
     <script is:inline>
       (() => {
         const raiz = document.documentElement;
