@@ -1,5 +1,6 @@
 ---
-import '@fontsource-variable/inter';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
 import { NOME, TITULO_PAGINA, DESCRICAO, LINKEDIN, GITHUB, CARGO } from '../data/perfil';
 
@@ -31,9 +32,45 @@ const dadosEstruturados = {
     <meta property="og:description" content={DESCRICAO} />
     <meta property="og:url" content={canonical.href} />
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    <script is:inline>
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const raiz = document.documentElement;
+        raiz.classList.add('revela-js');
+        // Trava: se o observer não responder, nada fica escondido.
+        addEventListener('load', () => {
+          setTimeout(() => {
+            if (!raiz.dataset.revelaOk) raiz.classList.remove('revela-js');
+          }, 1500);
+        });
+      }
+    </script>
     <script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} />
   </head>
   <body>
     <slot />
+    <script is:inline>
+      (() => {
+        const raiz = document.documentElement;
+        if (!raiz.classList.contains('revela-js')) return;
+        try {
+          const io = new IntersectionObserver(
+            (itens) => {
+              raiz.dataset.revelaOk = '1';
+              for (const item of itens) {
+                if (!item.isIntersecting) continue;
+                const alvo = item.target;
+                io.unobserve(alvo);
+                const atraso = Number(alvo.style.getPropertyValue('--i')) * 60 || 0;
+                setTimeout(() => alvo.classList.add('visivel'), atraso);
+              }
+            },
+            { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
+          );
+          document.querySelectorAll('.revela').forEach((el) => io.observe(el));
+        } catch (e) {
+          raiz.classList.remove('revela-js');
+        }
+      })();
+    </script>
   </body>
 </html>
