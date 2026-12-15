@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Fonte do public/og.png (1200x630). Para regenerar: com o npm run dev no ar, abra no Playwright http://localhost:4321/meu-portfolio/@fs/C:/dev/meu-portfolio/scripts/og-image/og.html (file:// é bloqueado) com viewport 1200x630 e deviceScaleFactor 1, espere document.fonts.ready, confira document.fonts.check('800 66px Manrope') e salve o print em public/og.png. -->
+<!-- Fonte do public/og.png (1200x630). Tudo fica centralizado na área segura quadrada do meio (630x630, x de 285 a 915), porque o WhatsApp e outros apps cortam a miniatura em quadrado no centro. Para regenerar: com o npm run dev no ar, abra no Playwright http://localhost:4321/meu-portfolio/@fs/C:/dev/meu-portfolio/scripts/og-image/og.html (file:// é bloqueado) com viewport 1200x630 e deviceScaleFactor 1, espere document.fonts.ready, confira document.fonts.check('800 58px Manrope') e salve o print em public/og.png. -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -31,42 +31,49 @@
     background: var(--fundo);
     color: var(--texto);
     font-family: 'Manrope', sans-serif;
-    padding: 84px 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Coluna de 560px dentro do quadrado central de 630px (35px de folga por lado). */
+  .conteudo {
+    width: 560px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    align-items: center;
+    text-align: center;
   }
-  .marca { display: flex; align-items: center; gap: 28px; }
-  .marca svg { width: 112px; height: 112px; display: block; }
-  .nome { font-size: 50px; font-weight: 700; letter-spacing: -0.01em; }
+  .marca { display: flex; align-items: center; gap: 18px; margin-bottom: 40px; }
+  .marca svg { width: 76px; height: 76px; display: block; }
+  .nome { font-size: 40px; font-weight: 700; letter-spacing: -0.01em; }
+  h1 {
+    font-size: 58px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
   .rotulo {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 34px;
+    font-size: 28px;
     font-weight: 600;
     color: var(--destaque-texto);
-    margin-bottom: 18px;
-  }
-  h1 {
-    font-size: 66px;
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    max-width: 960px;
+    margin-top: 34px;
   }
 </style>
 </head>
 <body>
-  <div class="marca">
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#161A22"/>
-      <path d="M10.5 6.5C8 6.5 7.5 7.8 7.5 9.8v3.4c0 1.7-.9 2.8-2.5 2.8 1.6 0 2.5 1.1 2.5 2.8v3.4c0 2 .5 3.3 3 3.3M21.5 6.5c2.5 0 3 1.3 3 3.3v3.4c0 1.7.9 2.8 2.5 2.8-1.6 0-2.5 1.1-2.5 2.8v3.4c0 2-.5 3.3-3 3.3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="m11.8 12 4.2 9 4.2-9" fill="none" stroke="#7F98FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <span class="nome">Victor Toledo</span>
-  </div>
-  <div>
-    <p class="rotulo">Desenvolvedor web</p>
+  <div class="conteudo">
+    <div class="marca">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#161A22"/>
+        <path d="M10.5 6.5C8 6.5 7.5 7.8 7.5 9.8v3.4c0 1.7-.9 2.8-2.5 2.8 1.6 0 2.5 1.1 2.5 2.8v3.4c0 2 .5 3.3 3 3.3M21.5 6.5c2.5 0 3 1.3 3 3.3v3.4c0 1.7.9 2.8 2.5 2.8-1.6 0-2.5 1.1-2.5 2.8v3.4c0 2-.5 3.3-3 3.3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m11.8 12 4.2 9 4.2-9" fill="none" stroke="#7F98FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="nome">Victor Toledo</span>
+    </div>
     <h1>Faço sites e sistemas web para o seu negócio.</h1>
+    <p class="rotulo">Desenvolvedor web</p>
   </div>
 </body>
 </html>
