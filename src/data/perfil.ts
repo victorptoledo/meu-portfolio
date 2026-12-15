@@ -19,15 +19,15 @@ export const MENSAGEM_WHATSAPP =
 // Enquanto for undefined, o topo mostra o logo no lugar da foto.
 export const FOTO: ImageMetadata | undefined = undefined;
 
-export const TITULO_PAGINA = 'Criação de sites profissionais | Victor Toledo';
+export const TITULO_PAGINA = 'Criação de sites e sistemas web | Victor Toledo';
 export const DESCRICAO =
-  'Sou o Victor, desenvolvedor web com mais de 7 anos de experiência, quase todos no setor financeiro. Faço sites profissionais e sistemas para o seu negócio.';
+  'Sou o Victor. Planejo, construo e publico o site ou o sistema web do seu negócio. Mais de 7 anos de experiência, quase todos no setor financeiro.';
 
 export const ALT_IMAGEM_OG =
-  'Logo com a letra v entre chaves, o nome Victor Toledo, o cargo Desenvolvedor web e a frase: Crio o site do seu negócio e deixo no ar.';
+  'Logo com a letra v entre chaves, o nome Victor Toledo, o cargo Desenvolvedor web e a frase: Faço sites e sistemas web para o seu negócio.';
 
 export const APRESENTACAO =
-  'Sou o Victor e tenho mais de 7 anos de experiência, quase todos no setor financeiro. Cuido de cada projeto do começo ao fim.';
+  'Sou o Victor. Planejo, construo e publico o seu site. São mais de 7 anos de experiência, quase todos no setor financeiro.';
 
 export const DESTAQUES = [
   { valor: '7+ anos', rotulo: 'de experiência criando sistemas e sites' },
