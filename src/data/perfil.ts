@@ -20,8 +20,9 @@ export const MENSAGEM_WHATSAPP =
 export const FOTO: ImageMetadata | undefined = undefined;
 
 export const TITULO_PAGINA = 'Criação de sites e sistemas web | Victor Toledo';
+// Descrição curta (cerca de 100 caracteres) para caber inteira na prévia do WhatsApp.
 export const DESCRICAO =
-  'Sou o Victor. Planejo, construo e publico o site ou o sistema web do seu negócio. Mais de 7 anos de experiência, quase todos no setor financeiro.';
+  'Planejo, construo e publico o site ou o sistema web do seu negócio. Mais de 7 anos de experiência.';
 
 export const ALT_IMAGEM_OG =
   'Logo com a letra v entre chaves, o nome Victor Toledo, o cargo Desenvolvedor web e a frase: Faço sites e sistemas web para o seu negócio.';
@@ -57,8 +58,8 @@ export const ENTREGAS = [
 ];
 
 export const TRAJETORIA = [
-  'Na Wipro, trabalhei nas APIs de PIX no lançamento do sistema.',
-  'Pela 7COMm, trabalhei na integração de PIX para empresas (pessoa jurídica) do Bradesco.',
+  'Pela consultoria Wipro, trabalhei nas APIs de PIX do Bradesco no lançamento do sistema.',
+  'Pela consultoria 7COMm, trabalhei na integração de PIX para empresas (pessoa jurídica) do Bradesco.',
   'Desde 2021 na Getnet, com pagamentos por cartão e em lojas virtuais, onde também fui líder de suporte.',
 ];
 
