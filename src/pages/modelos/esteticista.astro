@@ -1,0 +1,809 @@
+---
+// Site de exemplo: estúdio de estética fictício, no estilo "Jardim" da galeria de estilos
+// (Fraunces + Figtree, tons de folha e barro, formas arredondadas, ritmo lento).
+// Tudo é inventado e a faixa do layout diz isso. Sem foto: as imagens são SVG feitos aqui.
+import '@fontsource-variable/fraunces/wght.css';
+import '@fontsource-variable/figtree/wght.css';
+import Modelo from '../../layouts/Modelo.astro';
+import fonteTitulo from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import fonteTexto from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+
+const tratamentos = [
+  { nome: 'Limpeza de pele', texto: 'Higienização, esfoliação e extração com calma, terminando com máscara calmante.', duracao: '90 min' },
+  { nome: 'Hidratação facial', texto: 'Para pele que repuxa ou descama. Ativos escolhidos depois de olhar a sua pele.', duracao: '60 min' },
+  { nome: 'Drenagem linfática', texto: 'Movimentos leves e ritmados para quem sente as pernas pesadas no fim do dia.', duracao: '60 min' },
+  { nome: 'Massagem relaxante', texto: 'Pressão média, óleo neutro e música baixa. Uma hora para desligar.', duracao: '60 min' },
+  { nome: 'Design de sobrancelhas', texto: 'Desenho pensado no formato do seu rosto, com pinça e linha.', duracao: '40 min' },
+  { nome: 'Depilação com cera', texto: 'Cera morna ou fria, conforme a região e a sua sensibilidade.', duracao: 'de 20 a 60 min' },
+];
+
+const passos = [
+  { titulo: 'Conversa inicial', texto: 'Na primeira visita, a gente conversa sobre a sua rotina, o que incomoda e o que você já usa na pele.' },
+  { titulo: 'Plano combinado', texto: 'Você sai sabendo o que vamos fazer, em quantas sessões e o que cuidar em casa. Sem pacote empurrado.' },
+  { titulo: 'Acompanhamento', texto: 'A cada retorno, olho como a pele respondeu e ajusto o que for preciso.' },
+];
+
+const depoimentos = [
+  { texto: 'Saí de lá com a pele leve e a cabeça mais leve ainda. O ambiente é muito tranquilo.', nome: 'Mariana A.' },
+  { texto: 'Gostei de a Helena explicar cada passo e não tentar me vender nada que eu não precisava.', nome: 'Paula R.' },
+  { texto: 'Faço drenagem toda semana. A agenda pelo site facilitou muito a minha vida.', nome: 'Cláudia M.' },
+];
+
+const perguntas = [
+  { p: 'Preciso de alguma preparação antes da limpeza de pele?', r: 'Venha sem maquiagem, se puder. Se usou ácido ou fez peeling nos últimos dias, me conte antes de marcar.' },
+  { p: 'Quanto tempo antes devo chegar?', r: 'Dez minutos antes é o suficiente para preencher a ficha na primeira visita.' },
+  { p: 'Posso remarcar?', r: 'Pode, com até 24 horas de antecedência, pelo WhatsApp ou pela agenda do site.' },
+  { p: 'Quais formas de pagamento vocês aceitam?', r: 'Pix, cartão de débito e de crédito.' },
+];
+
+const dias = [
+  { dia: 'Ter', horarios: ['09:00', '10:30', '14:00', '16:30'] },
+  { dia: 'Qua', horarios: ['10:00', '13:30', '15:00'] },
+  { dia: 'Qui', horarios: ['09:00', '11:00', '17:00', '18:30'] },
+  { dia: 'Sex', horarios: ['14:00', '15:30'] },
+];
+
+const AVISO_WHATS = 'Site de exemplo: no site de verdade, este botão abre o WhatsApp do estúdio com uma mensagem pronta.';
+const AVISO_AGENDA = 'Site de exemplo: no site de verdade, este horário abre a agenda online para você confirmar.';
+---
+
+<Modelo
+  titulo="Estúdio Alecrim, estética facial e corporal (site de exemplo)"
+  descricao="Site de exemplo de um estúdio de estética fictício, feito por Victor Toledo."
+  voltar="/sites-para-profissionais-de-saude/"
+  voltarTexto="Voltar para a página de sites para profissionais de saúde"
+  corClara="#f6f1ea"
+  corEscura="#1b201c"
+  fontes={[fonteTitulo, fonteTexto]}
+>
+  <header class="topo">
+    <div class="caixa topo-linha">
+      <a class="marca" href="#conteudo" aria-label="Estúdio Alecrim, início">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <circle cx="16" cy="16" r="16" fill="var(--folha)"></circle>
+          <path d="M16 25V9M16 13c-3-1-5-3-5-6 3 0 5 2 5 6Zm0 4c3-1 5-3 5-6-3 0-5 2-5 6Zm0 4c-3-1-5-3-5-6 3 0 5 2 5 6Z" fill="none" stroke="var(--folha-texto)" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span>Estúdio Alecrim</span>
+      </a>
+      <nav aria-label="Seções">
+        <ul class="menu">
+          <li><a href="#tratamentos">Tratamentos</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </nav>
+      <div class="topo-acoes">
+        <button class="tema" type="button" data-botao-tema aria-pressed="false" aria-label="Modo escuro">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"></path></svg>
+        </button>
+        <a class="botao botao-cheio botao-pequeno" href="#agenda">Agendar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="caixa hero-grade">
+        <div>
+          <p class="etiqueta">Estética facial e corporal · Bairro Exemplo</p>
+          <h1>Um tempo só seu, com cuidado de verdade para a pele.</h1>
+          <p class="lide">
+            Atendimento individual, sem pressa, num estúdio pequeno e silencioso. Cada sessão começa olhando para a sua pele, não para um
+            protocolo pronto.
+          </p>
+          <div class="botoes">
+            <a class="botao botao-cheio" href="#agenda">Agendar horário</a>
+            <a class="botao botao-contorno" href="#contato" data-exemplo={AVISO_WHATS}>Conversar no WhatsApp</a>
+          </div>
+        </div>
+        <div class="arte" aria-hidden="true">
+          <svg viewBox="0 0 240 240">
+            <circle cx="120" cy="128" r="70" fill="var(--barro-claro)"></circle>
+            <path d="M120 206c-34-30-44-78-6-128 38 50 28 98 6 128Z" fill="var(--folha)" opacity=".92"></path>
+            <path d="M120 204V88" stroke="var(--fundo)" stroke-width="3" stroke-linecap="round"></path>
+            <path d="M120 206c-52-8-86-44-84-92 46 8 78 44 84 92Z" fill="var(--folha)" opacity=".55"></path>
+            <path d="M120 206c52-8 86-44 84-92-46 8-78 44-84 92Z" fill="var(--folha)" opacity=".55"></path>
+            <circle cx="176" cy="66" r="12" fill="var(--barro)"></circle>
+            <circle cx="62" cy="58" r="7" fill="var(--barro)" opacity=".7"></circle>
+          </svg>
+        </div>
+      </div>
+      <svg class="onda" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V12Q100 0 200 12T400 12V24Z" fill="currentColor"></path></svg>
+    </section>
+
+    <section class="faixa-clara" id="tratamentos" aria-labelledby="t-tratamentos">
+      <div class="caixa">
+        <p class="etiqueta">Tratamentos</p>
+        <h2 id="t-tratamentos" class="revela">O que faço no estúdio</h2>
+        <ul class="cartoes">
+          {
+            tratamentos.map((t, i) => (
+              <li class="cartao revela" style={`--i:${i % 3}`}>
+                <h3>{t.nome}</h3>
+                <p>{t.texto}</p>
+                <p class="duracao">Duração: {t.duracao}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section id="sobre" aria-labelledby="t-sobre">
+      <div class="caixa sobre">
+        <div class="retrato revela" aria-hidden="true">
+          <svg viewBox="0 0 200 220">
+            <path d="M100 18c48 0 82 34 82 86s-30 98-82 98-82-46-82-98 34-86 82-86Z" fill="var(--folha-clara)"></path>
+            <circle cx="100" cy="92" r="34" fill="var(--barro)"></circle>
+            <path d="M44 196c6-38 30-58 56-58s50 20 56 58Z" fill="var(--folha)"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="etiqueta">Sobre</p>
+          <h2 id="t-sobre" class="revela">Oi, eu sou a Helena</h2>
+          <p class="revela">
+            Sou esteticista há mais de dez anos e abri o Estúdio Alecrim para atender do jeito que eu gostaria de ser atendida: com hora
+            marcada, uma cliente por vez e tempo para conversar.
+          </p>
+          <p class="revela">
+            Trabalho com produtos de marcas registradas na Anvisa e explico o que vou usar antes de começar. Quando algo foge da estética,
+            como uma lesão ou uma mancha que muda de cor, indico procurar um dermatologista.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa-clara" aria-labelledby="t-como">
+      <div class="caixa">
+        <p class="etiqueta">Como funciona</p>
+        <h2 id="t-como" class="revela">Do primeiro contato ao retorno</h2>
+        <ol class="passos">
+          {
+            passos.map((p, i) => (
+              <li class="revela" style={`--i:${i}`}>
+                <span class="passo-num" aria-hidden="true">{i + 1}</span>
+                <h3>{p.titulo}</h3>
+                <p>{p.texto}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section id="agenda" aria-labelledby="t-agenda">
+      <div class="caixa">
+        <p class="etiqueta">Agenda</p>
+        <h2 id="t-agenda" class="revela">Escolha um horário</h2>
+        <p class="nota">Horários de exemplo. No site de verdade, eles vêm da agenda do estúdio.</p>
+        <div class="agenda revela">
+          {
+            dias.map((d) => (
+              <div class="dia">
+                <h3>{d.dia}</h3>
+                <ul>
+                  {d.horarios.map((h) => (
+                    <li>
+                      <button type="button" class="horario" data-exemplo={AVISO_AGENDA}>
+                        {h}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa-clara" id="depoimentos" aria-labelledby="t-depoimentos">
+      <div class="caixa">
+        <p class="etiqueta">Depoimentos</p>
+        <h2 id="t-depoimentos" class="revela">O que dizem as clientes</h2>
+        <ul class="depoimentos">
+          {
+            depoimentos.map((d, i) => (
+              <li class="revela" style={`--i:${i}`}>
+                <figure>
+                  <blockquote>
+                    <p>{d.texto}</p>
+                  </blockquote>
+                  <figcaption>
+                    {d.nome} <span>· depoimento fictício</span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section id="duvidas" aria-labelledby="t-duvidas">
+      <div class="caixa estreita">
+        <p class="etiqueta">Dúvidas</p>
+        <h2 id="t-duvidas" class="revela">Perguntas frequentes</h2>
+        <div class="perguntas">
+          {
+            perguntas.map((q) => (
+              <details>
+                <summary>{q.p}</summary>
+                <p>{q.r}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="contato" id="contato" aria-labelledby="t-contato">
+      <div class="caixa contato-grade">
+        <div>
+          <h2 id="t-contato" class="revela">Venha conhecer o estúdio</h2>
+          <dl class="dados">
+            <dt>Endereço</dt>
+            <dd>Rua das Hortênsias, 000, Bairro Exemplo, Cidade Exemplo</dd>
+            <dt>Horário</dt>
+            <dd>Terça a sexta, das 9h às 19h. Sábado, das 9h às 13h.</dd>
+            <dt>Telefone</dt>
+            <dd>(00) 0000-0000</dd>
+          </dl>
+          <div class="botoes">
+            <a class="botao botao-invertido" href="#agenda">Agendar horário</a>
+            <a class="botao botao-contorno-invertido" href="#contato" data-exemplo={AVISO_WHATS}>WhatsApp</a>
+          </div>
+        </div>
+        <div class="mapa revela" aria-hidden="true">
+          <svg viewBox="0 0 300 200">
+            <rect width="300" height="200" rx="28" fill="var(--folha-escura)"></rect>
+            <path d="M0 70h300M0 140h300M90 0v200M210 0v200" stroke="var(--folha-texto)" stroke-opacity=".25" stroke-width="10"></path>
+            <path d="M150 48c-17 0-28 12-28 27 0 22 28 47 28 47s28-25 28-47c0-15-11-27-28-27Z" fill="var(--barro-claro)"></path>
+            <circle cx="150" cy="75" r="9" fill="var(--folha-escura)"></circle>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="caixa">
+      <p>Estúdio Alecrim · Helena Moura, esteticista. Nomes e dados fictícios.</p>
+      <p>
+        Modelo de site feito por <a href="/sites-para-profissionais-de-saude/">Victor Toledo</a>.
+      </p>
+    </div>
+  </footer>
+</Modelo>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    --fundo: #f6f1ea;
+    --superficie: #fffaf3;
+    --texto: #2b2a26;
+    --suave: #5d5a52;
+    --barro: #8a4b2e;
+    --barro-claro: #ecc9ae;
+    --folha: #3f5a45;
+    --folha-texto: #ffffff;
+    --folha-clara: #c9d8c5;
+    --folha-escura: #3f5a45;
+    --borda: #e4dccf;
+    --faixa-fundo: #2b2a26;
+    --faixa-texto: #f6f1ea;
+    --raio: 26px;
+    --titulo: 'Fraunces Variable', Georgia, serif;
+    --corpo: 'Figtree Variable', system-ui, sans-serif;
+  }
+  :root[data-tema='escuro'] {
+    color-scheme: dark;
+    --fundo: #1b201c;
+    --superficie: #252b26;
+    --texto: #efe9df;
+    --suave: #bdb6a8;
+    --barro: #e7a17f;
+    --barro-claro: #5a3d2f;
+    --folha: #b9d0b8;
+    --folha-texto: #1b201c;
+    --folha-clara: #34463a;
+    --folha-escura: #2c3a30;
+    --borda: #34463a;
+    --faixa-fundo: #efe9df;
+    --faixa-texto: #1b201c;
+  }
+  body {
+    background: var(--fundo);
+    color: var(--texto);
+    font: 400 17px/1.65 var(--corpo);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--titulo);
+    font-weight: 600;
+    line-height: 1.12;
+    margin: 0;
+  }
+  h2 {
+    font-size: clamp(30px, 4.6vw, 44px);
+    margin-bottom: 28px;
+    max-width: 20ch;
+  }
+  p {
+    margin: 0 0 1em;
+  }
+  a {
+    color: var(--barro);
+  }
+  :focus-visible {
+    outline: 3px solid var(--barro);
+    outline-offset: 3px;
+  }
+  .caixa {
+    width: min(100% - 40px, 1120px);
+    margin-inline: auto;
+  }
+  .estreita {
+    width: min(100% - 40px, 760px);
+  }
+  section {
+    padding: 80px 0;
+    scroll-margin-top: 70px;
+  }
+  .etiqueta {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--barro);
+    margin-bottom: 10px;
+  }
+
+  /* Topo */
+  .topo {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--fundo);
+    border-bottom: 1px solid var(--borda);
+  }
+  .topo-linha {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 68px;
+  }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 600 21px var(--titulo);
+    color: var(--texto);
+    text-decoration: none;
+    min-height: 44px;
+  }
+  .menu {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+  }
+  .menu a {
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px 12px;
+    border-radius: 99px;
+    display: inline-block;
+  }
+  .menu a:hover {
+    background: var(--folha-clara);
+  }
+  .topo-acoes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tema {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--borda);
+    background: var(--superficie);
+    color: var(--texto);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .tema[aria-pressed='true'] {
+    background: var(--folha);
+    color: var(--folha-texto);
+  }
+  @media (max-width: 820px) {
+    .menu {
+      display: none;
+    }
+    .topo-acoes {
+      margin-left: auto;
+    }
+  }
+
+  /* Botões */
+  .botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 26px;
+    border-radius: 99px;
+    font: 600 16px var(--corpo);
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+  }
+  .botao-pequeno {
+    min-height: 44px;
+    padding: 0 20px;
+  }
+  .botao-cheio {
+    background: var(--folha);
+    color: var(--folha-texto);
+  }
+  .botao-contorno {
+    color: var(--texto);
+    border-color: currentColor;
+  }
+  .botao-invertido {
+    background: var(--fundo);
+    color: var(--texto);
+  }
+  .botao-contorno-invertido {
+    color: var(--folha-texto);
+    border-color: currentColor;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 56px 0 0;
+  }
+  .hero-grade {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 48px;
+    align-items: center;
+    padding-bottom: 56px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 6vw, 64px);
+    letter-spacing: -0.01em;
+    max-width: 15ch;
+  }
+  .lide {
+    font-size: 19px;
+    color: var(--suave);
+    max-width: 44ch;
+    margin-top: 20px;
+  }
+  .arte {
+    background: var(--folha-clara);
+    border-radius: 58% 42% 50% 50% / 50% 46% 54% 50%;
+    aspect-ratio: 1;
+    padding: 10%;
+    width: min(100%, 440px);
+    justify-self: center;
+  }
+  .onda {
+    width: 100%;
+    height: 32px;
+    color: var(--superficie);
+    margin-bottom: -1px;
+  }
+  @media (max-width: 760px) {
+    .hero-grade {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .arte {
+      order: -1;
+      width: 58%;
+    }
+  }
+
+  .faixa-clara {
+    background: var(--superficie);
+  }
+
+  /* Tratamentos */
+  .cartoes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 18px;
+  }
+  .cartao {
+    background: var(--fundo);
+    border-radius: var(--raio);
+    padding: 28px;
+  }
+  .cartao h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+  }
+  .cartao p {
+    color: var(--suave);
+    margin: 0;
+  }
+  .cartao .duracao {
+    margin-top: 14px;
+    font-weight: 600;
+    color: var(--texto);
+    font-size: 15px;
+  }
+
+  /* Sobre */
+  .sobre {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .sobre p {
+    max-width: 58ch;
+  }
+  .retrato {
+    width: min(100%, 360px);
+    justify-self: center;
+  }
+  @media (max-width: 760px) {
+    .sobre {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .retrato {
+      width: 52%;
+    }
+  }
+
+  /* Como funciona */
+  .passos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 32px;
+  }
+  .passo-num {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--barro-claro);
+    color: var(--texto);
+    font: 600 22px var(--titulo);
+    margin-bottom: 16px;
+  }
+  .passos h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+  }
+  .passos p {
+    color: var(--suave);
+  }
+
+  /* Agenda */
+  .nota {
+    color: var(--suave);
+    margin-top: -14px;
+  }
+  .agenda {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .dia {
+    background: var(--superficie);
+    border-radius: var(--raio);
+    padding: 22px;
+  }
+  .dia h3 {
+    font-size: 21px;
+    margin-bottom: 14px;
+  }
+  .dia ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .horario {
+    min-height: 44px;
+    min-width: 72px;
+    padding: 0 14px;
+    border-radius: 99px;
+    border: 1.5px solid var(--folha);
+    background: transparent;
+    color: var(--texto);
+    font: 600 15px var(--corpo);
+    cursor: pointer;
+  }
+  .horario:hover {
+    background: var(--folha);
+    color: var(--folha-texto);
+  }
+
+  /* Depoimentos */
+  .depoimentos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 18px;
+  }
+  .depoimentos figure {
+    margin: 0;
+    height: 100%;
+    background: var(--fundo);
+    border-radius: var(--raio) var(--raio) var(--raio) 6px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .depoimentos blockquote {
+    margin: 0;
+    font: 400 20px/1.45 var(--titulo);
+  }
+  .depoimentos figcaption {
+    font-weight: 600;
+    margin-top: 16px;
+  }
+  .depoimentos figcaption span {
+    font-weight: 400;
+    color: var(--suave);
+  }
+
+  /* Dúvidas */
+  .perguntas details {
+    border-bottom: 1px solid var(--borda);
+  }
+  .perguntas summary {
+    cursor: pointer;
+    font: 600 20px/1.35 var(--titulo);
+    padding: 20px 40px 20px 0;
+    list-style: none;
+    position: relative;
+  }
+  .perguntas summary::-webkit-details-marker {
+    display: none;
+  }
+  .perguntas summary::after {
+    content: '+';
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    font: 400 28px/1 var(--corpo);
+    color: var(--barro);
+    transform: translateY(-50%);
+  }
+  .perguntas details[open] summary::after {
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .perguntas details p {
+    color: var(--suave);
+    padding-bottom: 20px;
+    margin: 0;
+  }
+
+  /* Contato */
+  .contato {
+    background: var(--folha-escura);
+    color: var(--folha-texto);
+    border-radius: 48px 48px 0 0;
+  }
+  :root[data-tema='escuro'] .contato {
+    color: var(--texto);
+  }
+  :root[data-tema='escuro'] .contato .botao-contorno-invertido {
+    color: var(--texto);
+  }
+  .contato-grade {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .dados {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 20px;
+    margin: 0;
+  }
+  .dados dt {
+    font-weight: 600;
+  }
+  .dados dd {
+    margin: 0;
+  }
+  @media (max-width: 760px) {
+    .contato-grade {
+      grid-template-columns: 1fr;
+    }
+    .dados {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .dados dd {
+      margin-bottom: 12px;
+    }
+  }
+  .rodape {
+    padding: 28px 0 40px;
+    font-size: 15px;
+    color: var(--suave);
+  }
+  .rodape p {
+    margin: 0 0 4px;
+  }
+  .rodape a {
+    display: inline-block;
+    padding: 4px 0;
+  }
+
+  /* Movimento: lento e escalonado; só transform e opacity. */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Revelação por animação com preenchimento "backwards": ao terminar, o hover volta a valer. */
+    .revela-js .revela:not(.visivel) {
+      opacity: 0;
+    }
+    .revela-js .revela.visivel {
+      animation: sobe 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+      animation-delay: calc(var(--i, 0) * 140ms);
+    }
+    @keyframes sobe {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+    }
+    .arte svg {
+      animation: respira 7s ease-in-out infinite;
+    }
+    @keyframes respira {
+      50% {
+        transform: scale(1.035) rotate(-1.5deg);
+      }
+    }
+    .cartao,
+    .botao,
+    .horario,
+    .depoimentos figure {
+      transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .cartao:hover,
+    .depoimentos figure:hover {
+      transform: translateY(-4px);
+    }
+    .botao:hover,
+    .horario:hover {
+      transform: translateY(-2px);
+    }
+    .perguntas summary::after {
+      transition: transform 0.25s ease;
+    }
+  }
+</style>

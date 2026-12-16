@@ -32,7 +32,8 @@ export default defineConfig({
   base: BASE_PATH,
   // 'always': cada página tem um endereço só (com / no fim), igual ao canonical e ao sitemap.
   trailingSlash: 'always',
-  integrations: [sitemap(), redirecionamentos],
+  // Sites de exemplo (src/pages/modelos/) ficam fora do sitemap e têm noindex: conteúdo fictício.
+  integrations: [sitemap({ filter: (pagina) => !pagina.includes('/modelos/') }), redirecionamentos],
   build: {
     // Página única: o CSS vai dentro do HTML, sem um pedido a mais bloqueando a primeira pintura.
     inlineStylesheets: 'always',

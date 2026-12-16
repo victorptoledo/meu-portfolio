@@ -176,6 +176,19 @@ const dadosPagina = [
             </div>
           </div>
         </article>
+        {
+          pagina.modelo && (
+            <article class="modelo revela">
+              <div>
+                <h3>{pagina.modelo.titulo}</h3>
+                <p class="justificado">{pagina.modelo.texto}</p>
+              </div>
+              <a class="botao botao-primario" href={`${raiz}${pagina.modelo.href.replace(/^\//, '')}`}>
+                Ver site de exemplo
+              </a>
+            </article>
+          )
+        }
       </div>
     </section>
 
@@ -269,6 +282,28 @@ const dadosPagina = [
     border: 1px solid var(--borda);
     border-radius: calc(var(--raio) + 6px);
     padding: clamp(1.25rem, 4vw, 2.25rem);
+  }
+  .modelo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.25rem;
+    border: 1px dashed var(--borda);
+    border-radius: calc(var(--raio) + 6px);
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+  }
+  .modelo > div {
+    flex: 1 1 32rem;
+  }
+  .modelo h3 {
+    font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+    margin-bottom: 0.5rem;
+  }
+  .modelo p {
+    color: var(--texto-suave);
+    margin: 0;
   }
   .exemplo figure {
     margin: 0;
