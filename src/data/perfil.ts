@@ -3,7 +3,8 @@
 export const NOME = 'Victor Toledo';
 export const CARGO = 'Desenvolvedor web';
 export const STACK_CURTA = 'sites e sistemas';
-export const EMAIL = 'victorptoledo@protonmail.com';
+// contato@ encaminha para o Proton pelo Email Routing da Cloudflare (vault D017).
+export const EMAIL = 'contato@victorptoledo.dev';
 export const LINKEDIN = 'https://www.linkedin.com/in/victor-toledo-dev/';
 export const GITHUB = 'https://github.com/victorptoledo';
 
