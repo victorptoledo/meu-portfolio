@@ -685,6 +685,24 @@ const casesRenderizados = await Promise.all(
     font-size: 0.9em;
   }
 
+  /* Texto de leitura justificado (pedido do Victor, 2026-12-16). Só parágrafos e itens
+     de frase inteira; títulos, botões, tags, números, contato (centralizado) e rodapé
+     ficam como estão. A hifenização (lang="pt-BR" no <html>) evita buracos entre palavras.
+     No celular (abaixo de 700px) fica à esquerda: a coluna estreita, ainda mais dentro do
+     case, abria espaços de até 2 letras entre palavras e hifenizava quase toda linha. */
+  @media (min-width: 700px) {
+    .hero-texto,
+    .cartao p,
+    .trajetoria li,
+    .case-resumo,
+    .case-texto :global(p),
+    .case-texto :global(li) {
+      text-align: justify;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+    }
+  }
+
   .contato {
     text-align: center;
   }
