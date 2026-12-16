@@ -1,7 +1,7 @@
 ---
 // Cabeçalho fixo com o logo, os links das seções e o botão de tema (D009).
 // Na página inicial os links são âncoras (#servicos); nas páginas por área, apontam para a inicial.
-// A aba "Sites para" abre as páginas por área (src/data/areas.ts). É um <details>: abre com clique,
+// A aba "Sites para" abre as páginas por área (src/data/areas.ts) e, por último, os sites de exemplo (#modelos). É um <details>: abre com clique,
 // toque, Enter ou Espaço, funciona sem JS e não depende de hover. O script do Base.astro só fecha
 // com Esc ou com clique fora.
 import Logo from './Logo.astro';
@@ -44,6 +44,7 @@ const prefixo = inicial ? '' : raiz;
                 </a>
               </li>
             ))}
+            <li class="menu-modelos"><a href={`${prefixo}#modelos`}>Sites de exemplo</a></li>
           </ul>
         </details>
         <a href={`${prefixo}#cases`}>Trabalhos</a>
@@ -216,6 +217,12 @@ const prefixo = inicial ? '' : raiz;
   }
   .so-celular {
     display: none;
+  }
+  /* Os sites de exemplo (fictícios) ficam separados das páginas por área */
+  .menu-modelos {
+    border-top: 1px solid var(--borda);
+    margin-top: 0.3rem;
+    padding-top: 0.3rem;
   }
   /* Celular: o link "Serviços" entra no painel da aba, para os quatro itens caberem numa linha */
   @media (max-width: 480px) {

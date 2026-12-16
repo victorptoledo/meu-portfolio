@@ -8,6 +8,7 @@ import Etapas from '../components/Etapas.astro';
 import Contato from '../components/Contato.astro';
 import Rodape from '../components/Rodape.astro';
 import { PAGINAS_AREA } from '../data/areas';
+import { MODELOS, AVISO_MODELOS } from '../data/modelos';
 import { LINK_WHATSAPP as linkWhatsapp } from '../lib/whatsapp';
 import {
   NOME,
@@ -224,6 +225,41 @@ const casesRenderizados = await Promise.all(
             </article>
           ))
         }
+      </div>
+    </section>
+
+    <section id="modelos">
+      <div class="container">
+        <p class="rotulo">Modelos de site</p>
+        <h2 class="secao-titulo revela">Veja como o seu site pode ficar.</h2>
+        <p class="modelos-aviso revela">{AVISO_MODELOS}</p>
+        <ul class="modelos">
+          {
+            MODELOS.map((m, i) => (
+              <li class="cartao modelo revela" style={`--i: ${i}`}>
+                <figure>
+                  <Picture
+                    src={m.imagem}
+                    alt={m.alt}
+                    formats={['avif', 'webp']}
+                    widths={[400, 640, 960]}
+                    sizes="(min-width: 1080px) 520px, (min-width: 720px) 45vw, 100vw"
+                  />
+                </figure>
+                <p class="modelo-segmento">{m.segmento} · exemplo</p>
+                <h3>{m.nome}</h3>
+                <p>{m.texto}</p>
+                <a
+                  class="botao botao-secundario modelo-link"
+                  href={`${import.meta.env.BASE_URL}${m.href.replace(/^\//, '')}`}
+                  aria-label={`Ver o site de exemplo ${m.nome}`}
+                >
+                  Ver o site de exemplo
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 
@@ -529,6 +565,39 @@ const casesRenderizados = await Promise.all(
     font-size: 0.9em;
   }
 
+  .modelos-aviso {
+    color: var(--texto-suave);
+    max-width: 68ch;
+    margin: -1rem 0 2rem;
+  }
+  .modelos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1rem;
+  }
+  .modelo figure {
+    margin: 0 0 0.5rem;
+  }
+  .modelo figure :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--borda);
+  }
+  .modelo-segmento {
+    margin: 0 !important;
+    flex: 0 !important;
+    font-size: 0.9rem;
+  }
+  .modelo-link {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+  }
+
   /* Texto de leitura justificado (pedido do Victor, 2026-12-16). Só parágrafos e itens
      de frase inteira; títulos, botões, tags, números, contato (centralizado) e rodapé
      ficam como estão. A hifenização (lang="pt-BR" no <html>) evita buracos entre palavras.
@@ -536,6 +605,7 @@ const casesRenderizados = await Promise.all(
      case, abria espaços de até 2 letras entre palavras e hifenizava quase toda linha. */
   @media (min-width: 700px) {
     .hero-texto,
+    .modelos-aviso,
     .trajetoria li,
     .case-resumo,
     .case-texto :global(p),
