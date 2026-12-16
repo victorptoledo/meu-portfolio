@@ -155,6 +155,28 @@ const dadosEstruturados = {
       })();
     </script>
     <script is:inline>
+      // Aba "Sites para" (Topo.astro): Esc fecha e devolve o foco à aba; clique fora ou foco fora fecha.
+      (() => {
+        const menu = document.getElementById('menu-areas');
+        if (!menu) return;
+        const fecha = () => {
+          menu.open = false;
+        };
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && menu.open) {
+            fecha();
+            menu.querySelector('summary').focus();
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (menu.open && !menu.contains(e.target)) fecha();
+        });
+        menu.addEventListener('focusout', (e) => {
+          if (e.relatedTarget && !menu.contains(e.relatedTarget)) fecha();
+        });
+      })();
+    </script>
+    <script is:inline>
       (() => {
         const raiz = document.documentElement;
         if (!raiz.classList.contains('revela-js')) return;
