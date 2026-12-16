@@ -64,7 +64,10 @@ const dadosEstruturados = {
     <meta name="description" content={descricao} />
     {semIndice ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
     {GOOGLE_VERIFICACAO && <meta name="google-site-verification" content={GOOGLE_VERIFICACAO} />}
+    <!-- .ico para navegadores e leitores que não aceitam SVG; apple-touch-icon para o atalho na tela do iPhone. -->
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="48x48" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#e9ecf1" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1a1c21" media="(prefers-color-scheme: dark)" />
