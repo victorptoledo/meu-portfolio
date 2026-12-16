@@ -42,6 +42,11 @@ O workflow `.github/workflows/deploy.yml` mantém a cópia antiga em https://vic
 4. Conferir o build e o endereço `meu-portfolio.<conta>.workers.dev`.
 5. No projeto: Settings > Domains & Routes > Add > Custom domain > `victorptoledo.dev`. A Cloudflare cria o DNS e o certificado sozinha. Opcional: o mesmo com `www.victorptoledo.dev` e uma regra de redirecionamento (Rules > Redirect Rules, modelo "Redirect from WWW to root").
 
+### Cache e medição
+- `public/_headers` vai para o `dist` e a Cloudflare aplica: `/_astro/*` (arquivos com hash no nome) fica um ano no navegador, com `immutable`. O HTML segue o padrão da Cloudflare (`max-age=0, must-revalidate`), então uma publicação nova aparece na hora.
+- Medir o desempenho sempre no site publicado, no celular: [PageSpeed Insights](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fvictorptoledo.dev%2F&form_factor=mobile) ou Lighthouse numa janela anônima (extensões do Chrome derrubam a nota e o próprio Lighthouse avisa). O Lighthouse local no `npm run preview` não mede a Cloudflare.
+- O "5xx error rate" do Analytics da zona soma os subdomínios sem registro DNS (`app.`, `www.`, `dev.`), que só recebem robôs e devolvem 530. Para ver o site de verdade, filtrar Host = `victorptoledo.dev`.
+
 ### Google (SEO)
 - O build gera `sitemap-index.xml` e `robots.txt` a partir de `SITE_URL` + `BASE_PATH`. Na raiz do domínio, o `robots.txt` é lido pelo Google e já aponta o sitemap.
 - Search Console: propriedade do tipo "Domínio" com `victorptoledo.dev`. A verificação é por um registro TXT no DNS; como o DNS está na Cloudflare, o Google costuma oferecer verificar pela Cloudflare com um clique. Se pedir o TXT à mão: Cloudflare > o domínio > DNS > Records > Add record, tipo `TXT`, nome `@`, conteúdo `google-site-verification=...` copiado do Search Console.
