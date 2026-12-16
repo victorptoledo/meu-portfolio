@@ -171,6 +171,8 @@ const dadosEstruturados = {
         document.addEventListener('click', (e) => {
           if (menu.open && !menu.contains(e.target)) fecha();
         });
+        // Link para outra parte da mesma página (#servicos, #modelos): fecha a aba ao ir.
+        menu.querySelectorAll('.menu-areas-lista a').forEach((a) => a.addEventListener('click', fecha));
         menu.addEventListener('focusout', (e) => {
           if (e.relatedTarget && !menu.contains(e.relatedTarget)) fecha();
         });
