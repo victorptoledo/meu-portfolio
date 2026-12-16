@@ -36,6 +36,8 @@ export interface PaginaArea {
   // Case da coleção src/content/cases mostrado como exemplo.
   caseId: string;
   caseTitulo: string;
+  // Site de exemplo (src/pages/modelos/), com conteúdo fictício e fora do Google.
+  modelo?: { href: string; titulo: string; texto: string };
 }
 
 const AGENDA: Item = {
@@ -181,6 +183,12 @@ export const PAGINAS_AREA: PaginaArea[] = [
     ],
     caseId: 'nat-psicologia',
     caseTitulo: 'Um site de saúde que fiz',
+    modelo: {
+      href: '/modelos/esteticista/',
+      titulo: 'Um site de exemplo: estúdio de estética',
+      texto:
+        'Montei um site completo para um estúdio de estética que não existe, para você ver como o seu pode ficar: tratamentos, agenda, perguntas e botão de WhatsApp. Nomes, endereço e depoimentos são inventados.',
+    },
   },
   {
     slug: 'sites-para-pequenos-negocios',
@@ -237,5 +245,11 @@ export const PAGINAS_AREA: PaginaArea[] = [
     ],
     caseId: 'nat-psicologia',
     caseTitulo: 'Um site que fiz',
+    modelo: {
+      href: '/modelos/loja-online/',
+      titulo: 'Um site de exemplo: loja online',
+      texto:
+        'Montei uma loja online de meias que não existe, para você ver como a sua pode ficar: vitrine com filtro, carrinho, frete e política de troca. O pagamento é simulado, e nomes, preços e depoimentos são inventados.',
+    },
   },
 ];

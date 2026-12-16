@@ -1,0 +1,1104 @@
+---
+// Site de exemplo: loja online fictícia de meias, no estilo "Contraste" da galeria de estilos
+// (Unbounded + Karla, blocos de cor chapada, bordas grossas, caixa alta).
+// Vitrine, filtro, carrinho e checkout funcionam só no navegador: nada é enviado, nenhum dado
+// é pedido e não há pagamento. Preços e frete são de exemplo, e a faixa do layout diz isso.
+import '@fontsource-variable/unbounded/wght.css';
+import '@fontsource-variable/karla/wght.css';
+import Modelo from '../../layouts/Modelo.astro';
+import fonteTitulo from '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url';
+import fonteTexto from '@fontsource-variable/karla/files/karla-latin-wght-normal.woff2?url';
+
+type Padrao = 'listras' | 'bolinhas' | 'xadrez' | 'raios' | 'ondas' | 'kit';
+interface Produto {
+  id: string;
+  nome: string;
+  categoria: 'listras' | 'estampas' | 'kits';
+  preco: number;
+  padrao: Padrao;
+  cor: string;
+  detalhe: string;
+  selo?: string;
+}
+
+const produtos: Produto[] = [
+  { id: 'listra', nome: 'Listra Clássica', categoria: 'listras', preco: 29.9, padrao: 'listras', cor: '#2a2ae0', detalhe: '#ff6b4a', selo: 'Mais pedida' },
+  { id: 'bolinha', nome: 'Bolinha Miúda', categoria: 'estampas', preco: 29.9, padrao: 'bolinhas', cor: '#ff6b4a', detalhe: '#0d0d1a' },
+  { id: 'xadrez', nome: 'Xadrez de Vó', categoria: 'estampas', preco: 32.9, padrao: 'xadrez', cor: '#f4c430', detalhe: '#2a2ae0' },
+  { id: 'raio', nome: 'Raio Elétrico', categoria: 'estampas', preco: 32.9, padrao: 'raios', cor: '#0d0d1a', detalhe: '#f4c430', selo: 'Nova' },
+  { id: 'onda', nome: 'Onda Alta', categoria: 'listras', preco: 29.9, padrao: 'ondas', cor: '#1f9e6e', detalhe: '#f4f4ff' },
+  { id: 'kit', nome: 'Kit 3 pares Listras', categoria: 'kits', preco: 79.9, padrao: 'kit', cor: '#2a2ae0', detalhe: '#ff6b4a' },
+];
+
+const real = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+const filtros = [
+  { valor: 'todas', texto: 'Todas' },
+  { valor: 'listras', texto: 'Listras' },
+  { valor: 'estampas', texto: 'Estampas' },
+  { valor: 'kits', texto: 'Kits' },
+];
+
+const passos = [
+  { titulo: 'Escolha', texto: 'Separe os pares no carrinho. Tamanho único, do 34 ao 43.' },
+  { titulo: 'Pague', texto: 'Pix ou cartão em até 3 vezes, num ambiente de pagamento seguro.' },
+  { titulo: 'Receba', texto: 'Postamos em até 2 dias úteis e você acompanha a entrega pelo código de rastreio.' },
+];
+
+const depoimentos = [
+  { texto: 'Comprei o kit de listras e já voltei para buscar a de raio. As cores não desbotaram na lavagem.', nome: 'Renata S.' },
+  { texto: 'Chegou antes do prazo e com um bilhete escrito à mão. Detalhe que faz diferença.', nome: 'Diego F.' },
+  { texto: 'Troquei um par sem dor de cabeça: mandei mensagem e me responderam no mesmo dia.', nome: 'Aline P.' },
+];
+
+const perguntas = [
+  { p: 'Qual é o tamanho das meias?', r: 'Tamanho único, que serve do 34 ao 43. O tecido tem elastano e não aperta o tornozelo.' },
+  { p: 'Quanto tempo demora a entrega?', r: 'Postamos em até 2 dias úteis. O prazo dos Correios aparece no carrinho antes de você pagar.' },
+  { p: 'Posso trocar se não gostar?', r: 'Pode. Você tem 7 dias depois de receber para desistir da compra, como manda o Código de Defesa do Consumidor, e 30 dias para trocar por outro modelo.' },
+  { p: 'Vocês vendem no atacado?', r: 'Vendemos para lojas a partir de 50 pares. Fale com a gente pelo WhatsApp.' },
+];
+
+const AVISO_WHATS = 'Site de exemplo: na loja de verdade, este botão abre o WhatsApp do atendimento.';
+const FRETES = [
+  { id: 'padrao', nome: 'Entrega padrão', prazo: 'de 5 a 8 dias úteis', valor: 15 },
+  { id: 'expressa', nome: 'Entrega expressa', prazo: 'de 2 a 3 dias úteis', valor: 25 },
+];
+---
+
+<Modelo
+  titulo="Ponto Listrado, meias estampadas (site de exemplo)"
+  descricao="Site de exemplo de uma loja online fictícia, com vitrine, carrinho e checkout simulados, feito por Victor Toledo."
+  voltar="/sites-para-pequenos-negocios/"
+  voltarTexto="Voltar para a página de sites para pequenos negócios"
+  corClara="#ffffff"
+  corEscura="#0d0d1a"
+  fontes={[fonteTitulo, fonteTexto]}
+>
+  <header class="topo">
+    <div class="caixa topo-linha">
+      <a class="marca" href="#conteudo" aria-label="Ponto Listrado, início">
+        <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true">
+          <rect width="30" height="30" fill="var(--azul)"></rect>
+          <path d="M0 8h30M0 15h30M0 22h30" stroke="var(--coral)" stroke-width="3.5"></path>
+        </svg>
+        <span>Ponto Listrado</span>
+      </a>
+      <nav aria-label="Seções">
+        <ul class="menu">
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#como-comprar">Como comprar</a></li>
+          <li><a href="#trocas">Trocas</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </nav>
+      <div class="topo-acoes">
+        <button class="quadrado" type="button" data-botao-tema aria-pressed="false" aria-label="Modo escuro">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"></path></svg>
+        </button>
+        <button class="botao-carrinho" type="button" id="abre-carrinho" aria-haspopup="dialog" aria-label="Carrinho, 0 itens">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path><circle cx="9" cy="19.5" r="1.6" fill="currentColor"></circle><circle cx="17" cy="19.5" r="1.6" fill="currentColor"></circle></svg>
+          <span class="contador" id="contador" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="caixa">
+        <h1>Meias que falam por você.</h1>
+      </div>
+      <div class="divisao">
+        <div class="bloco-coral">
+          <p>Meias de algodão com estampa própria, feitas em pequenos lotes. Entrega para todo o Brasil e troca sem complicação.</p>
+        </div>
+        <div class="bloco-azul">
+          <a class="botao botao-branco" href="#produtos">Ver produtos</a>
+          <a class="botao botao-contorno-branco" href="#como-comprar">Como comprar</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="produtos" aria-labelledby="t-produtos">
+      <div class="caixa">
+        <h2 id="t-produtos" class="revela">Produtos</h2>
+        <div class="filtros" role="group" aria-label="Filtrar produtos">
+          {
+            filtros.map((f, i) => (
+              <button type="button" class="filtro" data-filtro={f.valor} aria-pressed={i === 0 ? 'true' : 'false'}>
+                {f.texto}
+              </button>
+            ))
+          }
+        </div>
+        <p class="nota" id="resultado" role="status">{produtos.length} produtos</p>
+        <ul class="vitrine">
+          {
+            produtos.map((p, i) => (
+              <li class="produto revela" data-categoria={p.categoria} style={`--i:${i % 3}`}>
+                <div class="produto-arte" style={`--meia:${p.cor};--meia-detalhe:${p.detalhe}`}>
+                  {p.selo && <span class="selo">{p.selo}</span>}
+                  <svg viewBox="0 0 120 150" aria-hidden="true">
+                    <defs>
+                      <clipPath id={`meia-${p.id}`}>
+                        <path d="M34 8H76V84L106 103Q118 111 112 126Q104 141 88 134L46 112Q32 104 34 88Z" />
+                      </clipPath>
+                    </defs>
+                    {p.padrao === 'kit' && (
+                      <g transform="translate(-14 6) rotate(-8 60 75)" opacity=".55">
+                        <path d="M34 8H76V84L106 103Q118 111 112 126Q104 141 88 134L46 112Q32 104 34 88Z" fill="var(--meia-detalhe)" />
+                      </g>
+                    )}
+                    <g clip-path={`url(#meia-${p.id})`}>
+                      <rect width="120" height="150" fill="var(--meia)" />
+                      {(p.padrao === 'listras' || p.padrao === 'kit') &&
+                        [30, 48, 66, 84, 102, 120].map((y) => <rect y={y} width="120" height="8" fill="var(--meia-detalhe)" />)}
+                      {p.padrao === 'bolinhas' &&
+                        [0, 1, 2, 3, 4, 5, 6].flatMap((l) =>
+                          [0, 1, 2, 3, 4].map((c) => <circle cx={30 + c * 20 + (l % 2) * 10} cy={30 + l * 17} r="4" fill="var(--meia-detalhe)" />)
+                        )}
+                      {p.padrao === 'xadrez' && (
+                        <>
+                          {[30, 54, 78, 102, 126].map((y) => <rect y={y} width="120" height="10" fill="var(--meia-detalhe)" opacity=".55" />)}
+                          {[38, 62, 86, 110].map((x) => <rect x={x} width="10" height="150" fill="var(--meia-detalhe)" opacity=".55" />)}
+                        </>
+                      )}
+                      {p.padrao === 'raios' &&
+                        [34, 74, 114].map((y) => <path d={`M30 ${y} l22 -8 -6 10 26 -9 -8 14 34 -12`} fill="none" stroke="var(--meia-detalhe)" stroke-width="5" stroke-linejoin="round" />)}
+                      {p.padrao === 'ondas' &&
+                        [34, 58, 82, 106, 130].map((y) => <path d={`M20 ${y}q10-8 20 0t20 0 20 0 20 0 20 0`} fill="none" stroke="var(--meia-detalhe)" stroke-width="5" />)}
+                      <rect width="120" height="22" y="0" fill="var(--meia-detalhe)" />
+                    </g>
+                  </svg>
+                </div>
+                <div class="produto-info">
+                  <h3>{p.nome}</h3>
+                  <p class="preco">{real(p.preco)}</p>
+                  <button type="button" class="botao botao-azul adicionar" data-id={p.id} data-nome={p.nome} data-preco={p.preco}>
+                    Adicionar<span class="visualmente-oculto"> {p.nome} ao carrinho</span>
+                  </button>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="faixa-escura" id="como-comprar" aria-labelledby="t-como">
+      <div class="caixa">
+        <h2 id="t-como" class="revela">Como comprar</h2>
+        <ol class="passos">
+          {
+            passos.map((p, i) => (
+              <li class="revela" style={`--i:${i}`}>
+                <span class="passo-num" aria-hidden="true">0{i + 1}</span>
+                <h3>{p.titulo}</h3>
+                <p>{p.texto}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section id="trocas" aria-labelledby="t-trocas">
+      <div class="caixa trocas">
+        <h2 id="t-trocas" class="revela">Trocas e devoluções</h2>
+        <div class="trocas-texto">
+          <p class="revela">
+            Comprou pela internet e mudou de ideia? Você tem <strong>7 dias</strong> a partir do recebimento para devolver e receber o valor de
+            volta, como garante o Código de Defesa do Consumidor.
+          </p>
+          <p class="revela">
+            Para trocar por outro modelo, o prazo é de <strong>30 dias</strong>. A meia precisa estar sem uso e com a etiqueta. A primeira troca
+            é por nossa conta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa-suave" aria-labelledby="t-depoimentos">
+      <div class="caixa">
+        <h2 id="t-depoimentos" class="revela">Quem já comprou</h2>
+        <ul class="depoimentos">
+          {
+            depoimentos.map((d, i) => (
+              <li class="revela" style={`--i:${i}`}>
+                <figure>
+                  <blockquote>
+                    <p>{d.texto}</p>
+                  </blockquote>
+                  <figcaption>
+                    {d.nome} <span>· depoimento fictício</span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section id="duvidas" aria-labelledby="t-duvidas">
+      <div class="caixa estreita">
+        <h2 id="t-duvidas" class="revela">Dúvidas</h2>
+        <div class="perguntas">
+          {
+            perguntas.map((q) => (
+              <details>
+                <summary>{q.p}</summary>
+                <p>{q.r}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="caixa rodape-grade">
+      <div>
+        <p class="rodape-marca">Ponto Listrado</p>
+        <p>Atendimento de segunda a sexta, das 9h às 18h.</p>
+        <p>atendimento@example.com · (00) 00000-0000</p>
+        <a class="botao botao-coral" href="#duvidas" data-exemplo={AVISO_WHATS}>Falar no WhatsApp</a>
+      </div>
+      <div class="rodape-legal">
+        <p>Ponto Listrado Comércio de Meias Ltda. (empresa fictícia) · CNPJ 00.000.000/0000-00</p>
+        <p>Rua do Comércio, 000, Bairro Exemplo, Cidade Exemplo</p>
+        <p>Modelo de site feito por <a href="/sites-para-pequenos-negocios/">Victor Toledo</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="carrinho" aria-labelledby="t-carrinho">
+    <div class="painel">
+      <div class="painel-topo">
+        <h2 id="t-carrinho">Carrinho</h2>
+        <button type="button" class="quadrado" id="fecha-carrinho" aria-label="Fechar carrinho">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4"></path></svg>
+        </button>
+      </div>
+
+      <div id="etapa-carrinho">
+        <p class="vazio" id="vazio">O carrinho está vazio.</p>
+        <ul class="itens" id="itens"></ul>
+        <div id="resumo" hidden>
+          <fieldset class="fretes">
+            <legend>Frete de exemplo</legend>
+            {
+              FRETES.map((f, i) => (
+                <label>
+                  <input type="radio" name="frete" value={f.valor} checked={i === 0} />
+                  <span>
+                    {f.nome}, {f.prazo}
+                  </span>
+                  <strong>{real(f.valor)}</strong>
+                </label>
+              ))
+            }
+          </fieldset>
+          <dl class="totais">
+            <dt>Produtos</dt>
+            <dd id="subtotal"></dd>
+            <dt>Frete</dt>
+            <dd id="frete"></dd>
+            <dt class="total">Total</dt>
+            <dd class="total" id="total"></dd>
+          </dl>
+          <button type="button" class="botao botao-azul largo" id="finalizar">Finalizar compra</button>
+        </div>
+      </div>
+
+      <div id="etapa-checkout" hidden>
+        <p class="checkout-selo">Pedido de exemplo</p>
+        <p>
+          <strong>Este é um site de exemplo.</strong> Nenhum pedido foi feito, nenhum dado foi pedido e nada foi cobrado.
+        </p>
+        <p>
+          Na loja de verdade, aqui entram o endereço de entrega e o pagamento por Pix ou cartão, numa página de um serviço de pagamento. A loja
+          não guarda o número do cartão.
+        </p>
+        <p id="checkout-resumo" class="checkout-resumo"></p>
+        <button type="button" class="botao botao-azul largo" id="voltar-loja">Voltar à loja</button>
+      </div>
+    </div>
+  </dialog>
+</Modelo>
+
+<script is:inline>
+  (() => {
+    const real = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const carrinho = new Map();
+    const dialogo = document.getElementById('carrinho');
+    const abre = document.getElementById('abre-carrinho');
+    const contador = document.getElementById('contador');
+    const lista = document.getElementById('itens');
+    const vazio = document.getElementById('vazio');
+    const resumo = document.getElementById('resumo');
+    const etapaCarrinho = document.getElementById('etapa-carrinho');
+    const etapaCheckout = document.getElementById('etapa-checkout');
+
+    const frete = () => Number(document.querySelector('input[name="frete"]:checked').value);
+    const quantidade = () => [...carrinho.values()].reduce((s, i) => s + i.qtd, 0);
+    const subtotal = () => [...carrinho.values()].reduce((s, i) => s + i.qtd * i.preco, 0);
+
+    const desenha = () => {
+      const qtd = quantidade();
+      contador.textContent = String(qtd);
+      contador.classList.toggle('cheio', qtd > 0);
+      abre.setAttribute('aria-label', `Carrinho, ${qtd} ${qtd === 1 ? 'item' : 'itens'}`);
+      vazio.hidden = qtd > 0;
+      resumo.hidden = qtd === 0;
+      lista.replaceChildren(
+        ...[...carrinho.entries()].map(([id, i]) => {
+          const li = document.createElement('li');
+          li.innerHTML = `<span class="item-nome"></span><span class="item-qtd"><button type="button" data-menos="${id}">−</button><span aria-live="polite"></span><button type="button" data-mais="${id}">+</button></span><strong></strong>`;
+          li.querySelector('.item-nome').textContent = i.nome;
+          li.querySelector('.item-qtd span').textContent = String(i.qtd);
+          li.querySelector('[data-menos]').setAttribute('aria-label', `Tirar um par de ${i.nome}`);
+          li.querySelector('[data-mais]').setAttribute('aria-label', `Pôr mais um par de ${i.nome}`);
+          li.querySelector('strong').textContent = real(i.qtd * i.preco);
+          return li;
+        })
+      );
+      document.getElementById('subtotal').textContent = real(subtotal());
+      document.getElementById('frete').textContent = real(frete());
+      document.getElementById('total').textContent = real(subtotal() + frete());
+    };
+
+    document.querySelectorAll('.adicionar').forEach((b) =>
+      b.addEventListener('click', () => {
+        const { id, nome, preco } = b.dataset;
+        const item = carrinho.get(id) || { nome, preco: Number(preco), qtd: 0 };
+        item.qtd += 1;
+        carrinho.set(id, item);
+        desenha();
+        contador.classList.remove('pulo');
+        void contador.offsetWidth;
+        contador.classList.add('pulo');
+        window.modeloAviso(`${nome} foi para o carrinho.`);
+      })
+    );
+
+    lista.addEventListener('click', (e) => {
+      const mais = e.target.closest('[data-mais]');
+      const menos = e.target.closest('[data-menos]');
+      const id = (mais || menos)?.dataset.mais || (mais || menos)?.dataset.menos;
+      if (!id) return;
+      const item = carrinho.get(id);
+      item.qtd += mais ? 1 : -1;
+      if (item.qtd <= 0) carrinho.delete(id);
+      desenha();
+      const alvo = lista.querySelector(`[data-${mais ? 'mais' : 'menos'}="${id}"]`);
+      (alvo || document.getElementById('fecha-carrinho')).focus();
+    });
+    document.querySelectorAll('input[name="frete"]').forEach((r) => r.addEventListener('change', desenha));
+
+    const mostraCarrinho = () => {
+      etapaCarrinho.hidden = false;
+      etapaCheckout.hidden = true;
+    };
+    abre.addEventListener('click', () => {
+      mostraCarrinho();
+      desenha();
+      dialogo.showModal();
+    });
+    document.getElementById('fecha-carrinho').addEventListener('click', () => dialogo.close());
+    dialogo.addEventListener('click', (e) => {
+      if (e.target === dialogo) dialogo.close();
+    });
+    document.getElementById('finalizar').addEventListener('click', () => {
+      document.getElementById('checkout-resumo').textContent =
+        `Resumo de exemplo: ${quantidade()} ${quantidade() === 1 ? 'par' : 'pares'}, total ${real(subtotal() + frete())}.`;
+      etapaCarrinho.hidden = true;
+      etapaCheckout.hidden = false;
+      etapaCheckout.querySelector('button').focus();
+    });
+    document.getElementById('voltar-loja').addEventListener('click', () => {
+      carrinho.clear();
+      desenha();
+      dialogo.close();
+    });
+
+    // Filtro da vitrine.
+    const filtros = document.querySelectorAll('.filtro');
+    const produtos = document.querySelectorAll('.produto');
+    filtros.forEach((f) =>
+      f.addEventListener('click', () => {
+        filtros.forEach((o) => o.setAttribute('aria-pressed', String(o === f)));
+        let n = 0;
+        produtos.forEach((p) => {
+          const mostra = f.dataset.filtro === 'todas' || p.dataset.categoria === f.dataset.filtro;
+          p.hidden = !mostra;
+          if (mostra) n += 1;
+        });
+        document.getElementById('resultado').textContent = `${n} ${n === 1 ? 'produto' : 'produtos'}`;
+      })
+    );
+    desenha();
+  })();
+</script>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    --fundo: #ffffff;
+    --superficie: #f1f1f8;
+    --texto: #0d0d1a;
+    --suave: #45455a;
+    --azul: #2a2ae0;
+    --azul-texto: #ffffff;
+    --coral: #ff6b4a;
+    --coral-texto: #0d0d1a;
+    --link: #2a2ae0;
+    --faixa-fundo: #0d0d1a;
+    --faixa-texto: #ffffff;
+    --titulo: 'Unbounded Variable', system-ui, sans-serif;
+    --corpo: 'Karla Variable', system-ui, sans-serif;
+  }
+  :root[data-tema='escuro'] {
+    color-scheme: dark;
+    --fundo: #0d0d1a;
+    --superficie: #18182c;
+    --texto: #f4f4ff;
+    --suave: #b0b0c8;
+    --azul: #3a3aff;
+    --azul-texto: #ffffff;
+    --link: #a7a7ff;
+    --faixa-fundo: #f4f4ff;
+    --faixa-texto: #0d0d1a;
+  }
+  body {
+    background: var(--fundo);
+    color: var(--texto);
+    font: 400 18px/1.6 var(--corpo);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--titulo);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 0;
+  }
+  h2 {
+    font-size: clamp(32px, 6vw, 64px);
+    margin-bottom: 32px;
+  }
+  p {
+    margin: 0 0 1em;
+  }
+  a {
+    color: var(--link);
+  }
+  :focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 3px;
+  }
+  .visualmente-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .caixa {
+    width: min(100% - 40px, 1200px);
+    margin-inline: auto;
+  }
+  .estreita {
+    width: min(100% - 40px, 820px);
+  }
+  section {
+    padding: 80px 0;
+    scroll-margin-top: 72px;
+  }
+  .nota {
+    color: var(--suave);
+    font-size: 16px;
+  }
+
+  /* Topo */
+  .topo {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--fundo);
+    border-bottom: 3px solid var(--texto);
+  }
+  .topo-linha {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 68px;
+  }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 800 17px var(--titulo);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: var(--texto);
+    text-decoration: none;
+    min-height: 44px;
+  }
+  .menu {
+    display: flex;
+    list-style: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+  }
+  .menu a {
+    display: inline-block;
+    padding: 10px 14px;
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 15px;
+  }
+  .menu a:hover {
+    background: var(--coral);
+    color: var(--coral-texto);
+  }
+  .topo-acoes {
+    display: flex;
+    gap: 8px;
+  }
+  .quadrado,
+  .botao-carrinho {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 3px solid var(--texto);
+    background: var(--fundo);
+    color: var(--texto);
+    cursor: pointer;
+    position: relative;
+    padding: 0;
+  }
+  .quadrado[aria-pressed='true'] {
+    background: var(--texto);
+    color: var(--fundo);
+  }
+  .botao-carrinho {
+    width: 52px;
+    background: var(--azul);
+    color: var(--azul-texto);
+    border-color: var(--azul);
+  }
+  .contador {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 5px;
+    border-radius: 12px;
+    background: var(--coral);
+    color: var(--coral-texto);
+    font: 800 12px/24px var(--titulo);
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  .contador.cheio {
+    opacity: 1;
+    transform: none;
+  }
+  @media (max-width: 820px) {
+    .menu {
+      display: none;
+    }
+    .topo-acoes {
+      margin-left: auto;
+    }
+  }
+
+  /* Botões */
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 24px;
+    font: 800 14px var(--titulo);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border: 3px solid transparent;
+    cursor: pointer;
+  }
+  .botao-branco {
+    background: #ffffff;
+    color: #0d0d1a;
+  }
+  .botao-contorno-branco {
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+  .botao-azul {
+    background: var(--azul);
+    color: var(--azul-texto);
+  }
+  .botao-coral {
+    background: var(--coral);
+    color: var(--coral-texto);
+  }
+  .largo {
+    width: 100%;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 48px 0 0;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 10.5vw, 132px);
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    max-width: 12ch;
+  }
+  .divisao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 40px;
+    border-block: 3px solid var(--texto);
+  }
+  .bloco-coral {
+    background: var(--coral);
+    color: var(--coral-texto);
+    padding: 40px max(20px, calc((100vw - 1200px) / 2));
+    padding-right: 40px;
+    font-size: 21px;
+    font-weight: 500;
+  }
+  .bloco-coral p {
+    margin: 0;
+    max-width: 38ch;
+  }
+  .bloco-azul {
+    background: var(--azul);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    padding: 40px;
+  }
+  @media (max-width: 760px) {
+    .divisao {
+      grid-template-columns: 1fr;
+    }
+    .bloco-coral,
+    .bloco-azul {
+      padding: 28px 20px;
+    }
+  }
+
+  /* Vitrine */
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .filtro {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 3px solid var(--texto);
+    background: var(--fundo);
+    color: var(--texto);
+    font: 700 15px var(--corpo);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .filtro[aria-pressed='true'] {
+    background: var(--texto);
+    color: var(--fundo);
+  }
+  .vitrine {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 24px;
+  }
+  .produto {
+    box-shadow: 6px 6px 0 var(--azul);
+    border: 3px solid var(--texto);
+    background: var(--fundo);
+    display: flex;
+    flex-direction: column;
+  }
+  .produto[hidden] {
+    display: none;
+  }
+  .produto-arte {
+    background: var(--superficie);
+    border-bottom: 3px solid var(--texto);
+    padding: 24px 24px 16px;
+    position: relative;
+  }
+  .produto-arte svg {
+    width: 62%;
+    margin-inline: auto;
+  }
+  .selo {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--coral);
+    color: var(--coral-texto);
+    font: 800 12px var(--titulo);
+    text-transform: uppercase;
+    padding: 6px 10px;
+  }
+  .produto-info {
+    padding: 20px;
+    display: grid;
+    gap: 12px;
+  }
+  .produto-info h3 {
+    font-size: 18px;
+    line-height: 1.15;
+  }
+  .preco {
+    margin: 0;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  /* Como comprar */
+  .faixa-escura {
+    background: var(--texto);
+    color: var(--fundo);
+  }
+  .passos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 0;
+  }
+  .passos li {
+    border-left: 3px solid currentColor;
+    padding: 4px 28px 8px;
+  }
+  .passo-num {
+    display: block;
+    font: 800 48px/1 var(--titulo);
+    color: var(--coral);
+    margin-bottom: 16px;
+  }
+  .passos h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .passos p {
+    margin: 0;
+  }
+
+  /* Trocas */
+  .trocas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .trocas-texto p {
+    font-size: 20px;
+    max-width: 52ch;
+  }
+  @media (max-width: 760px) {
+    .trocas {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  /* Depoimentos */
+  .faixa-suave {
+    background: var(--superficie);
+  }
+  .depoimentos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 24px;
+  }
+  .depoimentos figure {
+    margin: 0;
+    height: 100%;
+    border: 3px solid var(--texto);
+    background: var(--fundo);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .depoimentos blockquote {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .depoimentos figcaption {
+    font-weight: 700;
+    margin-top: 16px;
+  }
+  .depoimentos figcaption span {
+    font-weight: 400;
+    color: var(--suave);
+  }
+
+  /* Dúvidas */
+  .perguntas details {
+    border-top: 3px solid var(--texto);
+  }
+  .perguntas details:last-child {
+    border-bottom: 3px solid var(--texto);
+  }
+  .perguntas summary {
+    cursor: pointer;
+    list-style: none;
+    font: 700 20px/1.3 var(--corpo);
+    padding: 20px 44px 20px 0;
+    position: relative;
+  }
+  .perguntas summary::-webkit-details-marker {
+    display: none;
+  }
+  .perguntas summary::after {
+    content: '';
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin-top: -12px;
+    border-right: 4px solid var(--texto);
+    border-bottom: 4px solid var(--texto);
+    transform: rotate(45deg);
+  }
+  .perguntas details[open] summary::after {
+    transform: translateY(8px) rotate(-135deg);
+  }
+  .perguntas details p {
+    margin: 0;
+    padding-bottom: 22px;
+    color: var(--suave);
+  }
+
+  /* Rodapé */
+  .rodape {
+    background: var(--texto);
+    color: var(--fundo);
+    padding: 56px 0 64px;
+    font-size: 16px;
+  }
+  .rodape a:not(.botao) {
+    color: inherit;
+    display: inline-block;
+    padding: 4px 0;
+  }
+  .rodape-grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .rodape-marca {
+    font: 800 28px var(--titulo);
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+  }
+  .rodape-legal p {
+    margin-bottom: 6px;
+  }
+  @media (max-width: 760px) {
+    .rodape-grade {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Carrinho */
+  dialog {
+    margin: 0 0 0 auto;
+    height: 100%;
+    max-height: none;
+    width: min(100%, 440px);
+    border: 0;
+    border-left: 3px solid var(--texto);
+    padding: 0;
+    background: var(--fundo);
+    color: var(--texto);
+  }
+  dialog::backdrop {
+    background: rgb(13 13 26 / 0.6);
+  }
+  .painel {
+    padding: 24px;
+  }
+  .painel-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .painel-topo h2 {
+    font-size: 28px;
+    margin: 0;
+  }
+  .itens {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+  }
+  .itens li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 2px solid var(--superficie);
+  }
+  .item-nome {
+    font-weight: 700;
+    grid-column: 1 / -1;
+  }
+  .item-qtd {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .item-qtd button {
+    width: 44px;
+    height: 44px;
+    border: 3px solid var(--texto);
+    background: var(--fundo);
+    color: var(--texto);
+    font: 700 20px var(--corpo);
+    cursor: pointer;
+  }
+  .fretes {
+    border: 3px solid var(--texto);
+    margin: 0 0 20px;
+    padding: 12px 16px;
+  }
+  .fretes legend {
+    font: 800 13px var(--titulo);
+    text-transform: uppercase;
+    padding: 0 6px;
+  }
+  .fretes label {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .fretes input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--azul);
+  }
+  .totais {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 0;
+    margin: 0 0 20px;
+  }
+  .totais dd {
+    margin: 0;
+    text-align: right;
+  }
+  .totais .total {
+    font: 800 20px var(--titulo);
+    padding-top: 8px;
+    border-top: 3px solid var(--texto);
+  }
+  .checkout-selo {
+    display: inline-block;
+    background: var(--coral);
+    color: var(--coral-texto);
+    font: 800 13px var(--titulo);
+    text-transform: uppercase;
+    padding: 6px 10px;
+  }
+  .checkout-resumo {
+    font-weight: 700;
+  }
+
+  /* Movimento: entrada deslizando da esquerda, cartões que se deslocam no hover. */
+  @media (prefers-reduced-motion: no-preference) {
+    .revela-js .revela:not(.visivel) {
+      opacity: 0;
+    }
+    .revela-js .revela.visivel {
+      animation: desliza 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+      animation-delay: calc(var(--i, 0) * 110ms);
+    }
+    @keyframes desliza {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+    }
+    .produto,
+    .depoimentos figure,
+    .botao,
+    .filtro {
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .produto:hover,
+    .depoimentos figure:hover {
+      transform: translate(-4px, -4px);
+    }
+    .produto:hover .produto-arte svg {
+      transform: rotate(-6deg);
+    }
+    .produto-arte svg {
+      transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+    }
+    .botao:hover,
+    .filtro:hover {
+      transform: translate(-2px, -2px);
+    }
+    .contador {
+      transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+    }
+    .contador.pulo {
+      animation: pulo 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+    @keyframes pulo {
+      50% {
+        transform: scale(1.35);
+      }
+    }
+    dialog[open] {
+      animation: entra 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @keyframes entra {
+      from {
+        transform: translateX(40px);
+        opacity: 0;
+      }
+    }
+    .perguntas summary::after {
+      transition: transform 0.2s ease;
+    }
+  }
+</style>
