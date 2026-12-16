@@ -17,6 +17,8 @@ npm run preview  # serve o dist/
 ## Onde mexer
 - `src/data/perfil.ts`: nome, textos do topo, serviços, experiência, stack, e-mail e links. A experiência não cita nome de empresa empregadora nem de cliente de consultoria. A foto também entra aqui (`FOTO`).
 - WhatsApp, também em `src/data/perfil.ts`: o número vai em `WHATSAPP`, só dígitos no formato 55DDDNÚMERO (por exemplo `5511999999999`). Vazio, o botão some e a frase do contato deixa de citar o WhatsApp. A mensagem pronta fica em `MENSAGEM_WHATSAPP`.
+- `src/data/areas.ts`: páginas por área (`/sites-para-psicologos/`, `/sites-para-profissionais-de-saude/`, `/sites-para-pequenos-negocios/`). Cada item do array vira uma página pelo `src/pages/[area].astro`, entra no sitemap, no rodapé e na lista "Sites por área" da página inicial. Para criar outra, acrescente um item com `slug` novo; o case de exemplo (`caseId`) precisa existir e não ser rascunho.
+- `src/components/`: cabeçalho (`Topo`), "Como funciona" (`Etapas`), `Contato` e `Rodape`, usados em todas as páginas.
 - `src/content/cases/`: um arquivo Markdown por case, com as imagens numa pasta de mesmo nome.
 - `src/components/Logo.astro` e `public/favicon.svg`: logo (chaves com o v).
 - `src/pages/index.astro`: a página e os estilos das seções. `src/styles/global.css`: cores e estilos gerais (modo claro e escuro).

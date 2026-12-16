@@ -1,0 +1,38 @@
+---
+// Seção "Como funciona" (ETAPAS em src/data/perfil.ts), igual em todas as páginas.
+import { ETAPAS } from '../data/perfil';
+---
+
+<section id="como-funciona">
+  <div class="container">
+    <p class="rotulo">Como funciona</p>
+    <h2 class="secao-titulo revela">Do primeiro contato ao site no ar.</h2>
+    <ol class="etapas">
+      {
+        ETAPAS.map((e, i) => (
+          <li class="cartao revela" style={`--i: ${Math.min(i, 2)}`}>
+            <span class="etapa-numero" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{e.titulo}</h3>
+            <p>{e.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .etapas {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .etapa-numero {
+    font-family: var(--fonte-mono);
+    font-size: 0.9rem;
+    color: var(--destaque-texto);
+  }
+</style>

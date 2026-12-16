@@ -3,30 +3,25 @@ import { Picture } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
+import Topo from '../components/Topo.astro';
+import Etapas from '../components/Etapas.astro';
+import Contato from '../components/Contato.astro';
+import Rodape from '../components/Rodape.astro';
+import { PAGINAS_AREA } from '../data/areas';
+import { LINK_WHATSAPP as linkWhatsapp } from '../lib/whatsapp';
 import {
   NOME,
   CARGO,
   STACK_CURTA,
-  EMAIL,
-  LINKEDIN,
-  GITHUB,
   WHATSAPP,
-  MENSAGEM_WHATSAPP,
   FOTO,
   APRESENTACAO,
   DESTAQUES,
   ENTREGAS,
   TRAJETORIA,
   STACK,
-  ETAPAS,
 } from '../data/perfil';
 
-// No site publicado na raiz, o botão passa por /whatsapp para a Cloudflare contar o clique
-// (sem cookie, veja astro.config.mjs). No npm run dev não existe esse redirecionamento.
-const whatsappContado = import.meta.env.PROD && import.meta.env.BASE_URL === '/';
-const linkWhatsapp = whatsappContado
-  ? '/whatsapp'
-  : `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}`;
 
 const cases = (await getCollection('cases', ({ data }) => !data.rascunho)).sort(
   (a, b) => a.data.ordem - b.data.ordem || b.data.ano - a.data.ano,
@@ -49,30 +44,7 @@ const casesRenderizados = await Promise.all(
 
 <Base>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-  <header class="topo">
-    <div class="container topo-linha">
-      <a class="marca" href="#inicio" aria-label={`${NOME}, início`}>
-        <Logo tamanho={34} decorativo />
-        <span>{NOME}</span>
-      </a>
-      <div class="topo-acoes">
-        <nav aria-label="Seções">
-          <a href="#servicos">Serviços</a>
-          <a href="#cases">Trabalhos</a>
-          <a href="#contato" class="nav-contato">Contato</a>
-        </nav>
-        <button type="button" id="tema-botao" class="tema-botao" aria-label="Modo escuro" aria-pressed="false">
-          <svg class="icone-lua" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
-          </svg>
-          <svg class="icone-sol" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
+  <Topo inicial />
 
   <main id="conteudo">
     <section id="inicio" class="hero">
@@ -150,6 +122,18 @@ const casesRenderizados = await Promise.all(
             ))
           }
         </div>
+        <nav class="areas revela" aria-label="Sites por área">
+          <h3>Sites por área</h3>
+          <ul class="areas-lista">
+            {
+              PAGINAS_AREA.map((p) => (
+                <li>
+                  <a href={`${import.meta.env.BASE_URL}${p.slug}/`}>Sites para {p.nomeCurto.toLowerCase()}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
         <div class="experiencia revela">
           <div>
             <h3>Experiência</h3>
@@ -243,147 +227,15 @@ const casesRenderizados = await Promise.all(
       </div>
     </section>
 
-    <section id="como-funciona">
-      <div class="container">
-        <p class="rotulo">Como funciona</p>
-        <h2 class="secao-titulo revela">Do primeiro contato ao site no ar.</h2>
-        <ol class="etapas">
-          {
-            ETAPAS.map((e, i) => (
-              <li class="cartao revela" style={`--i: ${Math.min(i, 2)}`}>
-                <span class="etapa-numero" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{e.titulo}</h3>
-                <p>{e.texto}</p>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </section>
+    <Etapas />
 
-    <section id="contato" class="contato">
-      <div class="container">
-        <p class="rotulo">Contato</p>
-        <h2 class="secao-titulo revela">Precisa de um site ou de um sistema? Me conte.</h2>
-        <p class="contato-texto">
-          {WHATSAPP ? 'Escreva por e-mail, WhatsApp ou LinkedIn.' : 'Escreva por e-mail ou pelo LinkedIn.'} Diga o que você precisa e para quando, e eu volto com perguntas ou com uma proposta.
-        </p>
-        <div class="contato-links">
-          <a class="botao botao-primario" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          {
-            WHATSAPP && (
-              <a
-                class="botao botao-secundario"
-                href={linkWhatsapp}
-                target="_blank"
-                rel="noopener nofollow"
-                aria-label="WhatsApp, abre em nova aba"
-              >
-                WhatsApp ↗
-              </a>
-            )
-          }
-          <a class="botao botao-secundario" href={LINKEDIN} target="_blank" rel="noopener" aria-label="LinkedIn, abre em nova aba">LinkedIn ↗</a>
-          <a class="botao botao-secundario" href={GITHUB} target="_blank" rel="noopener" aria-label="GitHub, abre em nova aba">GitHub ↗</a>
-        </div>
-      </div>
-    </section>
+    <Contato />
   </main>
 
-  <footer class="rodape">
-    <div class="container">
-      <p>© {new Date().getFullYear()} {NOME}. Código deste site aberto no <a href={`${GITHUB}/meu-portfolio`}>GitHub</a>.</p>
-      <p class="rodape-medicao">
-        Este site não usa cookies. Conto as visitas pela Cloudflare{WHATSAPP && whatsappContado ? ' e quantas vezes os botões do WhatsApp são clicados' : ''}, sem identificar quem visitou.
-      </p>
-    </div>
-  </footer>
+  <Rodape />
 </Base>
 
 <style>
-  .topo {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: color-mix(in srgb, var(--fundo) 88%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--borda);
-  }
-  .topo-linha {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 64px;
-  }
-  .topo-acoes {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  /* Sem JS o botão não aparece: o site segue o sistema */
-  .tema-botao {
-    display: none;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid var(--borda);
-    border-radius: 999px;
-    background: var(--superficie);
-    color: var(--texto);
-    cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease;
-  }
-  :global(html.tema-js) .tema-botao {
-    display: inline-grid;
-  }
-  .tema-botao:hover {
-    border-color: var(--destaque-texto);
-  }
-  .tema-botao .icone-sol {
-    display: none;
-  }
-  .tema-botao[aria-pressed='true'] .icone-lua {
-    display: none;
-  }
-  .tema-botao[aria-pressed='true'] .icone-sol {
-    display: block;
-  }
-  .marca {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    font-weight: 700;
-    color: var(--texto);
-    text-decoration: none;
-    letter-spacing: -0.01em;
-  }
-  nav {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-  }
-  nav a {
-    color: var(--texto-suave);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.95rem;
-  }
-  nav a:hover {
-    color: var(--texto);
-  }
-  .nav-contato {
-    color: var(--destaque-texto) !important;
-  }
-  @media (max-width: 520px) {
-    nav {
-      gap: 1rem;
-    }
-    .marca span {
-      display: none;
-    }
-  }
-
   .hero {
     padding-block: 5rem 3.5rem;
   }
@@ -474,41 +326,33 @@ const casesRenderizados = await Promise.all(
     }
   }
 
-  .cartoes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1rem;
+  .areas {
+    margin-top: 2.5rem;
   }
-  .cartao {
-    background: var(--superficie);
-    border: 1px solid var(--borda);
-    border-radius: var(--raio);
-    padding: 1.5rem;
+  .areas h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+  .areas-lista {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: 0.75rem;
-  }
-  .cartao h3 {
-    font-size: 1.2rem;
-  }
-  .cartao p {
-    margin: 0;
-    color: var(--texto-suave);
-    flex: 1;
-  }
-
-  .etapas {
     list-style: none;
     padding: 0;
     margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
   }
-  .etapa-numero {
-    font-family: var(--fonte-mono);
-    font-size: 0.9rem;
-    color: var(--destaque-texto);
+  .areas-lista a {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    background: var(--superficie);
+    color: var(--texto);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .areas-lista a:hover {
+    border-color: var(--destaque-texto);
   }
 
   .experiencia {
@@ -692,7 +536,6 @@ const casesRenderizados = await Promise.all(
      case, abria espaços de até 2 letras entre palavras e hifenizava quase toda linha. */
   @media (min-width: 700px) {
     .hero-texto,
-    .cartao p,
     .trajetoria li,
     .case-resumo,
     .case-texto :global(p),
@@ -703,34 +546,4 @@ const casesRenderizados = await Promise.all(
     }
   }
 
-  .contato {
-    text-align: center;
-  }
-  .contato .secao-titulo {
-    margin-bottom: 1rem;
-  }
-  .contato-texto {
-    color: var(--texto-suave);
-    max-width: 52ch;
-    margin: 0 auto 2rem;
-  }
-  .contato-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-  }
-
-  .rodape {
-    border-top: 1px solid var(--borda);
-    padding-block: 2rem;
-    color: var(--texto-suave);
-    font-size: 0.9rem;
-  }
-  .rodape p {
-    margin: 0;
-  }
-  .rodape p + p {
-    margin-top: 0.5rem;
-  }
 </style>

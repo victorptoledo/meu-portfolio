@@ -1,0 +1,124 @@
+---
+// Cabeçalho fixo com o logo, os links das seções e o botão de tema (D009).
+// Na página inicial os links são âncoras (#servicos); nas páginas por área, apontam para a inicial.
+import Logo from './Logo.astro';
+import { NOME } from '../data/perfil';
+
+interface Props {
+  // true na página inicial: links curtos (#cases) e a marca volta ao topo da mesma página.
+  inicial?: boolean;
+}
+const { inicial = false } = Astro.props;
+const raiz = import.meta.env.BASE_URL;
+const prefixo = inicial ? '' : raiz;
+---
+
+<header class="topo">
+  <div class="container topo-linha">
+    <a class="marca" href={inicial ? '#inicio' : raiz} aria-label={`${NOME}, início`}>
+      <Logo tamanho={34} decorativo />
+      <span>{NOME}</span>
+    </a>
+    <div class="topo-acoes">
+      <nav aria-label="Seções">
+        <a href={`${prefixo}#servicos`}>Serviços</a>
+        <a href={`${prefixo}#cases`}>Trabalhos</a>
+        <a href="#contato" class="nav-contato">Contato</a>
+      </nav>
+      <button type="button" id="tema-botao" class="tema-botao" aria-label="Modo escuro" aria-pressed="false">
+        <svg class="icone-lua" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+        <svg class="icone-sol" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .topo {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: color-mix(in srgb, var(--fundo) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borda);
+  }
+  .topo-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .topo-acoes {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  /* Sem JS o botão não aparece: o site segue o sistema */
+  .tema-botao {
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    background: var(--superficie);
+    color: var(--texto);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  :global(html.tema-js) .tema-botao {
+    display: inline-grid;
+  }
+  .tema-botao:hover {
+    border-color: var(--destaque-texto);
+  }
+  .tema-botao .icone-sol {
+    display: none;
+  }
+  .tema-botao[aria-pressed='true'] .icone-lua {
+    display: none;
+  }
+  .tema-botao[aria-pressed='true'] .icone-sol {
+    display: block;
+  }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 700;
+    color: var(--texto);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  nav a {
+    color: var(--texto-suave);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  nav a:hover {
+    color: var(--texto);
+  }
+  .nav-contato {
+    color: var(--destaque-texto) !important;
+  }
+  @media (max-width: 520px) {
+    nav {
+      gap: 1rem;
+    }
+    .marca span {
+      display: none;
+    }
+  }
+</style>
