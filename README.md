@@ -25,7 +25,7 @@ npm run preview  # serve o dist/
 1. Copie `src/content/cases/nat-psicologia.md` para `src/content/cases/<nome-do-case>.md`.
 2. Crie a pasta `src/content/cases/<nome-do-case>/` com um print de computador (`desktop.jpg`, 1440 x 900 ou maior) e, se quiser, um de celular (`mobile.jpg`).
 3. Preencha o cabeçalho: `titulo`, `cliente`, `resumo`, `ano`, `stack`, `imagens` e, se houver, `link`, `numeros` (só números reais, com a fonte em `fonteNumeros`) e `ordem` (menor aparece primeiro).
-4. Escreva o texto com as seções `## O problema`, `## A solução`, `## Decisões técnicas` e `## Resultado`.
+4. Escreva o texto com as seções `#### O problema`, `#### A solução`, `#### Decisões técnicas` e `#### Resultado` (quatro `#`: na página elas ficam abaixo do título do case, que é h3; o build falha se usar `##` ou `###`).
 5. Use `rascunho: true` para esconder o case enquanto ele não está pronto.
 
 O Astro confere o cabeçalho no build: se faltar um campo obrigatório, o build falha dizendo qual.

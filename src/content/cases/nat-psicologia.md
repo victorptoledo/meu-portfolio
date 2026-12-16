@@ -19,17 +19,17 @@ imagens:
   alt: Página inicial do site da psicóloga Natália Toledo
 ---
 
-## O que ela precisava
+#### O que ela precisava
 
 O site antigo da Natália rodava em WordPress. Ela queria um site próprio, mais leve e rápido, no mesmo endereço, sem perder a posição no Google nem o contato por WhatsApp, e com cuidado no texto e nos dados coletados, por ser um site de saúde.
 
-## O que fiz
+#### O que fiz
 
 Fiz um site novo, de uma página só, e publiquei no endereço dela. O site é feito em Astro e fica hospedado no Cloudflare Pages. Depois de aprovada, cada mudança vai ao ar sozinha. A troca do site antigo pelo novo aconteceu sem tirar o site do ar, e deixei anotado o caminho de volta, caso algo desse errado.
 
 Depois do site novo, entraram a agenda online (a página de agendamento do Google Agenda, ligada aos botões do site) e a contagem dos contatos que chegam pelo site.
 
-## O que o site tem
+#### O que o site tem
 
 - **Cookies e privacidade:** aviso de cookies próprio. As ferramentas de medição só gravam cookies depois que a pessoa clica em "Aceitar". A política de privacidade tem uma seção para cada ferramenta usada.
 - **Fotos no tamanho certo:** cada foto existe em vários tamanhos e formatos, e o celular baixa só a versão que cabe na tela.
@@ -38,6 +38,6 @@ Depois do site novo, entraram a agenda online (a página de agendamento do Googl
 - **Contagem de contatos:** cliques no botão de WhatsApp e na agenda são contados, para ela saber quantos contatos chegam pelo site.
 - **Segurança:** o site manda ao navegador instruções de proteção (por exemplo, não deixar que ele seja aberto dentro de outra página) e cada mudança passa por uma prévia antes de ir ao ar.
 
-## Como ficou
+#### Como ficou
 
 O site novo está no ar em [natpsicologia.com](https://natpsicologia.com) desde dezembro de 2026, com identidade visual nova.

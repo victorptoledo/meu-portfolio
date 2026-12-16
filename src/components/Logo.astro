@@ -3,8 +3,10 @@
 interface Props {
   tamanho?: number;
   class?: string;
+  // true quando o logo só enfeita (o nome já aparece ao lado ou na página): leitor de tela pula.
+  decorativo?: boolean;
 }
-const { tamanho = 32, class: classe } = Astro.props;
+const { tamanho = 32, class: classe, decorativo = false } = Astro.props;
 ---
 
 <svg
@@ -12,8 +14,9 @@ const { tamanho = 32, class: classe } = Astro.props;
   width={tamanho}
   height={tamanho}
   viewBox="0 0 32 32"
-  role="img"
-  aria-label="Logo Victor Toledo"
+  role={decorativo ? undefined : 'img'}
+  aria-label={decorativo ? undefined : 'Logo Victor Toledo'}
+  aria-hidden={decorativo ? 'true' : undefined}
 >
   <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" style="fill:var(--logo-fundo,#161A22);stroke:var(--logo-borda,#161A22)"></rect>
   <path

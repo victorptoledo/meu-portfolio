@@ -2,18 +2,56 @@
 import '@fontsource-variable/manrope/wght.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
-import { NOME, TITULO_PAGINA, DESCRICAO, LINKEDIN, GITHUB, CARGO, ALT_IMAGEM_OG, GOOGLE_VERIFICACAO } from '../data/perfil';
+import {
+  NOME,
+  TITULO_PAGINA,
+  DESCRICAO,
+  LINKEDIN,
+  GITHUB,
+  CARGO,
+  EMAIL,
+  STACK,
+  ALT_IMAGEM_OG,
+  GOOGLE_VERIFICACAO,
+} from '../data/perfil';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  // true em páginas que não devem ir para o Google (ex.: 404): noindex, sem canonical e sem JSON-LD.
+  semIndice?: boolean;
+}
+const { titulo = TITULO_PAGINA, descricao = DESCRICAO, semIndice = false } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const imagemOg = new URL(`${base}/og.png`, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const inicio = new URL(`${base}/`, Astro.site).href;
+// Dados estruturados: o site e a pessoa por trás dele, ligados por @id.
+// Só fatos que já estão na página (nome, cargo, descrição, e-mail, links e ferramentas).
 const dadosEstruturados = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: NOME,
-  jobTitle: CARGO,
-  url: canonical.href,
-  sameAs: [LINKEDIN, GITHUB],
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${inicio}#site`,
+      url: inicio,
+      name: NOME,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': `${inicio}#pessoa` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${inicio}#pessoa`,
+      name: NOME,
+      jobTitle: CARGO,
+      description: DESCRICAO,
+      url: inicio,
+      email: `mailto:${EMAIL}`,
+      knowsAbout: STACK,
+      sameAs: [LINKEDIN, GITHUB],
+    },
+  ],
 };
 ---
 
@@ -22,16 +60,18 @@ const dadosEstruturados = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{TITULO_PAGINA}</title>
-    <meta name="description" content={DESCRICAO} />
-    <link rel="canonical" href={canonical.href} />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    {semIndice ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
     {GOOGLE_VERIFICACAO && <meta name="google-site-verification" content={GOOGLE_VERIFICACAO} />}
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e9ecf1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1c21" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:title" content={TITULO_PAGINA} />
-    <meta property="og:description" content={DESCRICAO} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:site_name" content={NOME} />
     <meta property="og:image" content={imagemOg} />
@@ -66,7 +106,7 @@ const dadosEstruturados = {
         });
       }
     </script>
-    <script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} />
+    {!semIndice && <script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} />}
   </head>
   <body>
     <slot />

@@ -1,0 +1,38 @@
+---
+// Página para endereços que não existem. O GitHub Pages serve o 404.html no lugar do erro padrão.
+// Fica fora do Google (noindex) e fora do sitemap.
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { NOME } from '../data/perfil';
+
+const inicio = import.meta.env.BASE_URL;
+---
+
+<Base titulo={`Página não encontrada | ${NOME}`} descricao="Este endereço não existe no site." semIndice>
+  <main id="conteudo" class="nao-achou">
+    <div class="container">
+      <Logo tamanho={56} decorativo />
+      <h1>Página não encontrada</h1>
+      <p>Este endereço não existe no site. O que você procura deve estar na página inicial.</p>
+      <a class="botao botao-primario" href={inicio}>Ir para a página inicial</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nao-achou {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    margin: 1.5rem 0 0.75rem;
+  }
+  p {
+    color: var(--texto-suave);
+    max-width: 46ch;
+    margin: 0 auto 2rem;
+  }
+</style>

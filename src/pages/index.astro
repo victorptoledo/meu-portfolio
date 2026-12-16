@@ -24,7 +24,18 @@ const cases = (await getCollection('cases', ({ data }) => !data.rascunho)).sort(
   (a, b) => a.data.ordem - b.data.ordem || b.data.ano - a.data.ano,
 );
 const casesRenderizados = await Promise.all(
-  cases.map(async (c) => ({ ...c, Conteudo: (await render(c)).Content })),
+  cases.map(async (c) => {
+    const { Content, headings } = await render(c);
+    // O texto do case fica abaixo do título do case (h3): as seções precisam ser h4 (####).
+    // Título maior quebraria a ordem dos títulos que o Google e os leitores de tela leem.
+    const errado = headings.find((h) => h.depth < 4);
+    if (errado) {
+      throw new Error(
+        `Case "${c.id}": a seção "${errado.text}" usa ${'#'.repeat(errado.depth)}. Use #### (veja o README).`,
+      );
+    }
+    return { ...c, Conteudo: Content };
+  }),
 );
 ---
 
@@ -33,7 +44,7 @@ const casesRenderizados = await Promise.all(
   <header class="topo">
     <div class="container topo-linha">
       <a class="marca" href="#inicio" aria-label={`${NOME}, início`}>
-        <Logo tamanho={34} />
+        <Logo tamanho={34} decorativo />
         <span>{NOME}</span>
       </a>
       <div class="topo-acoes">
@@ -79,7 +90,7 @@ const casesRenderizados = await Promise.all(
                 loading="eager"
               />
             ) : (
-              <Logo tamanho={180} class="retrato-logo" />
+              <Logo tamanho={180} class="retrato-logo" decorativo />
             )
           }
         </div>
@@ -154,7 +165,13 @@ const casesRenderizados = await Promise.all(
                     ))}
                   </ul>
                   {data.link && (
-                    <a class="botao botao-secundario case-link" href={data.link} target="_blank" rel="noopener">
+                    <a
+                      class="botao botao-secundario case-link"
+                      href={data.link}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`Ver o site ${data.linkTexto ?? data.cliente} no ar, abre em nova aba`}
+                    >
                       Ver o site no ar ↗
                     </a>
                   )}
@@ -589,7 +606,7 @@ const casesRenderizados = await Promise.all(
     gap: 0 2.5rem;
     margin-top: 3.5rem;
   }
-  .case-texto :global(h2) {
+  .case-texto :global(h4) {
     font-size: 1.15rem;
     margin: 1.5rem 0 0.5rem;
     grid-column: 1 / -1;
