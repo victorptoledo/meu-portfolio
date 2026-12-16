@@ -2,11 +2,12 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Endereço do site. Hoje: GitHub Pages em victorptoledo.github.io/meu-portfolio.
-// Para usar um domínio próprio, defina SITE_URL=https://seudominio.com.br e BASE_PATH=/
-// (no workflow .github/workflows/deploy.yml) e crie public/CNAME com o domínio.
-const SITE_URL = process.env.SITE_URL ?? 'https://victorptoledo.github.io';
-const BASE_PATH = process.env.BASE_PATH ?? '/meu-portfolio';
+// Endereço do site: https://victorptoledo.dev, na raiz (publicado pela Cloudflare, veja wrangler.jsonc).
+// Tudo que é absoluto (canonical, sitemap, robots.txt, Open Graph, JSON-LD) sai daqui.
+// O workflow do GitHub Pages passa SITE_URL e BASE_PATH próprios para a cópia antiga em
+// victorptoledo.github.io/meu-portfolio enquanto ela existir.
+const SITE_URL = process.env.SITE_URL ?? 'https://victorptoledo.dev';
+const BASE_PATH = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
   site: SITE_URL,

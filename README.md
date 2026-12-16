@@ -2,14 +2,14 @@
 
 Portfólio de Victor Toledo, desenvolvedor full stack (Java/Spring Boot + React). Página única em português, feita em [Astro](https://astro.build).
 
-No ar em: https://victorptoledo.github.io/meu-portfolio/
+No ar em: https://victorptoledo.dev/
 
 ## Rodar localmente
 Precisa de Node 22.12 ou mais novo.
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/meu-portfolio/
+npm run dev      # http://localhost:4321/
 npm run build    # gera o site estático em dist/
 npm run preview  # serve o dist/
 ```
@@ -31,15 +31,20 @@ npm run preview  # serve o dist/
 O Astro confere o cabeçalho no build: se faltar um campo obrigatório, o build falha dizendo qual.
 
 ## Publicação
-Cada push no `master` publica o site no GitHub Pages pelo workflow `.github/workflows/deploy.yml`.
+O site principal fica na Cloudflare, em https://victorptoledo.dev/ (na raiz, sem subpasta). A Cloudflare acompanha o `master`: cada push roda `npm run build` e `npx wrangler deploy`, que sobe a pasta `dist` conforme o `wrangler.jsonc`. Endereço do site e caminho base saem do `astro.config.mjs` (`SITE_URL` e `BASE_PATH`, padrão `https://victorptoledo.dev` e `/`).
+
+O workflow `.github/workflows/deploy.yml` mantém a cópia antiga em https://victorptoledo.github.io/meu-portfolio/. Com a variável de repositório `DOMINIO_NOVO` preenchida, ele passa a publicar lá só um redirecionamento para o domínio novo, mantendo o caminho.
+
+### Ligar a Cloudflare (uma vez)
+1. Comprar `victorptoledo.dev` em Domain Registration > Register Domains. O domínio já fica com o DNS na Cloudflare.
+2. Workers & Pages > Create > Import a repository > GitHub: autorizar o app da Cloudflare só no repositório `meu-portfolio` e escolhê-lo.
+3. Configuração do projeto: nome `meu-portfolio`, branch de produção `master`, build command `npm run build`, deploy command `npx wrangler deploy` (os dois costumam vir preenchidos). Sem variáveis de ambiente. Deploy.
+4. Conferir o build e o endereço `meu-portfolio.<conta>.workers.dev`.
+5. No projeto: Settings > Domains & Routes > Add > Custom domain > `victorptoledo.dev`. A Cloudflare cria o DNS e o certificado sozinha. Opcional: o mesmo com `www.victorptoledo.dev` e uma regra de redirecionamento (Rules > Redirect Rules, modelo "Redirect from WWW to root").
 
 ### Google (SEO)
-- O build gera `sitemap-index.xml` e `robots.txt` a partir de `SITE_URL` + `BASE_PATH`.
-- No GitHub Pages em subpasta (`/meu-portfolio`), o Google não lê o `robots.txt` (ele só vale na raiz do domínio). Envie o sitemap no Google Search Console.
-- Verificação do Search Console: propriedade do tipo "Prefixo do URL" com `https://victorptoledo.github.io/meu-portfolio/`, método "Tag HTML"; cole só o valor de `content` em `GOOGLE_VERIFICACAO` (`src/data/perfil.ts`) e publique.
-- Ao trocar para domínio próprio, crie uma nova propriedade no Search Console para o domínio e envie o sitemap de novo.
-
-### Trocar para um domínio próprio
-1. No workflow, troque `SITE_URL` pelo domínio (ex.: `https://victortoledo.dev`) e `BASE_PATH` por `/`.
-2. Crie `public/CNAME` com o domínio, sem `https://`.
-3. No DNS do domínio, aponte para o GitHub Pages (registros A/AAAA do apex ou CNAME `victorptoledo.github.io` no `www`) e informe o domínio em Settings > Pages.
+- O build gera `sitemap-index.xml` e `robots.txt` a partir de `SITE_URL` + `BASE_PATH`. Na raiz do domínio, o `robots.txt` é lido pelo Google e já aponta o sitemap.
+- Search Console: propriedade do tipo "Domínio" com `victorptoledo.dev`. A verificação é por um registro TXT no DNS; como o DNS está na Cloudflare, o Google costuma oferecer verificar pela Cloudflare com um clique. Se pedir o TXT à mão: Cloudflare > o domínio > DNS > Records > Add record, tipo `TXT`, nome `@`, conteúdo `google-site-verification=...` copiado do Search Console.
+- Depois de verificar, enviar `https://victorptoledo.dev/sitemap-index.xml` em Sitemaps.
+- A tag `GOOGLE_VERIFICACAO` (`src/data/perfil.ts`) é só para propriedades "Prefixo do URL" (a antiga, do github.io). A propriedade "Domínio" não precisa dela.
+- Na propriedade antiga (`https://victorptoledo.github.io/meu-portfolio/`), depois do redirecionamento no ar, inspecionar a página inicial e pedir reindexação: o Google segue o canonical para o domínio novo.

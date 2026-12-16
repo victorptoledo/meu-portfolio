@@ -1,0 +1,18 @@
+// Publicação na Cloudflare (Workers com arquivos estáticos, sem código de servidor).
+// A Cloudflare roda "npm run build" e depois "npx wrangler deploy", que sobe a pasta dist.
+// Passo a passo no README, seção "Publicação".
+{
+  "name": "meu-portfolio",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist",
+    // Endereço que não existe mostra o dist/404.html com status 404.
+    "not_found_handling": "404-page",
+    // /pagina vira /pagina/ (igual ao trailingSlash: 'always' do astro.config.mjs).
+    "html_handling": "force-trailing-slash"
+  },
+  // Endereço *.workers.dev para conferir antes do domínio; o canonical aponta para victorptoledo.dev,
+  // então o Google não conta como cópia. Pode virar false depois que o domínio estiver no ar.
+  "workers_dev": true,
+  "preview_urls": true
+}
