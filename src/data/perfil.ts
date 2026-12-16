@@ -82,10 +82,10 @@ export const ETAPAS = [
   },
 ];
 
+// Sem nome de empresa empregadora nem de cliente de consultoria (pedido do Victor, 2026-12-16).
 export const TRAJETORIA = [
-  'Pela consultoria Wipro, trabalhei nas APIs de PIX do Bradesco no lançamento do sistema.',
-  'Pela consultoria 7COMm, trabalhei na integração de PIX para empresas (pessoa jurídica) do Bradesco.',
-  'Desde 2021 na Getnet, com pagamentos por cartão e em lojas virtuais, onde também fui líder de suporte.',
+  'Por consultorias, trabalhei nas APIs de PIX de um grande banco brasileiro: primeiro no lançamento do sistema, depois na integração de PIX para empresas (pessoa jurídica).',
+  'Desde 2021 numa empresa de meios de pagamento, com pagamentos por cartão e em lojas virtuais, onde também fui líder de suporte.',
 ];
 
 export const STACK = [
