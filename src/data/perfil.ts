@@ -61,6 +61,27 @@ export const ENTREGAS = [
   },
 ];
 
+// Etapas do trabalho, na seção "Como funciona". Só o que acontece de fato em todo projeto.
+export const ETAPAS = [
+  {
+    titulo: 'Conversa',
+    texto:
+      'Você me conta o que faz, quem quer atender e o que o site precisa ter. Eu pergunto o que faltar.',
+  },
+  {
+    titulo: 'Proposta',
+    texto: 'Mando por escrito o que entra no site, o prazo e o valor, antes de começar.',
+  },
+  {
+    titulo: 'Prévia',
+    texto: 'Você vê o site funcionando num endereço de teste e pede ajustes antes de ele ir ao ar.',
+  },
+  {
+    titulo: 'No ar',
+    texto: 'Publico no seu endereço, envio o mapa do site ao Google e deixo os botões de contato funcionando.',
+  },
+];
+
 export const TRAJETORIA = [
   'Pela consultoria Wipro, trabalhei nas APIs de PIX do Bradesco no lançamento do sistema.',
   'Pela consultoria 7COMm, trabalhei na integração de PIX para empresas (pessoa jurídica) do Bradesco.',
