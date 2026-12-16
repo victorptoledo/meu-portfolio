@@ -11,6 +11,7 @@ const BASE_PATH = process.env.BASE_PATH ?? '/meu-portfolio';
 export default defineConfig({
   site: SITE_URL,
   base: BASE_PATH,
-  trailingSlash: 'ignore',
+  // 'always': cada página tem um endereço só (com / no fim), igual ao canonical e ao sitemap.
+  trailingSlash: 'always',
   integrations: [sitemap()],
 });

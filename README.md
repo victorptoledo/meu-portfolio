@@ -33,6 +33,12 @@ O Astro confere o cabeçalho no build: se faltar um campo obrigatório, o build 
 ## Publicação
 Cada push no `master` publica o site no GitHub Pages pelo workflow `.github/workflows/deploy.yml`.
 
+### Google (SEO)
+- O build gera `sitemap-index.xml` e `robots.txt` a partir de `SITE_URL` + `BASE_PATH`.
+- No GitHub Pages em subpasta (`/meu-portfolio`), o Google não lê o `robots.txt` (ele só vale na raiz do domínio). Envie o sitemap no Google Search Console.
+- Verificação do Search Console: propriedade do tipo "Prefixo do URL" com `https://victorptoledo.github.io/meu-portfolio/`, método "Tag HTML"; cole só o valor de `content` em `GOOGLE_VERIFICACAO` (`src/data/perfil.ts`) e publique.
+- Ao trocar para domínio próprio, crie uma nova propriedade no Search Console para o domínio e envie o sitemap de novo.
+
 ### Trocar para um domínio próprio
 1. No workflow, troque `SITE_URL` pelo domínio (ex.: `https://victortoledo.dev`) e `BASE_PATH` por `/`.
 2. Crie `public/CNAME` com o domínio, sem `https://`.
