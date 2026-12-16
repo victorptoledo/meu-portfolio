@@ -24,6 +24,10 @@ export const TITULO_PAGINA = 'Criação de sites e sistemas web | Victor Toledo'
 export const DESCRICAO =
   'Planejo, construo e publico o site ou o sistema web do seu negócio. Mais de 7 anos de experiência.';
 
+// Código de verificação do Google Search Console (método "Tag HTML"): só o valor de content,
+// por exemplo 'AbC123...'. Vazio = a tag não é gerada. Não é segredo; pode ficar no código.
+export const GOOGLE_VERIFICACAO = '';
+
 export const ALT_IMAGEM_OG =
   'Logo com a letra v entre chaves, o nome Victor Toledo, o cargo Desenvolvedor web e a frase: Faço sites e sistemas web para o seu negócio.';
 
