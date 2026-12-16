@@ -1,4 +1,25 @@
 # Cabeçalhos dos arquivos estáticos na Cloudflare (Workers com assets lê este arquivo do dist).
+
+# Proteção, em todas as respostas:
+# - Strict-Transport-Security: o navegador só abre o site por HTTPS (sem "preload" nem
+#   "includeSubDomains", para não prender subdomínios futuros).
+# - X-Content-Type-Options: o navegador não adivinha o tipo do arquivo.
+# - X-Frame-Options e frame-ancestors: o site não abre dentro de outra página.
+# - Referrer-Policy: sites de fora recebem só o domínio de origem, não o endereço inteiro.
+# - Permissions-Policy: o site não usa câmera, microfone, localização nem pagamento.
+# - Content-Security-Policy: só carrega arquivos do próprio site, mais o contador de visitas
+#   da Cloudflare (static.cloudflareinsights.com, que envia os dados para cloudflareinsights.com).
+#   'unsafe-inline' fica porque os scripts de tema e de animação e o CSS vão dentro do HTML;
+#   "data:" em font-src porque o Astro embute no CSS um pedaço pequeno das fontes.
+#   Ao acrescentar algo de outro domínio (fonte, script, imagem, formulário), liberar aqui.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'
+
 # Tudo em /_astro/ tem hash no nome (o nome muda quando o conteúdo muda), então pode ficar
 # guardado no navegador por um ano sem revalidar. O HTML continua sem cache longo (padrão da Cloudflare).
 /_astro/*
