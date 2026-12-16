@@ -14,4 +14,8 @@ export default defineConfig({
   // 'always': cada página tem um endereço só (com / no fim), igual ao canonical e ao sitemap.
   trailingSlash: 'always',
   integrations: [sitemap()],
+  build: {
+    // Página única: o CSS vai dentro do HTML, sem um pedido a mais bloqueando a primeira pintura.
+    inlineStylesheets: 'always',
+  },
 });

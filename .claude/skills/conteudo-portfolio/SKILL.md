@@ -25,7 +25,7 @@ Complementa a skill global `novo-case-portfolio` com os caminhos deste repositó
 2. Copie `src\content\cases\nat-psicologia.md` para `src\content\cases\<nome-do-case>.md`.
 3. Crie `src\content\cases\<nome-do-case>\` com `desktop.jpg` (1440 x 900 ou maior) e, se houver, `mobile.jpg`. Prints do site no ar ou do build do código publicado, sem dado pessoal de terceiros na tela.
 4. Preencha o cabeçalho: `titulo`, `cliente`, `resumo`, `ano`, `stack`, `imagens`, e se houver `link`, `linkTexto`, `numeros`, `fonteNumeros`, `ordem`. Comece com `rascunho: true`.
-5. Escreva as seções `## O problema`, `## A solução`, `## Decisões técnicas`, `## Resultado`. Resultado sem número medido fica em fato observável (está no ar desde quando, o que passou a existir).
+5. Escreva as seções `#### O problema`, `#### A solução`, `#### Decisões técnicas`, `#### Resultado` (quatro `#`, porque ficam abaixo do título do case; o build falha com `##` ou `###`). Resultado sem número medido fica em fato observável (está no ar desde quando, o que passou a existir).
 6. Rode `npm run build`: o Astro confere o cabeçalho e falha dizendo o campo que falta.
 7. Rode `C:\claude-kit\scripts\confere-texto.ps1 -Caminho src\content\cases\<nome-do-case>.md` e passe o texto ao `editor-texto`.
 8. Portão: skill `portao-de-entrega` com `site-estatico.md` e `texto.md`. Só então tire o `rascunho: true`.
