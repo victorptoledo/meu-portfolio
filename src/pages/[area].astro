@@ -1,0 +1,327 @@
+---
+// Páginas por área (sites para psicólogos, profissionais de saúde, pequenos negócios).
+// Texto em src/data/areas.ts; o case de exemplo vem da coleção src/content/cases.
+import { Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import Etapas from '../components/Etapas.astro';
+import Contato from '../components/Contato.astro';
+import Rodape from '../components/Rodape.astro';
+import { NOME, WHATSAPP } from '../data/perfil';
+import { PAGINAS_AREA, type PaginaArea } from '../data/areas';
+import { LINK_WHATSAPP } from '../lib/whatsapp';
+
+export function getStaticPaths() {
+  return PAGINAS_AREA.map((pagina) => ({ params: { area: pagina.slug }, props: { pagina } }));
+}
+
+const { pagina } = Astro.props as { pagina: PaginaArea };
+const caso = await getEntry('cases', pagina.caseId);
+if (!caso || caso.data.rascunho) throw new Error(`Página ${pagina.slug}: case "${pagina.caseId}" não existe ou é rascunho.`);
+
+const raiz = import.meta.env.BASE_URL;
+const inicio = new URL(raiz, Astro.site).href;
+const endereco = new URL(Astro.url.pathname, Astro.site).href;
+
+const dadosPagina = [
+  {
+    '@type': 'Service',
+    '@id': `${endereco}#servico`,
+    name: pagina.h1,
+    description: pagina.descricao,
+    url: endereco,
+    serviceType: 'Criação de sites',
+    provider: { '@id': `${inicio}#servico` },
+    areaServed: { '@type': 'Country', name: 'Brasil' },
+    audience: { '@type': 'Audience', audienceType: pagina.publico },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: inicio },
+      { '@type': 'ListItem', position: 2, name: pagina.nomeCurto, item: endereco },
+    ],
+  },
+];
+---
+
+<Base titulo={pagina.titulo} descricao={pagina.descricao} dadosPagina={dadosPagina}>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <Topo />
+
+  <main id="conteudo">
+    <section class="area-topo">
+      <div class="container">
+        <nav class="trilha" aria-label="Você está em">
+          <ol>
+            <li><a href={raiz}>Início</a></li>
+            <li aria-current="page">{pagina.nomeCurto}</li>
+          </ol>
+        </nav>
+        <h1>{pagina.h1}</h1>
+        <p class="area-intro justificado">{pagina.intro}</p>
+        <div class="area-botoes">
+          {
+            WHATSAPP ? (
+              <a
+                class="botao botao-primario"
+                href={LINK_WHATSAPP}
+                target="_blank"
+                rel="noopener nofollow"
+                aria-label="Falar comigo no WhatsApp, abre em nova aba"
+              >
+                Falar no WhatsApp ↗
+              </a>
+            ) : (
+              <a class="botao botao-primario" href="#contato">Falar comigo</a>
+            )
+          }
+          <a class="botao botao-secundario" href="#exemplo">Ver um site que fiz</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <p class="rotulo">O site</p>
+        <h2 class="secao-titulo revela">{pagina.itensTitulo}</h2>
+        <div class="cartoes">
+          {
+            pagina.itens.map((item, i) => (
+              <article class="cartao revela" style={`--i: ${i % 3}`}>
+                <h3>{item.titulo}</h3>
+                <p>{item.texto}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="cuidados">
+      <div class="container estreito">
+        <p class="rotulo">Cuidados</p>
+        <h2 class="secao-titulo revela">{pagina.cuidadosTitulo}</h2>
+        {pagina.cuidados.map((t) => <p class="texto-leitura justificado">{t}</p>)}
+        {
+          pagina.cuidadosLista && (
+            <ul class="lista-leitura">
+              {pagina.cuidadosLista.map((t) => (
+                <li class="justificado">{t}</li>
+              ))}
+            </ul>
+          )
+        }
+        {
+          pagina.cuidadosFonte && (
+            <p class="fonte">
+              Fonte:{' '}
+              <a href={pagina.cuidadosFonte.url} target="_blank" rel="noopener" aria-label={`${pagina.cuidadosFonte.texto}, abre em nova aba`}>
+                {pagina.cuidadosFonte.texto} ↗
+              </a>
+            </p>
+          )
+        }
+      </div>
+    </section>
+
+    <section id="exemplo">
+      <div class="container">
+        <p class="rotulo">Exemplo</p>
+        <h2 class="secao-titulo revela">{pagina.caseTitulo}</h2>
+        <article class="exemplo revela">
+          <figure>
+            <Picture
+              src={caso.data.imagens.desktop}
+              alt={`${caso.data.imagens.alt}, no computador`}
+              formats={['avif', 'webp']}
+              widths={[480, 720, 960]}
+              sizes="(min-width: 1080px) 560px, 100vw"
+            />
+          </figure>
+          <div>
+            <p class="case-cliente">{caso.data.cliente} · {caso.data.ano}</p>
+            <h3>{caso.data.titulo}</h3>
+            <p class="justificado">{caso.data.resumo}</p>
+            {
+              caso.data.numeros.length > 0 && (
+                <>
+                  <ul class="exemplo-numeros">
+                    {caso.data.numeros.map((n) => (
+                      <li>
+                        <strong>{n.valor}</strong> <span>{n.rotulo}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {caso.data.fonteNumeros && <p class="fonte">{caso.data.fonteNumeros}</p>}
+                </>
+              )
+            }
+            <div class="exemplo-links">
+              <a class="botao botao-secundario" href={`${raiz}#case-${caso.id}`}>Ler o trabalho completo</a>
+              {
+                caso.data.link && (
+                  <a
+                    class="botao botao-secundario"
+                    href={caso.data.link}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`Ver o site ${caso.data.linkTexto ?? caso.data.cliente} no ar, abre em nova aba`}
+                  >
+                    Ver o site no ar ↗
+                  </a>
+                )
+              }
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <Etapas />
+
+    <section id="perguntas">
+      <div class="container estreito">
+        <p class="rotulo">Perguntas</p>
+        <h2 class="secao-titulo revela">Perguntas frequentes</h2>
+        <div class="perguntas">
+          {
+            pagina.perguntas.map((p) => (
+              <div class="pergunta revela">
+                <h3>{p.pergunta}</h3>
+                <p class="justificado">{p.resposta}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <Contato titulo={`Quer um site assim? Me conte o que você faz.`} />
+  </main>
+
+  <Rodape />
+</Base>
+
+<style>
+  .area-topo {
+    padding-block: 3.5rem 4rem;
+  }
+  .trilha ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+  }
+  .trilha li + li::before {
+    content: '/';
+    margin-right: 0.5rem;
+  }
+  .trilha a {
+    display: inline-block;
+    padding-block: 0.15rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 4.6vw, 3.1rem);
+    letter-spacing: -0.03em;
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+  .area-intro {
+    color: var(--texto-suave);
+    font-size: 1.15rem;
+    max-width: 62ch;
+    margin: 1.25rem 0 2rem;
+  }
+  .area-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  /* Texto corrido em coluna de leitura, alinhado à esquerda com as outras seções */
+  .estreito > * {
+    max-width: 760px;
+  }
+  .texto-leitura,
+  .lista-leitura {
+    color: var(--texto-suave);
+    margin: 0 0 1rem;
+  }
+  .lista-leitura li + li {
+    margin-top: 0.4rem;
+  }
+  .fonte {
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+    margin: 1rem 0 0;
+  }
+  .exemplo {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: calc(var(--raio) + 6px);
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+  }
+  .exemplo figure {
+    margin: 0;
+  }
+  .exemplo figure :global(img) {
+    border-radius: 10px;
+    border: 1px solid var(--borda);
+  }
+  .exemplo h3 {
+    font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+    margin-bottom: 0.75rem;
+  }
+  .exemplo p {
+    color: var(--texto-suave);
+  }
+  .case-cliente {
+    margin: 0 0 0.4rem;
+    font-size: 0.95rem;
+  }
+  .exemplo-numeros {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+  }
+  .exemplo-numeros strong {
+    font-family: var(--fonte-mono);
+    color: var(--destaque-texto);
+    font-size: 1.15rem;
+  }
+  .exemplo-numeros span {
+    color: var(--texto-suave);
+  }
+  .exemplo-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 800px) {
+    .exemplo {
+      grid-template-columns: 1fr;
+    }
+  }
+  .perguntas {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .pergunta h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+  }
+  .pergunta p {
+    margin: 0;
+    color: var(--texto-suave);
+  }
+</style>

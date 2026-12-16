@@ -20,15 +20,18 @@ interface Props {
   descricao?: string;
   // true em páginas que não devem ir para o Google (ex.: 404): noindex, sem canonical e sem JSON-LD.
   semIndice?: boolean;
+  // Nós a mais no JSON-LD desta página (ex.: Service e BreadcrumbList das páginas por área).
+  dadosPagina?: Record<string, unknown>[];
 }
-const { titulo = TITULO_PAGINA, descricao = DESCRICAO, semIndice = false } = Astro.props;
+const { titulo = TITULO_PAGINA, descricao = DESCRICAO, semIndice = false, dadosPagina = [] } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const imagemOg = new URL(`${base}/og.png`, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const inicio = new URL(`${base}/`, Astro.site).href;
-// Dados estruturados: o site e a pessoa por trás dele, ligados por @id.
-// Só fatos que já estão na página (nome, cargo, descrição, e-mail, links e ferramentas).
+// Dados estruturados: o site, a pessoa por trás dele e o serviço, ligados por @id.
+// Só fatos reais: nome, cargo, descrição, e-mail, links, ferramentas, cidade de origem
+// (São Paulo, sem endereço) e atendimento no Brasil todo pela internet (Victor, 2026-12-16).
 const dadosEstruturados = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -51,6 +54,20 @@ const dadosEstruturados = {
       knowsAbout: STACK,
       sameAs: [LINKEDIN, GITHUB],
     },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${inicio}#servico`,
+      name: `${NOME}, criação de sites`,
+      description: DESCRICAO,
+      url: inicio,
+      email: EMAIL,
+      image: imagemOg,
+      founder: { '@id': `${inicio}#pessoa` },
+      address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' },
+      areaServed: { '@type': 'Country', name: 'Brasil' },
+      availableLanguage: 'pt-BR',
+    },
+    ...dadosPagina,
   ],
 };
 ---
