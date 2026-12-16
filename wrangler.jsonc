@@ -14,5 +14,8 @@
   // Endereço *.workers.dev para conferir antes do domínio; o canonical aponta para victorptoledo.dev,
   // então o Google não conta como cópia. Pode virar false depois que o domínio estiver no ar.
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
+  // Prévia de cada branch e PR: a Cloudflare roda "npx wrangler preview" fora do master,
+  // e esse comando exige o bloco "previews" (vazio = herda os assets e a compatibilidade acima).
+  "previews": {}
 }
