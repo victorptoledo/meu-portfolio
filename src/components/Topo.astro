@@ -1,14 +1,20 @@
 ---
 // Cabeçalho fixo com o logo, os links das seções e o botão de tema (D009).
 // Na página inicial os links são âncoras (#servicos); nas páginas por área, apontam para a inicial.
+// A aba "Sites para" abre as páginas por área (src/data/areas.ts). É um <details>: abre com clique,
+// toque, Enter ou Espaço, funciona sem JS e não depende de hover. O script do Base.astro só fecha
+// com Esc ou com clique fora.
 import Logo from './Logo.astro';
 import { NOME } from '../data/perfil';
+import { PAGINAS_AREA } from '../data/areas';
 
 interface Props {
   // true na página inicial: links curtos (#cases) e a marca volta ao topo da mesma página.
   inicial?: boolean;
+  // Slug da página por área atual: marca a aba e o item com aria-current.
+  area?: string;
 }
-const { inicial = false } = Astro.props;
+const { inicial = false, area } = Astro.props;
 const raiz = import.meta.env.BASE_URL;
 const prefixo = inicial ? '' : raiz;
 ---
@@ -21,7 +27,25 @@ const prefixo = inicial ? '' : raiz;
     </a>
     <div class="topo-acoes">
       <nav aria-label="Seções">
-        <a href={`${prefixo}#servicos`}>Serviços</a>
+        <a href={`${prefixo}#servicos`} class="nav-servicos">Serviços</a>
+        <details class="menu-areas" id="menu-areas">
+          <summary class:list={{ ativo: Boolean(area) }}>
+            Sites<span class="para"> para</span>
+            <svg class="seta" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </summary>
+          <ul class="menu-areas-lista">
+            <li class="so-celular"><a href={`${prefixo}#servicos`}>Todos os serviços</a></li>
+            {PAGINAS_AREA.map((p) => (
+              <li>
+                <a href={`${raiz}${p.slug}/`} aria-current={p.slug === area ? 'page' : undefined}>
+                  {p.nomeCurto}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
         <a href={`${prefixo}#cases`}>Trabalhos</a>
         <a href="#contato" class="nav-contato">Contato</a>
       </nav>
@@ -51,6 +75,7 @@ const prefixo = inicial ? '' : raiz;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.5rem;
     height: 64px;
   }
   .topo-acoes {
@@ -112,6 +137,118 @@ const prefixo = inicial ? '' : raiz;
   }
   .nav-contato {
     color: var(--destaque-texto) !important;
+  }
+  /* Aba "Sites para": o painel abre abaixo do botão no computador e ocupa a largura toda no celular */
+  .menu-areas {
+    position: relative;
+  }
+  .menu-areas summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+    color: var(--texto-suave);
+    font-weight: 500;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    border-radius: 6px;
+  }
+  .menu-areas summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu-areas summary:hover,
+  .menu-areas[open] summary {
+    color: var(--texto);
+  }
+  .menu-areas summary.ativo {
+    color: var(--destaque-texto);
+  }
+  .seta {
+    transition: transform 0.15s ease;
+  }
+  .menu-areas[open] .seta {
+    transform: rotate(180deg);
+  }
+  .menu-areas-lista {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 15rem;
+    margin: 0;
+    padding: 0.4rem;
+    list-style: none;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+  }
+  .menu-areas-lista a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.8rem;
+    border-radius: 8px;
+    color: var(--texto);
+  }
+  .menu-areas-lista a:hover {
+    background: var(--destaque-fundo);
+    color: var(--destaque-texto);
+  }
+  .menu-areas-lista a[aria-current='page'] {
+    background: var(--destaque-fundo);
+    color: var(--destaque-texto);
+    font-weight: 600;
+  }
+  @media (max-width: 700px) {
+    .menu-areas {
+      position: static;
+    }
+    .menu-areas-lista {
+      left: 0.75rem;
+      right: 0.75rem;
+      top: calc(100% + 1px);
+      transform: none;
+      min-width: 0;
+    }
+  }
+  .so-celular {
+    display: none;
+  }
+  /* Celular: o link "Serviços" entra no painel da aba, para os quatro itens caberem numa linha */
+  @media (max-width: 480px) {
+    .nav-servicos {
+      display: none;
+    }
+    .so-celular {
+      display: block;
+      border-bottom: 1px solid var(--borda);
+      margin-bottom: 0.3rem;
+      padding-bottom: 0.3rem;
+    }
+  }
+  /* Telas estreitas: a aba vira só "Sites" e os itens ficam mais juntos, sem encostar no logo */
+  @media (max-width: 400px) {
+    .para {
+      display: none;
+    }
+    nav {
+      gap: 0.75rem !important;
+    }
+  }
+  @media (max-width: 340px) {
+    nav {
+      gap: 0.5rem !important;
+    }
+    .topo-acoes {
+      gap: 0.35rem;
+    }
+    nav a,
+    .menu-areas summary {
+      font-size: 0.9rem;
+    }
   }
   @media (max-width: 520px) {
     nav {
