@@ -18,17 +18,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Para domínio próprio: SITE_URL=https://seudominio.com.br e BASE_PATH=/ (veja o README).
+      # A cópia no GitHub Pages fica na subpasta; o site principal (Cloudflare) usa os padrões
+      # do astro.config.mjs: https://victorptoledo.dev na raiz.
       SITE_URL: https://victorptoledo.github.io
       BASE_PATH: /meu-portfolio
+      # Variável do repositório (Settings > Secrets and variables > Actions > Variables).
+      # Vazia: publica o site normal aqui. Com https://victorptoledo.dev: publica só o redirecionamento.
+      DOMINIO_NOVO: ${{ vars.DOMINIO_NOVO }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm run build
+      - if: env.DOMINIO_NOVO == ''
+        run: npm ci
+      - if: env.DOMINIO_NOVO == ''
+        run: npm run build
+      - if: env.DOMINIO_NOVO != ''
+        run: node scripts/redirecionar-github-pages.mjs "$DOMINIO_NOVO" "$BASE_PATH"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
