@@ -18,7 +18,10 @@ import {
   ENTREGAS,
   TRAJETORIA,
   STACK,
+  ETAPAS,
 } from '../data/perfil';
+
+const linkWhatsapp = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}`;
 
 const cases = (await getCollection('cases', ({ data }) => !data.rascunho)).sort(
   (a, b) => a.data.ordem - b.data.ordem || b.data.ano - a.data.ano,
@@ -74,8 +77,22 @@ const casesRenderizados = await Promise.all(
           <h1>Faço sites e sistemas web para o seu negócio.</h1>
           <p class="hero-texto">{APRESENTACAO}</p>
           <div class="hero-botoes">
-            <a class="botao botao-primario" href="#cases">Ver trabalhos</a>
-            <a class="botao botao-secundario" href="#contato">Falar comigo</a>
+            {
+              WHATSAPP ? (
+                <a
+                  class="botao botao-primario"
+                  href={linkWhatsapp}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Falar comigo no WhatsApp, abre em nova aba"
+                >
+                  Falar no WhatsApp ↗
+                </a>
+              ) : (
+                <a class="botao botao-primario" href="#contato">Falar comigo</a>
+              )
+            }
+            <a class="botao botao-secundario" href="#cases">Ver trabalhos</a>
           </div>
         </div>
         <div class="retrato">
@@ -221,6 +238,24 @@ const casesRenderizados = await Promise.all(
       </div>
     </section>
 
+    <section id="como-funciona">
+      <div class="container">
+        <p class="rotulo">Como funciona</p>
+        <h2 class="secao-titulo revela">Do primeiro contato ao site no ar.</h2>
+        <ol class="etapas">
+          {
+            ETAPAS.map((e, i) => (
+              <li class="cartao revela" style={`--i: ${Math.min(i, 2)}`}>
+                <span class="etapa-numero" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{e.titulo}</h3>
+                <p>{e.texto}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
     <section id="contato" class="contato">
       <div class="container">
         <p class="rotulo">Contato</p>
@@ -234,7 +269,7 @@ const casesRenderizados = await Promise.all(
             WHATSAPP && (
               <a
                 class="botao botao-secundario"
-                href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}`}
+                href={linkWhatsapp}
                 target="_blank"
                 rel="noopener"
                 aria-label="WhatsApp, abre em nova aba"
@@ -452,6 +487,20 @@ const casesRenderizados = await Promise.all(
     margin: 0;
     color: var(--texto-suave);
     flex: 1;
+  }
+
+  .etapas {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .etapa-numero {
+    font-family: var(--fonte-mono);
+    font-size: 0.9rem;
+    color: var(--destaque-texto);
   }
 
   .experiencia {
