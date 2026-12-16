@@ -17,7 +17,8 @@ Camada de projeto: vence as regras globais do `C:\claude-kit` quando for mais du
 7. **Contato:** e-mail, LinkedIn e o WhatsApp do próprio Victor (Portfólio D013, número e mensagem pronta em `src\data\perfil.ts`). Nenhum outro telefone, nem número de cliente.
 8. **Voz:** a do Victor em `C:\claude-kit\regras-texto.md` (primeira pessoa, direta, sem adjetivo sobre si mesmo).
 9. **Publicação:** GitHub Pages pelo workflow a cada push no `master` (Portfólio D001). Push, PR e merge só com o OK do Victor.
-10. **Experiência:** começou em desenvolvimento em 2019 (base do "mais de 7 anos"). Wipro e 7COMm são consultorias: o PIX pelas duas foi para o Bradesco, então não escrever como se fosse trabalho direto para elas.
+10. **Experiência:** começou em desenvolvimento em 2019 (base do "mais de 7 anos"). O PIX foi feito por consultorias para um banco, então não escrever como se fosse trabalho direto para o banco.
+11. **Sem nome de empresa** empregadora nem de cliente de consultoria no site (texto, JSON-LD, metatags, imagem OG, README): descrever pelo tipo ("um grande banco brasileiro", "uma empresa de meios de pagamento"). Pedido do Victor em 2026-12-16. O case autorizado (Nat Psicologia) continua com nome.
 
 ## Passo a passo de case novo
 Complementa a skill global `novo-case-portfolio` com os caminhos deste repositório.

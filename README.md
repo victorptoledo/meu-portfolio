@@ -15,7 +15,7 @@ npm run preview  # serve o dist/
 ```
 
 ## Onde mexer
-- `src/data/perfil.ts`: nome, textos do topo, serviços, experiência, stack, e-mail e links. A foto também entra aqui (`FOTO`).
+- `src/data/perfil.ts`: nome, textos do topo, serviços, experiência, stack, e-mail e links. A experiência não cita nome de empresa empregadora nem de cliente de consultoria. A foto também entra aqui (`FOTO`).
 - WhatsApp, também em `src/data/perfil.ts`: o número vai em `WHATSAPP`, só dígitos no formato 55DDDNÚMERO (por exemplo `5511999999999`). Vazio, o botão some e a frase do contato deixa de citar o WhatsApp. A mensagem pronta fica em `MENSAGEM_WHATSAPP`.
 - `src/content/cases/`: um arquivo Markdown por case, com as imagens numa pasta de mesmo nome.
 - `src/components/Logo.astro` e `public/favicon.svg`: logo (chaves com o v).
@@ -46,6 +46,12 @@ O workflow `.github/workflows/deploy.yml` mantém a cópia antiga em https://vic
 - `public/_headers` vai para o `dist` e a Cloudflare aplica: `/_astro/*` (arquivos com hash no nome) fica um ano no navegador, com `immutable`. O HTML segue o padrão da Cloudflare (`max-age=0, must-revalidate`), então uma publicação nova aparece na hora.
 - Medir o desempenho sempre no site publicado, no celular: [PageSpeed Insights](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fvictorptoledo.dev%2F&form_factor=mobile) ou Lighthouse numa janela anônima (extensões do Chrome derrubam a nota e o próprio Lighthouse avisa). O Lighthouse local no `npm run preview` não mede a Cloudflare.
 - O "5xx error rate" do Analytics da zona soma os subdomínios sem registro DNS (`app.`, `www.`, `dev.`), que só recebem robôs e devolvem 530. Para ver o site de verdade, filtrar Host = `victorptoledo.dev`.
+
+### Cliques no WhatsApp (sem cookie)
+- No site publicado, os botões do WhatsApp apontam para `/whatsapp`. O build gera `dist/_redirects` (integração em `astro.config.mjs`) e a Cloudflare responde com um redirecionamento 302 para o `wa.me` com a mensagem pronta. Sem script e sem cookie.
+- Para ler o número: Cloudflare > `victorptoledo.dev` > Analytics & Logs > HTTP Traffic, filtro Path = `/whatsapp` (e Host = `victorptoledo.dev`). O `robots.txt` bloqueia `/whatsapp` para robôs não inflarem a conta. Cada pedido conta como um clique; alguém que clica duas vezes conta duas.
+- No `npm run dev` e na cópia do github.io o botão vai direto ao `wa.me` (não existe o redirecionamento lá).
+- O rodapé diz o que é medido. Ao mudar a medição, mudar o rodapé junto.
 
 ### Google (SEO)
 - O build gera `sitemap-index.xml` e `robots.txt` a partir de `SITE_URL` + `BASE_PATH`. Na raiz do domínio, o `robots.txt` é lido pelo Google e já aponta o sitemap.

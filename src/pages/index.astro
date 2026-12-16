@@ -21,7 +21,12 @@ import {
   ETAPAS,
 } from '../data/perfil';
 
-const linkWhatsapp = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}`;
+// No site publicado na raiz, o botão passa por /whatsapp para a Cloudflare contar o clique
+// (sem cookie, veja astro.config.mjs). No npm run dev não existe esse redirecionamento.
+const whatsappContado = import.meta.env.PROD && import.meta.env.BASE_URL === '/';
+const linkWhatsapp = whatsappContado
+  ? '/whatsapp'
+  : `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}`;
 
 const cases = (await getCollection('cases', ({ data }) => !data.rascunho)).sort(
   (a, b) => a.data.ordem - b.data.ordem || b.data.ano - a.data.ano,
@@ -83,7 +88,7 @@ const casesRenderizados = await Promise.all(
                   class="botao botao-primario"
                   href={linkWhatsapp}
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener nofollow"
                   aria-label="Falar comigo no WhatsApp, abre em nova aba"
                 >
                   Falar no WhatsApp ↗
@@ -271,7 +276,7 @@ const casesRenderizados = await Promise.all(
                 class="botao botao-secundario"
                 href={linkWhatsapp}
                 target="_blank"
-                rel="noopener"
+                rel="noopener nofollow"
                 aria-label="WhatsApp, abre em nova aba"
               >
                 WhatsApp ↗
@@ -288,6 +293,9 @@ const casesRenderizados = await Promise.all(
   <footer class="rodape">
     <div class="container">
       <p>© {new Date().getFullYear()} {NOME}. Código deste site aberto no <a href={`${GITHUB}/meu-portfolio`}>GitHub</a>.</p>
+      <p class="rodape-medicao">
+        Este site não usa cookies. Conto as visitas pela Cloudflare{WHATSAPP && whatsappContado ? ' e quantas vezes os botões do WhatsApp são clicados' : ''}, sem identificar quem visitou.
+      </p>
     </div>
   </footer>
 </Base>
@@ -703,5 +711,8 @@ const casesRenderizados = await Promise.all(
   }
   .rodape p {
     margin: 0;
+  }
+  .rodape p + p {
+    margin-top: 0.5rem;
   }
 </style>
