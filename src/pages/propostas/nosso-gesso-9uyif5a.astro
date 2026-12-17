@@ -1,0 +1,1192 @@
+---
+// Proposta de conceito para a Nosso Gesso (forro, sanca, drywall e loja de material na
+// Água Rasa, São Paulo): conceito B, "Prancha". O site inteiro é uma folha de projeto:
+// planta com cotas na capa, perfis de teto em corte, obras com legenda, loja como lista
+// de material e um pedido de orçamento que monta a mensagem com as medidas.
+//
+// Endereço não listado (código aleatório no nome), noindex, fora do sitemap e sem link a
+// partir do portfólio. Para tirar do ar: apagar este arquivo e mergear (veja o README).
+//
+// Regras do conteúdo: só dados públicos da empresa (nome, serviços, categorias da loja,
+// endereço, telefone fixo e e-mail, conferidos no site deles em 2026-12-17). Sem logo, sem
+// fotos, sem texto copiado do site deles, sem depoimentos nem números inventados.
+// O WhatsApp da empresa fica "a confirmar": o site atual mostra dois celulares diferentes.
+import '@fontsource-variable/archivo/standard.css';
+import '@fontsource-variable/red-hat-mono/wght.css';
+import Proposta from '../../layouts/Proposta.astro';
+import fonteTitulo from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
+
+const EMPRESA = {
+  nome: 'Nosso Gesso',
+  endereco: 'Av. Sapopemba, 129, Água Rasa, São Paulo',
+  telefone: '(11) 2028-1260',
+  telefoneLink: 'tel:+551120281260',
+  email: 'nossogesso@gmail.com',
+};
+
+const AVISO_WHATS =
+  'Proposta de conceito: no site de verdade, este botão abre o WhatsApp da Nosso Gesso com a mensagem pronta. O número ainda será confirmado com a empresa, então nada é enviado daqui.';
+
+// Perfis em corte (viewBox 0 0 400 200). base = laje e paredes (cinza), d = o gesso (traço
+// principal), luz = luz ou spots (laranja). Desenhos ilustrativos, sem escala.
+const perfis = [
+  {
+    cod: 'P1',
+    nome: 'Forro de gesso',
+    vista: 'corte',
+    base: 'M10 30 H390 M10 30 V190 M390 30 V190',
+    d: 'M10 80 H390 M70 30 V80 M200 30 V80 M330 30 V80',
+    luz: 'M140 80 V94 M260 80 V94',
+    texto: 'Placas presas na laje formando um teto liso. Esconde fiação e tubulação e recebe luminárias embutidas.',
+    onde: 'salas, quartos, comércio',
+  },
+  {
+    cod: 'P2',
+    nome: 'Sanca aberta',
+    vista: 'corte',
+    base: 'M10 30 H390 M10 30 V190 M390 30 V190',
+    d: 'M10 120 H110 V96 M390 120 H290 V96',
+    luz: 'M100 88 Q112 58 150 46 M300 88 Q288 58 250 46',
+    texto: 'Rebaixo no contorno do ambiente com uma abertura voltada para o teto. A luz bate na laje e volta de forma indireta.',
+    onde: 'salas de estar, quartos',
+  },
+  {
+    cod: 'P3',
+    nome: 'Sanca fechada',
+    vista: 'corte',
+    base: 'M10 30 H390 M10 30 V190 M390 30 V190',
+    d: 'M10 120 H120 V70 H280 V120 H390',
+    luz: 'M65 120 V134 M335 120 V134',
+    texto: 'Rebaixo fechado nas bordas, com spots na parte mais baixa. O centro fica mais alto e define a área do ambiente.',
+    onde: 'corredores, cozinhas, salas',
+  },
+  {
+    cod: 'P4',
+    nome: 'Moldura',
+    vista: 'corte',
+    base: 'M10 30 H390 M10 30 V190 M390 30 V190',
+    d: 'M10 60 H390 M10 104 Q16 70 50 64 M390 104 Q384 70 350 64 M10 104 H24 M390 104 H376',
+    luz: '',
+    texto: 'Acabamento decorativo no encontro do teto com a parede, em vários desenhos.',
+    onde: 'salas, ambientes clássicos',
+  },
+  {
+    cod: 'P5',
+    nome: 'Painel 3D',
+    vista: 'vista da parede',
+    base: 'M10 40 H390 V170 H10 Z',
+    d: 'M10 105 L42 60 L74 105 L106 60 L138 105 L170 60 L202 105 L234 60 L266 105 L298 60 L330 105 L362 60 L390 100 M10 150 L42 105 L74 150 L106 105 L138 150 L170 105 L202 150 L234 105 L266 150 L298 105 L330 150 L362 105 L390 145',
+    luz: '',
+    texto: 'Placas com relevo montadas na parede, formando textura e sombra. Costuma marcar uma parede só.',
+    onde: 'parede da TV, recepção, cabeceira',
+  },
+  {
+    cod: 'P6',
+    nome: 'Forro drywall',
+    vista: 'corte',
+    base: 'M10 30 H390 M10 30 V190 M390 30 V190',
+    d: 'M10 96 H390 M10 86 H390 M70 30 V86 M200 30 V86 M330 30 V86',
+    luz: 'M140 96 V110 M260 96 V110',
+    texto: 'Chapas parafusadas numa estrutura de perfis metálicos. Montagem a seco, sem a sujeira do gesso em pó.',
+    onde: 'escritórios, lojas, apartamentos',
+  },
+  {
+    cod: 'P7',
+    nome: 'Divisória drywall',
+    vista: 'vista de cima',
+    base: 'M10 60 H120 M280 60 H390 M10 150 H120 M280 150 H390',
+    d: 'M120 90 H280 M120 120 H280 M120 90 V120 M280 90 V120 M150 90 V120 M180 90 V120 M210 90 V120 M240 90 V120 M200 40 V90 M200 120 V170',
+    luz: '',
+    texto: 'Parede leve de chapas sobre perfis, para dividir um ambiente sem quebra-quebra. Pode levar isolamento acústico.',
+    onde: 'escritórios, quartos, lojas',
+  },
+];
+const inicial = perfis[1];
+
+const etapas = [
+  { titulo: 'Medidas', texto: 'Você manda largura, comprimento e fotos do ambiente pelo WhatsApp.' },
+  { titulo: 'Visita técnica', texto: 'Quando a empresa precisar conferir no local.' },
+  { titulo: 'Orçamento', texto: 'Valor, forma de pagamento e data combinados por escrito.' },
+  { titulo: 'Instalação', texto: 'Estrutura, placas e acabamento.' },
+  { titulo: 'Entrega', texto: 'Ambiente limpo e conferido. Prazos reais a confirmar com a equipe.' },
+];
+
+// Categorias que a loja já mostra no site atual. Os itens são exemplos genéricos, para a
+// empresa trocar pela lista real.
+const materiais = [
+  { cod: 'M-01', nome: 'Gesso', itens: 'placas, gesso em pó, cola de gesso' },
+  { cod: 'M-02', nome: 'Drywall', itens: 'chapas, perfis, parafusos, fitas' },
+  { cod: 'M-03', nome: 'Molduras', itens: 'modelos para teto e parede' },
+  { cod: 'M-04', nome: 'Acessórios', itens: 'ferramentas e itens de obra' },
+];
+
+const obras = [
+  { n: '01', classe: 'o1' },
+  { n: '02', classe: 'o2' },
+  { n: '03', classe: 'o3' },
+  { n: '04', classe: 'o4' },
+  { n: '05', classe: 'o5' },
+];
+
+const servicosForm = perfis.map((p) => p.nome).concat(['Material da loja']);
+---
+
+<Proposta
+  titulo="Nosso Gesso: proposta de site, conceito Prancha"
+  descricao="Proposta de conceito de site para a Nosso Gesso, criada por Victor Toledo. Não é o site oficial da empresa."
+  empresa="Nosso Gesso"
+  corClara="#f7f8f5"
+  corEscura="#0d2350"
+  fontes={[fonteTitulo]}
+>
+  <div class="prancha">
+    <div class="folha">
+      <header class="topo">
+        <a class="marca" href="#conteudo">Nosso Gesso</a>
+        <nav aria-label="Folhas do site">
+          <ul class="menu">
+            <li><a href="#perfis"><span class="num">02</span> Serviços</a></li>
+            <li><a href="#obras"><span class="num">03</span> Obras</a></li>
+            <li><a href="#etapas"><span class="num">04</span> Etapas</a></li>
+            <li><a href="#loja"><span class="num">05</span> Loja</a></li>
+            <li><a href="#pedido"><span class="num">06</span> Orçamento</a></li>
+          </ul>
+        </nav>
+        <button class="tema" type="button" data-botao-tema aria-pressed="false" aria-label="Modo escuro">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"></path></svg>
+        </button>
+      </header>
+
+      <main id="conteudo" tabindex="-1">
+        <section class="capa" aria-labelledby="t-capa">
+          <div class="capa-texto">
+            <p class="rotulo">Folha 01/06 · Capa</p>
+            <h1 id="t-capa">Mande a medida. O teto sai no papel antes da obra.</h1>
+            <p class="sub">Forro de gesso, sanca, molduras e drywall em São Paulo, e loja de material para gesseiros na Água Rasa.</p>
+            <div class="acoes">
+              <a class="botao" href="#pedido">
+                Montar meu pedido
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </a>
+              <a class="link-forte" href="#perfis">Ver os perfis de teto</a>
+            </div>
+          </div>
+          <div class="capa-desenho">
+            <svg class="planta" role="img" aria-label="Planta ilustrativa de um teto de 4,20 por 3,60 metros, com sanca no contorno e spots no centro" viewBox="0 0 560 420">
+              <rect class="traco" x="70" y="50" width="420" height="300" fill="none" stroke="var(--ink)" stroke-width="4"></rect>
+              <rect class="traco traco-2" x="110" y="90" width="340" height="220" fill="none" stroke="var(--or)" stroke-width="3"></rect>
+              <circle cx="280" cy="200" r="7" fill="var(--ink)"></circle>
+              <circle cx="180" cy="200" r="5" fill="var(--ink)"></circle>
+              <circle cx="380" cy="200" r="5" fill="var(--ink)"></circle>
+              <path d="M70 385 H490 M70 375 V395 M490 375 V395 M30 50 V350 M20 50 H40 M20 350 H40" stroke="var(--mu)" stroke-width="2"></path>
+              <text x="280" y="378" text-anchor="middle" class="cota">4,20 m</text>
+              <text x="22" y="205" text-anchor="middle" class="cota" transform="rotate(-90 22 205)">3,60 m</text>
+              <text x="280" y="124" text-anchor="middle" class="nota">sanca no contorno</text>
+              <text x="280" y="238" text-anchor="middle" class="nota">spots</text>
+            </svg>
+            <dl class="carimbo">
+              <div><dt>Empresa</dt><dd>{EMPRESA.nome}</dd></div>
+              <div><dt>Endereço</dt><dd>Av. Sapopemba, 129, Água Rasa</dd></div>
+              <div><dt>Telefone</dt><dd><a href={EMPRESA.telefoneLink}>{EMPRESA.telefone}</a></dd></div>
+              <div><dt>Escala</dt><dd>Desenho ilustrativo</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section id="perfis" class="secao" aria-labelledby="t-perfis">
+          <div class="cabeca">
+            <p class="rotulo">Folha 02/06 · Serviços</p>
+            <h2 id="t-perfis">Escolha o perfil do teto</h2>
+            <p class="apoio">Cada serviço aparece em corte, do jeito que o gesseiro desenha. Toque num perfil para ver o desenho.</p>
+          </div>
+          <div class="perfis">
+            <div class="perfis-lista" role="group" aria-label="Serviços">
+              {
+                perfis.map((p) => (
+                  <button type="button" class="perfil" data-perfil={p.cod} aria-pressed={p.cod === inicial.cod ? 'true' : 'false'}>
+                    <span>{p.nome}</span>
+                    <span class="num">{p.cod}</span>
+                  </button>
+                ))
+              }
+            </div>
+            <div class="perfil-quadro">
+              <figure class="corte">
+                <svg viewBox="0 0 400 200" role="img" aria-labelledby="corte-legenda">
+                  <path id="corte-base" d={inicial.base} fill="none" stroke="var(--mu)" stroke-width="5" stroke-linejoin="round"></path>
+                  <path id="corte-d" d={inicial.d} fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></path>
+                  <path id="corte-luz" d={inicial.luz} fill="none" stroke="var(--or)" stroke-width="4" stroke-linecap="round"></path>
+                </svg>
+                <figcaption id="corte-legenda" class="nota-mono"><span id="corte-nome">{inicial.nome}</span>, <span id="corte-vista">{inicial.vista}</span> ilustrativo, sem escala</figcaption>
+              </figure>
+              <div class="perfil-texto" aria-live="polite">
+                <h3 id="perfil-nome">{inicial.nome}</h3>
+                <p id="perfil-texto">{inicial.texto}</p>
+                <p class="nota-mono">Onde costuma ir: <span id="perfil-onde">{inicial.onde}</span></p>
+                <a class="link-forte" href="#pedido" id="perfil-pedir" data-servico={inicial.nome}>Pedir orçamento deste serviço</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="obras" class="secao" aria-labelledby="t-obras">
+          <div class="cabeca">
+            <p class="rotulo">Folha 03/06 · Obras</p>
+            <h2 id="t-obras">Obras, com legenda</h2>
+            <p class="apoio">Espaço para as fotos reais das obras. Cada foto ganha uma linha na legenda com o serviço, o ambiente e o bairro.</p>
+          </div>
+          <ul class="mosaico" aria-label="Espaços para fotos de obras">
+            {
+              obras.map((o) => (
+                <li class={`foto ${o.classe}`}>
+                  <span class="foto-num">{o.n}</span>
+                  <span class="foto-rotulo">Foto de obra a enviar pela empresa</span>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="tabela-caixa" tabindex="0" role="region" aria-label="Legenda das obras">
+            <table>
+              <caption class="nota-mono">Legenda das obras (exemplo, a preencher com a empresa)</caption>
+              <thead>
+                <tr><th scope="col">Nº</th><th scope="col">Serviço</th><th scope="col">Ambiente</th><th scope="col">Bairro e ano</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>01</td><td>[serviço]</td><td>[ambiente]</td><td>[a confirmar]</td></tr>
+                <tr><td>02 a 05</td><td colspan="3">Uma linha por foto, com os dados que a empresa informar.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="etapas" class="secao" aria-labelledby="t-etapas">
+          <div class="cabeca">
+            <p class="rotulo">Folha 04/06 · Etapas</p>
+            <h2 id="t-etapas">Da medida à entrega</h2>
+          </div>
+          <ol class="etapas">
+            {
+              etapas.map((e, i) => (
+                <li>
+                  <span class="num">Etapa {i + 1}</span>
+                  <strong>{e.titulo}</strong>
+                  <span class="etapa-texto">{e.texto}</span>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="nota-mono">Texto de exemplo: as etapas e os prazos de verdade vêm da equipe.</p>
+        </section>
+
+        <section id="loja" class="secao" aria-labelledby="t-loja">
+          <div class="cabeca">
+            <p class="rotulo">Folha 05/06 · Loja</p>
+            <h2 id="t-loja">Lista de material</h2>
+            <p class="apoio">Para gesseiros e para quem compra o próprio material. Sem carrinho e sem preço no site: a consulta vai pelo WhatsApp, com preço e estoque do dia.</p>
+          </div>
+          <div class="tabela-caixa fundo" tabindex="0" role="region" aria-label="Tabela de material da loja">
+            <table class="materiais">
+              <caption class="nota-mono">Categorias da loja; os itens listados são exemplos</caption>
+              <thead>
+                <tr><th scope="col" class="cod">Código</th><th scope="col">Categoria</th><th scope="col"><span class="so-leitor">Consulta</span></th></tr>
+              </thead>
+              <tbody>
+                {
+                  materiais.map((m) => (
+                    <tr>
+                      <td class="cod">{m.cod}</td>
+                      <td>
+                        <strong class="mat-nome">{m.nome}</strong>
+                        <span class="mat-itens">{m.itens}</span>
+                      </td>
+                      <td class="mat-acao">
+                        <a href="#pedido" class="link-forte" data-material={m.nome} aria-label={`Consultar ${m.nome}`}>Consultar</a>
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="pedido" class="secao ultima" aria-labelledby="t-pedido">
+          <div class="cabeca">
+            <p class="rotulo">Folha 06/06 · Orçamento</p>
+            <h2 id="t-pedido">Pedido de orçamento</h2>
+            <p class="apoio">Preencha as medidas e o site monta a mensagem para o WhatsApp da empresa.</p>
+          </div>
+          <form class="pedido" id="pedido-form" novalidate>
+            <div class="campo largo">
+              <label for="f-servico">Serviço</label>
+              <select id="f-servico" name="servico">
+                {servicosForm.map((s) => <option selected={s === inicial.nome}>{s}</option>)}
+              </select>
+            </div>
+            <div class="campo">
+              <label for="f-largura">Largura (m)</label>
+              <input id="f-largura" name="largura" inputmode="decimal" autocomplete="off" placeholder="ex.: 4,20" />
+            </div>
+            <div class="campo">
+              <label for="f-comprimento">Comprimento (m)</label>
+              <input id="f-comprimento" name="comprimento" inputmode="decimal" autocomplete="off" placeholder="ex.: 3,60" />
+            </div>
+            <div class="campo bairro">
+              <label for="f-bairro">Bairro</label>
+              <input id="f-bairro" name="bairro" autocomplete="address-level3" placeholder="ex.: Água Rasa" />
+            </div>
+            <div class="campo largo">
+              <label for="f-obs">Observação</label>
+              <input id="f-obs" name="obs" autocomplete="off" placeholder="Ex.: sala com spots, já tenho as fotos" />
+            </div>
+            <p class="area nota-mono" id="f-area" aria-live="polite">Área: preencha largura e comprimento</p>
+            <button type="submit" class="botao botao-largo">Ver a mensagem do WhatsApp</button>
+          </form>
+          <div class="mensagem" id="mensagem" hidden>
+            <p class="nota-mono">Mensagem que sairia pronta no WhatsApp:</p>
+            <p class="mensagem-texto" id="mensagem-texto"></p>
+            <p class="mensagem-aviso">Nesta proposta nada é enviado. No site de verdade, o botão abre o WhatsApp da empresa com esse texto (número a confirmar).</p>
+          </div>
+
+          <dl class="contato">
+            <div><dt>Telefone fixo</dt><dd><a href={EMPRESA.telefoneLink}>{EMPRESA.telefone}</a></dd></div>
+            <div><dt>WhatsApp</dt><dd>a confirmar com a empresa</dd></div>
+            <div><dt>E-mail</dt><dd><a href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a></dd></div>
+            <div><dt>Loja</dt><dd>{EMPRESA.endereco}</dd></div>
+          </dl>
+        </section>
+      </main>
+    </div>
+
+    <footer class="rodape">
+      <p>Conceito B, Prancha. Proposta de Victor Toledo, dezembro de 2026. Página fora do Google.</p>
+      <p><a href="https://victorptoledo.dev/">victorptoledo.dev</a> · <a href="mailto:contato@victorptoledo.dev">contato@victorptoledo.dev</a></p>
+    </footer>
+
+    <nav class="barra" aria-label="Contato rápido">
+      <a href={EMPRESA.telefoneLink}>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>
+        Ligar
+      </a>
+      <a href="#pedido" class="barra-whats" data-exemplo={AVISO_WHATS}>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12Z"></path></svg>
+        WhatsApp
+      </a>
+    </nav>
+  </div>
+
+  <script is:inline define:vars={{ perfis, AVISO_WHATS }}>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
+
+      // Perfis: troca o desenho em corte e o texto.
+      const botoes = document.querySelectorAll('[data-perfil]');
+      const quadro = document.querySelector('.perfil-quadro');
+      const mostra = (cod) => {
+        const p = perfis.find((x) => x.cod === cod);
+        if (!p) return;
+        botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.perfil === cod)));
+        $('corte-base').setAttribute('d', p.base);
+        $('corte-d').setAttribute('d', p.d);
+        $('corte-luz').setAttribute('d', p.luz || 'M0 0');
+        $('corte-nome').textContent = p.nome;
+        $('corte-vista').textContent = p.vista;
+        $('perfil-nome').textContent = p.nome;
+        $('perfil-texto').textContent = p.texto;
+        $('perfil-onde').textContent = p.onde;
+        $('perfil-pedir').dataset.servico = p.nome;
+        if (!reduzido.matches) {
+          quadro.classList.remove('troca');
+          void quadro.offsetWidth;
+          quadro.classList.add('troca');
+        }
+      };
+      botoes.forEach((b) => b.addEventListener('click', () => mostra(b.dataset.perfil)));
+
+      // Atalhos para o pedido já com o serviço ou o material marcado.
+      const servico = $('f-servico');
+      const obs = $('f-obs');
+      $('perfil-pedir').addEventListener('click', (e) => {
+        servico.value = e.currentTarget.dataset.servico;
+      });
+      document.querySelectorAll('[data-material]').forEach((a) =>
+        a.addEventListener('click', () => {
+          servico.value = 'Material da loja';
+          obs.value = `Consulta de preço: ${a.dataset.material}`;
+        })
+      );
+
+      // Área calculada a partir das medidas (aceita vírgula).
+      const num = (v) => {
+        const n = parseFloat(String(v).replace(',', '.'));
+        return Number.isFinite(n) && n > 0 ? n : null;
+      };
+      const fmt = (n) => n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const larg = $('f-largura');
+      const comp = $('f-comprimento');
+      const area = $('f-area');
+      const atualizaArea = () => {
+        const l = num(larg.value);
+        const c = num(comp.value);
+        area.textContent = l && c ? `Área: ${fmt(l * c)} m²` : 'Área: preencha largura e comprimento';
+      };
+      larg.addEventListener('input', atualizaArea);
+      comp.addEventListener('input', atualizaArea);
+
+      // Monta a mensagem que iria para o WhatsApp (nada é enviado nesta proposta).
+      $('pedido-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const l = num(larg.value);
+        const c = num(comp.value);
+        const bairro = $('f-bairro').value.trim();
+        const pedido =
+          servico.value === 'Material da loja' ? 'Quero consultar preço de material da loja.' : `Quero um orçamento de ${servico.value.toLowerCase()}.`;
+        const partes = [`Olá, Nosso Gesso! ${pedido}`];
+        if (l && c) partes.push(`Medidas: ${fmt(l)} x ${fmt(c)} m (${fmt(l * c)} m²).`);
+        if (bairro) partes.push(`Bairro: ${bairro}.`);
+        if (obs.value.trim()) partes.push(obs.value.trim().replace(/([^.!?])$/, '$1.'));
+        $('mensagem-texto').textContent = partes.join(' ');
+        const caixa = $('mensagem');
+        caixa.hidden = false;
+        caixa.scrollIntoView({ behavior: reduzido.matches ? 'auto' : 'smooth', block: 'nearest' });
+      });
+    })();
+  </script>
+</Proposta>
+
+<style is:global>
+  :root {
+    --bg: #f7f8f5;
+    --sf: #ffffff;
+    --ink: #0f1a2e;
+    --mu: #465068;
+    --ln: #c9d0dc;
+    --gr: rgb(29 63 158 / 0.07);
+    --bl: #1d3f9e;
+    --btx: #ffffff;
+    --or: #b85a08;
+    --link: #1d3f9e;
+    --hach: rgb(15 26 46 / 0.08);
+    --faixa-fundo: #0f1a2e;
+    --faixa-texto: #ffffff;
+    --mono: 'Red Hat Mono Variable', ui-monospace, monospace;
+    --sans: 'Archivo Variable', system-ui, sans-serif;
+    color-scheme: light;
+  }
+  :root[data-tema='escuro'] {
+    --bg: #0d2350;
+    --sf: #112b60;
+    --ink: #eef3ff;
+    --mu: #b9c6e4;
+    --ln: #3b5590;
+    --gr: rgb(255 255 255 / 0.06);
+    --bl: #eef3ff;
+    --btx: #0d2350;
+    --or: #ffad5c;
+    --link: #ffffff;
+    --hach: rgb(255 255 255 / 0.07);
+    --faixa-fundo: #eef3ff;
+    --faixa-texto: #0d2350;
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--gr) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gr) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    font: 400 17px/1.55 var(--sans);
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  figure {
+    margin: 0;
+  }
+  a {
+    color: var(--link);
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--or);
+    outline-offset: 3px;
+  }
+  main:focus {
+    outline: none;
+  }
+  .so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .num,
+  .rotulo,
+  .nota-mono,
+  .cota,
+  .nota {
+    font-family: var(--mono);
+  }
+  .rotulo {
+    font-size: 15px;
+    color: var(--mu);
+  }
+  .nota-mono {
+    font-size: 14px;
+    color: var(--mu);
+  }
+
+  /* Folha: a moldura grossa que envolve o site inteiro. */
+  .prancha {
+    padding: 12px 12px 96px;
+  }
+  .folha {
+    max-width: 1240px;
+    margin: 0 auto;
+    border: 2px solid var(--ink);
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+  }
+  .topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+    padding: 8px 12px 8px 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .marca {
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: 26px;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 6px 0;
+    margin-right: auto;
+  }
+  .topo nav {
+    order: 3;
+    width: 100%;
+  }
+  .menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    font-family: var(--mono);
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .menu a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .menu a:hover {
+    text-decoration: underline;
+  }
+  .menu .num {
+    color: var(--mu);
+  }
+  .tema {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  @media (min-width: 900px) {
+    .topo nav {
+      order: 0;
+      width: auto;
+    }
+  }
+
+  /* Capa */
+  .capa {
+    display: grid;
+    gap: 24px;
+    padding: clamp(20px, 4vw, 44px) 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .capa-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    justify-content: center;
+  }
+  h1 {
+    font-weight: 800;
+    font-stretch: 70%;
+    font-size: clamp(42px, 7.4vw, 92px);
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .sub {
+    font-size: 19px;
+    color: var(--mu);
+    max-width: 40ch;
+  }
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+  }
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 22px;
+    background: var(--bl);
+    color: var(--btx);
+    border: 0;
+    text-decoration: none;
+    font: 700 17px var(--sans);
+    cursor: pointer;
+  }
+  .botao svg {
+    transition: transform 0.2s ease;
+  }
+  .botao:hover svg {
+    transform: translateX(4px);
+  }
+  .link-forte {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+  }
+  .planta {
+    width: 100%;
+    height: auto;
+  }
+  .cota {
+    font-size: 16px;
+    fill: var(--ink);
+  }
+  .nota {
+    font-size: 15px;
+    fill: var(--mu);
+  }
+  .traco {
+    stroke-dasharray: 1440;
+    animation: traco 1.6s ease both;
+  }
+  .traco-2 {
+    stroke-dasharray: 10 7;
+    animation: aparece 0.8s ease 0.9s both;
+  }
+  @keyframes traco {
+    from {
+      stroke-dashoffset: 1440;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes aparece {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .carimbo {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 2px solid var(--ink);
+    background: var(--sf);
+    font-size: 15px;
+  }
+  .carimbo div {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .carimbo div:nth-child(odd) {
+    border-right: 1px solid var(--ink);
+  }
+  .carimbo div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .carimbo dt,
+  .contato dt {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--mu);
+  }
+  .carimbo dd,
+  .contato dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  .carimbo a {
+    color: var(--ink);
+  }
+  @media (min-width: 900px) {
+    .capa {
+      grid-template-columns: 5fr 6fr;
+      align-items: center;
+    }
+  }
+
+  /* Seções (folhas) */
+  .secao {
+    padding: 36px 16px;
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    scroll-margin-top: 8px;
+  }
+  .secao.ultima {
+    border-bottom: 0;
+  }
+  .cabeca {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  h2 {
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: clamp(32px, 4.4vw, 54px);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .apoio {
+    color: var(--mu);
+    max-width: 62ch;
+  }
+
+  /* Perfis */
+  .perfis {
+    display: grid;
+    gap: 16px;
+  }
+  .perfis-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+    border: 2px solid var(--ink);
+    align-self: start;
+  }
+  .perfil {
+    min-height: 48px;
+    padding: 0 14px;
+    border: 0;
+    border-bottom: 1px solid var(--ln);
+    background: transparent;
+    color: var(--ink);
+    font: 700 16px var(--sans);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .perfil .num {
+    font-weight: 400;
+    font-size: 14px;
+  }
+  .perfil:hover {
+    background: var(--hach);
+  }
+  .perfil[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .perfil-quadro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+    border: 2px solid var(--ink);
+    background: var(--sf);
+    padding: 20px;
+  }
+  .corte {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .corte svg {
+    width: 100%;
+    height: auto;
+  }
+  .perfil-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  h3 {
+    font-weight: 800;
+    font-stretch: 80%;
+    font-size: 30px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .troca .corte svg,
+  .troca .perfil-texto {
+    animation: troca 0.35s ease both;
+  }
+  @keyframes troca {
+    from {
+      opacity: 0.2;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (min-width: 900px) {
+    .perfis {
+      grid-template-columns: 250px 1fr;
+    }
+    .perfis-lista {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Obras: espaços marcados para as fotos reais */
+  .mosaico {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 110px;
+    gap: 8px;
+  }
+  .foto {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px;
+    border: 2px dashed var(--mu);
+    background: repeating-linear-gradient(135deg, var(--hach) 0 2px, transparent 2px 12px), var(--sf);
+  }
+  .foto-num {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .foto-rotulo {
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--mu);
+    background: var(--sf);
+    align-self: flex-start;
+    padding: 2px 4px;
+  }
+  .o1 {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  @media (min-width: 760px) {
+    .mosaico {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-auto-rows: 96px;
+    }
+    .o1 {
+      grid-column: span 4;
+      grid-row: span 3;
+    }
+    .o2 {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .o3 {
+      grid-column: span 2;
+    }
+    .o4,
+    .o5 {
+      grid-column: span 3;
+      grid-row: span 2;
+    }
+  }
+  .tabela-caixa {
+    overflow-x: auto;
+    border: 2px solid var(--ink);
+  }
+  .tabela-caixa.fundo {
+    background: var(--sf);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  caption {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--ln);
+  }
+  th {
+    font-family: var(--mono);
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 2px solid var(--ink);
+  }
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--ln);
+    vertical-align: middle;
+  }
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  td:first-child {
+    white-space: nowrap;
+  }
+  @media (max-width: 599px) {
+    th,
+    td {
+      padding: 8px 6px;
+    }
+  }
+
+  /* Etapas */
+  .etapas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 22px 0;
+  }
+  .etapas li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 16px 6px 0;
+    border-top: 3px solid var(--or);
+  }
+  .etapas li::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid var(--or);
+    background: var(--bg);
+  }
+  .etapas .num {
+    font-size: 14px;
+    color: var(--mu);
+  }
+  .etapas strong {
+    font-weight: 800;
+    font-stretch: 85%;
+    font-size: 21px;
+  }
+  .etapa-texto {
+    font-size: 15px;
+    color: var(--mu);
+  }
+
+  /* Loja */
+  .materiais td {
+    padding: 10px;
+  }
+  .cod {
+    font-family: var(--mono);
+  }
+  .mat-nome {
+    display: block;
+    font-weight: 800;
+    font-size: 19px;
+  }
+  .mat-itens {
+    color: var(--mu);
+    font-size: 15px;
+  }
+  .mat-acao {
+    text-align: right;
+  }
+  @media (max-width: 599px) {
+    .materiais .cod {
+      display: none;
+    }
+  }
+
+  /* Pedido */
+  .pedido {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 2px solid var(--ink);
+    background: var(--sf);
+  }
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    border-bottom: 1px solid var(--ink);
+    box-shadow: 1px 0 0 var(--ink);
+  }
+  .campo.largo,
+  .campo.bairro {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 760px) {
+    .pedido {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .campo.bairro {
+      grid-column: auto;
+    }
+  }
+  .campo label {
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .campo input,
+  .campo select {
+    min-height: 44px;
+    width: 100%;
+    font: 400 16px var(--sans);
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+    border-radius: 0;
+    padding: 0 2px;
+  }
+  .campo select option {
+    background: var(--sf);
+    color: var(--ink);
+  }
+  .campo input::placeholder {
+    color: var(--mu);
+    opacity: 1;
+  }
+  .area {
+    grid-column: 1 / -1;
+    padding: 10px 12px;
+  }
+  .botao-largo {
+    grid-column: 1 / -1;
+    min-height: 56px;
+    font-size: 18px;
+  }
+  .mensagem {
+    border: 2px solid var(--ink);
+    border-top-width: 0;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: -20px;
+    background: var(--sf);
+  }
+  .mensagem[hidden] {
+    display: none;
+  }
+  .mensagem-texto {
+    font-size: 18px;
+    font-weight: 600;
+    border-left: 4px solid var(--or);
+    padding-left: 12px;
+  }
+  .mensagem-aviso {
+    font-size: 15px;
+    color: var(--mu);
+  }
+  .contato {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 12px 20px;
+    font-size: 16px;
+  }
+  .contato a {
+    color: var(--ink);
+    display: inline-block;
+    padding: 4px 0;
+  }
+  .contato dd {
+    overflow-wrap: anywhere;
+  }
+
+  /* Rodapé e barra do celular */
+  .rodape {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 14px 4px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 20px;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--mu);
+  }
+  .rodape p {
+    margin: 0;
+  }
+  .rodape a {
+    color: var(--ink);
+    display: inline-block;
+    padding: 6px 0;
+  }
+  .barra {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 2px solid var(--ink);
+    background: var(--bg);
+  }
+  .barra a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 56px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .barra a + a {
+    border-left: 2px solid var(--ink);
+  }
+  .barra-whats {
+    background: var(--bl);
+    color: var(--btx) !important;
+  }
+  @media (min-width: 760px) {
+    .barra {
+      display: none;
+    }
+    .prancha {
+      padding: 16px 16px 32px;
+    }
+  }
+</style>

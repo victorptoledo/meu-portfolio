@@ -24,3 +24,8 @@
 # guardado no navegador por um ano sem revalidar. O HTML continua sem cache longo (padrão da Cloudflare).
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Propostas para clientes (src/pages/propostas/): páginas não listadas, fora do Google.
+# O cabeçalho reforça o noindex que já vai no HTML.
+/propostas/*
+  X-Robots-Tag: noindex, nofollow
