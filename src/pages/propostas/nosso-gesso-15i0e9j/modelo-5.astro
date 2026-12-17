@@ -1,0 +1,902 @@
+---
+// Proposta para a Nosso Gesso, modelo 5 de 5: "Passo a passo". O topo é um orçamento
+// guiado em quatro perguntas (uma por vez, com barra de progresso) que termina na mensagem
+// pronta para o WhatsApp. Depois, a obra explicada numa linha do tempo, os serviços e
+// dúvidas comuns em sanfona. Cantos bem redondos, uma coluna central, ritmo calmo.
+// Regras do conteúdo e como tirar do ar: veja _dados.ts.
+import '@fontsource-variable/lexend/wght.css';
+import Proposta from '../../../layouts/Proposta.astro';
+import { EMPRESA, AVISO_WHATS, SERVICOS, navModelo } from './_dados';
+import fonte from '@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2?url';
+
+const ambientes = ['Sala', 'Quarto', 'Cozinha', 'Banheiro', 'Comércio', 'Outro'];
+const servicos = SERVICOS.map((s) => s.nome).concat(['Ainda não sei']);
+
+const linha = [
+  { quem: 'Você', t: 'Responde as quatro perguntas', d: 'Ambiente, serviço, medida aproximada e bairro. A mensagem sai pronta.' },
+  { quem: 'Empresa', t: 'Confere as medidas', d: 'Por fotos ou numa visita, quando precisar ver o local.' },
+  { quem: 'Juntos', t: 'Fecham o orçamento', d: 'Valor, pagamento e data combinados por escrito antes de começar.' },
+  { quem: 'Empresa', t: 'Monta a estrutura', d: 'Tirantes, perfis ou guias, conforme o serviço escolhido.' },
+  { quem: 'Empresa', t: 'Fecha e dá acabamento', d: 'Placas, massa, lixa e os recortes das luminárias.' },
+  { quem: 'Você', t: 'Recebe o ambiente pronto', d: 'Limpo e conferido. Prazos reais a confirmar com a equipe.' },
+];
+
+const duvidas = [
+  {
+    q: 'Gesso e drywall são a mesma coisa?',
+    r: 'Não. O forro de gesso usa placas presas na laje e acabamento com gesso. O drywall usa chapas parafusadas em perfis metálicos, montadas a seco.',
+  },
+  {
+    q: 'Dá para colocar spots e luz indireta?',
+    r: 'Sim. O forro recebe luminárias embutidas e a sanca aberta faz a luz indireta. A posição de cada ponto de luz é definida antes da instalação.',
+  },
+  {
+    q: 'O material está incluído no orçamento?',
+    r: 'A loja da empresa fica no mesmo endereço. O que já vem incluído em cada orçamento é a empresa quem informa (a confirmar).',
+  },
+  {
+    q: 'Preciso saber a medida exata?',
+    r: 'Não. Uma medida aproximada e fotos já ajudam. A conferência fica com a empresa.',
+  },
+];
+---
+
+<Proposta
+  titulo="Nosso Gesso: proposta de site, modelo 5 (Passo a passo)"
+  descricao="Proposta de conceito de site para a Nosso Gesso, criada por Victor Toledo. Não é o site oficial da empresa."
+  empresa="Nosso Gesso"
+  corClara="#65ccf7"
+  corEscura="#0d1a28"
+  fontes={[fonte]}
+  modelo={navModelo(5)}
+>
+  <div class="passos">
+    <header class="topo">
+      <a class="marca" href="#conteudo">Nosso Gesso</a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="#obra">Como funciona</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <button class="tema" type="button" data-botao-tema aria-pressed="false" aria-label="Modo escuro">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"></path></svg>
+      </button>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <section class="capa" aria-labelledby="t-capa">
+        <h1 id="t-capa">Seu orçamento de gesso em 4 perguntas.</h1>
+        <p class="sub">Forro, sanca, molduras e drywall em São Paulo. Responda no seu ritmo: a mensagem para a Nosso Gesso sai pronta no final.</p>
+
+        <form class="guia" id="guia" novalidate>
+          <div class="progresso" aria-hidden="true">
+            <span class="seg ativo"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span>
+          </div>
+          <p class="passo-de" id="passo-de">Pergunta 1 de 4</p>
+
+          <fieldset class="passo" data-passo="1">
+            <legend tabindex="-1">Qual é o ambiente?</legend>
+            <div class="opcoes">
+              {
+                ambientes.map((a, i) => (
+                  <label class="opcao">
+                    <input type="radio" name="ambiente" value={a} checked={i === 0} />
+                    <span>{a}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <fieldset class="passo" data-passo="2" hidden>
+            <legend tabindex="-1">Qual serviço você imagina?</legend>
+            <div class="opcoes">
+              {
+                servicos.map((s, i) => (
+                  <label class="opcao">
+                    <input type="radio" name="servico" value={s} checked={i === 0} />
+                    <span>{s}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <fieldset class="passo" data-passo="3" hidden>
+            <legend tabindex="-1">Qual a medida aproximada?</legend>
+            <div class="medidas">
+              <div class="campo">
+                <label for="g-larg">Largura (m)</label>
+                <input id="g-larg" inputmode="decimal" autocomplete="off" placeholder="ex.: 4,20" />
+              </div>
+              <div class="campo">
+                <label for="g-comp">Comprimento (m)</label>
+                <input id="g-comp" inputmode="decimal" autocomplete="off" placeholder="ex.: 3,60" />
+              </div>
+            </div>
+            <p class="area" id="g-area" aria-live="polite">Pode pular se não souber.</p>
+          </fieldset>
+
+          <fieldset class="passo" data-passo="4" hidden>
+            <legend tabindex="-1">Onde fica a obra?</legend>
+            <div class="campo">
+              <label for="g-bairro">Bairro</label>
+              <input id="g-bairro" autocomplete="address-level3" placeholder="ex.: Água Rasa" />
+            </div>
+            <div class="campo">
+              <span class="campo-rotulo" id="g-fotos-rotulo">Tem fotos do ambiente?</span>
+              <div class="opcoes opcoes-2" role="radiogroup" aria-labelledby="g-fotos-rotulo">
+                <label class="opcao"><input type="radio" name="fotos" value="sim" checked /><span>Sim, mando junto</span></label>
+                <label class="opcao"><input type="radio" name="fotos" value="nao" /><span>Ainda não</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="pronto" id="pronto" hidden>
+            <h2 tabindex="-1" id="pronto-titulo">Sua mensagem está pronta</h2>
+            <p class="mensagem-texto" id="mensagem-texto"></p>
+            <a href="#contato" class="botao" data-exemplo={AVISO_WHATS}>Enviar pelo WhatsApp</a>
+            <p class="nota">Nesta proposta nada é enviado. Número do WhatsApp a confirmar com a empresa.</p>
+          </div>
+
+          <div class="guia-acoes" id="guia-acoes">
+            <button type="button" class="voltar" id="voltar" disabled>Voltar</button>
+            <button type="submit" class="botao" id="seguir">Continuar</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="obra" class="obra" aria-labelledby="t-obra">
+        <div class="obra-cabeca">
+          <h2 id="t-obra">Como a obra acontece</h2>
+          <p class="apoio">Do primeiro contato ao ambiente pronto. Texto de exemplo: as etapas e os prazos de verdade vêm da equipe.</p>
+        </div>
+        <ol class="linha">
+          {
+            linha.map((e, i) => (
+              <li>
+                <span class="no" aria-hidden="true">{i + 1}</span>
+                <span class="quem">{e.quem}</span>
+                <strong>{e.t}</strong>
+                <span class="linha-texto">{e.d}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section id="servicos" class="faixa-clara" aria-labelledby="t-servicos">
+        <div class="coluna">
+          <h2 id="t-servicos">Serviços</h2>
+          <ul class="servicos">
+            {
+              SERVICOS.map((s) => (
+                <li>
+                  <svg aria-hidden="true" width="40" height="24" viewBox="0 0 40 24"><path d="M2 4 H38 M2 4 V22 M38 4 V22" fill="none" stroke="currentColor" stroke-width="2" /><path d="M2 12 H12 V8 M38 12 H28 V8" fill="none" stroke="#fe8500" stroke-width="2.5" /></svg>
+                  <span>
+                    <strong>{s.nome}</strong>
+                    <span class="apoio">{s.curto}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="apoio">Para gesseiros: a loja de material fica no mesmo endereço, com gesso, drywall, molduras e acessórios.</p>
+        </div>
+      </section>
+
+      <section id="duvidas" class="coluna duvidas" aria-labelledby="t-duvidas">
+        <h2 id="t-duvidas">Dúvidas comuns</h2>
+        {
+          duvidas.map((d) => (
+            <details>
+              <summary>{d.q}</summary>
+              <p>{d.r}</p>
+            </details>
+          ))
+        }
+      </section>
+
+      <section id="contato" class="contato" aria-labelledby="t-contato">
+        <div class="coluna">
+          <h2 id="t-contato">Prefere falar direto?</h2>
+          <dl>
+            <div><dt>Telefone</dt><dd><a href={EMPRESA.telefoneLink}>{EMPRESA.telefone}</a></dd></div>
+            <div><dt>WhatsApp</dt><dd>a confirmar com a empresa</dd></div>
+            <div><dt>E-mail</dt><dd><a href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a></dd></div>
+            <div><dt>Loja</dt><dd>{EMPRESA.endereco}</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>Modelo 5, Passo a passo. Proposta de Victor Toledo, dezembro de 2026. Página fora do Google.</p>
+      <p><a href="https://victorptoledo.dev/">victorptoledo.dev</a> · <a href="mailto:contato@victorptoledo.dev">contato@victorptoledo.dev</a></p>
+    </footer>
+
+    <nav class="barra" aria-label="Contato rápido">
+      <a href="#t-capa">Fazer o orçamento</a>
+      <a href={EMPRESA.telefoneLink}>Ligar</a>
+    </nav>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const form = $('guia');
+      const passos = [...form.querySelectorAll('[data-passo]')];
+      const segs = form.querySelectorAll('.seg');
+      const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
+      let atual = 0;
+
+      const num = (v) => {
+        const n = parseFloat(String(v).replace(',', '.'));
+        return Number.isFinite(n) && n > 0 ? n : null;
+      };
+      const fmt = (n) => n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const area = () => {
+        const l = num($('g-larg').value);
+        const c = num($('g-comp').value);
+        return l && c ? { l, c, a: l * c } : null;
+      };
+      ['g-larg', 'g-comp'].forEach((id) =>
+        $(id).addEventListener('input', () => {
+          const a = area();
+          $('g-area').textContent = a ? `Área: ${fmt(a.a)} m²` : 'Pode pular se não souber.';
+        })
+      );
+
+      const mostra = (i) => {
+        atual = i;
+        const fim = i >= passos.length;
+        passos.forEach((p, k) => (p.hidden = k !== i));
+        segs.forEach((s, k) => s.classList.toggle('ativo', k <= Math.min(i, passos.length - 1)));
+        $('passo-de').textContent = fim ? 'Pronto' : `Pergunta ${i + 1} de ${passos.length}`;
+        $('pronto').hidden = !fim;
+        $('seguir').hidden = fim;
+        $('voltar').disabled = i === 0;
+        $('voltar').textContent = fim ? 'Mudar respostas' : 'Voltar';
+        const alvo = fim ? $('pronto-titulo') : passos[i].querySelector('legend');
+        alvo.focus({ preventScroll: true });
+        if (!reduzido.matches) form.animate([{ transform: 'translateY(6px)' }, { transform: 'none' }], { duration: 250, easing: 'ease-out' });
+      };
+
+      const mensagem = () => {
+        const v = (n) => form.querySelector(`input[name="${n}"]:checked`)?.value;
+        const s = v('servico');
+        const partes = [
+          'Olá, Nosso Gesso!',
+          s === 'Ainda não sei' ? `Quero um orçamento para ${v('ambiente').toLowerCase()} e preciso de ajuda para escolher o serviço.` : `Quero um orçamento de ${s.toLowerCase()} para ${v('ambiente').toLowerCase()}.`,
+        ];
+        const a = area();
+        if (a) partes.push(`Medidas: ${fmt(a.l)} x ${fmt(a.c)} m (${fmt(a.a)} m²).`);
+        const bairro = $('g-bairro').value.trim();
+        if (bairro) partes.push(`Bairro: ${bairro}.`);
+        partes.push(v('fotos') === 'sim' ? 'Vou mandar fotos do ambiente.' : 'Ainda não tenho fotos.');
+        return partes.join(' ');
+      };
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (atual === passos.length - 1) $('mensagem-texto').textContent = mensagem();
+        mostra(Math.min(atual + 1, passos.length));
+      });
+      $('voltar').addEventListener('click', () => mostra(atual >= passos.length ? 0 : Math.max(0, atual - 1)));
+    })();
+  </script>
+</Proposta>
+
+<style is:global>
+  /* Paleta do site atual da Nosso Gesso: azul-claro #65ccf7 no topo (texto #303030, 7,2:1),
+     marinho #2e4d6c nos títulos e no contato, azul #2b6ca3 nos botões, laranja #fe8500 na
+     barra de progresso e nos marcadores da linha do tempo. */
+  :root {
+    --bg: #ffffff;
+    --capa: #65ccf7;
+    --capa-txt: #303030;
+    --capa-tit: #1f3a56;
+    --sf: #ffffff;
+    --sf2: #eef8fe;
+    --ink: #303030;
+    --tit: #2e4d6c;
+    --mu: #535e69;
+    --ln: #cfe3f0;
+    --bl: #2b6ca3;
+    --or: #fe8500;
+    --foco: #c26600;
+    --link: #2b6ca3;
+    --sans: 'Lexend Variable', system-ui, sans-serif;
+    --faixa-fundo: #2e4d6c;
+    --faixa-texto: #ffffff;
+    color-scheme: light;
+  }
+  :root[data-tema='escuro'] {
+    --bg: #0d1a28;
+    --capa: #13283d;
+    --capa-txt: #e6eef5;
+    --capa-tit: #ffffff;
+    --sf: #172b40;
+    --sf2: #12243a;
+    --ink: #e6eef5;
+    --tit: #ffffff;
+    --mu: #a9bccc;
+    --ln: #2c4660;
+    --bl: #65ccf7;
+    --foco: #fe8500;
+    --link: #8fdcff;
+    --faixa-fundo: #65ccf7;
+    --faixa-texto: #10243a;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 17px/1.6 var(--sans);
+  }
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+  h2 {
+    color: var(--tit);
+    font-weight: 600;
+    font-size: clamp(26px, 3.2vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  a {
+    color: var(--link);
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
+  }
+  main:focus,
+  legend:focus,
+  h2:focus {
+    outline: none;
+  }
+  .nota,
+  .apoio {
+    color: var(--mu);
+  }
+  .nota {
+    font-size: 14px;
+  }
+  .passos {
+    padding-bottom: 72px;
+  }
+  .coluna {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .topo {
+    background: var(--capa);
+    color: var(--capa-txt);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 20px;
+    padding: 8px 20px;
+  }
+  .topo :focus-visible,
+  .capa > :focus-visible {
+    outline-color: var(--capa-tit);
+  }
+  .marca {
+    margin-right: auto;
+    padding: 8px 0;
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: -0.02em;
+    color: var(--capa-tit);
+    text-decoration: none;
+  }
+  .topo nav {
+    order: 3;
+    width: 100%;
+  }
+  .menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    font-size: 16px;
+  }
+  .menu a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--capa-txt);
+  }
+  .tema {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.55);
+    color: #1f3a56;
+    cursor: pointer;
+  }
+  :root[data-tema='escuro'] .tema {
+    background: #2b6ca3;
+    color: #ffffff;
+  }
+  @media (min-width: 860px) {
+    .topo nav {
+      order: 0;
+      width: auto;
+    }
+  }
+
+  .capa {
+    background: var(--capa);
+    color: var(--capa-txt);
+    padding: 20px 20px 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-radius: 0 0 40px 40px;
+  }
+  h1 {
+    max-width: 18ch;
+    font-weight: 700;
+    font-size: clamp(34px, 5.6vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: var(--capa-tit);
+    text-wrap: balance;
+  }
+  .sub {
+    max-width: 48ch;
+    margin: 14px 0 26px;
+    font-size: 18px;
+  }
+
+  .guia {
+    width: 100%;
+    max-width: 680px;
+    padding: 22px clamp(16px, 4vw, 32px) 24px;
+    border-radius: 24px;
+    background: var(--sf);
+    color: var(--ink);
+    text-align: left;
+    box-shadow: 0 18px 40px rgb(16 36 58 / 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .progresso {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .seg {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--ln);
+  }
+  .seg.ativo {
+    background: var(--or);
+  }
+  .passo-de {
+    font-size: 14px;
+    color: var(--mu);
+  }
+  .passo {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .passo[hidden] {
+    display: none;
+  }
+  legend {
+    padding: 0;
+    margin-bottom: 14px;
+    font-weight: 600;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--tit);
+  }
+  .opcoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    gap: 8px;
+  }
+  .opcoes-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .opcao {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 8px 14px;
+    border: 2px solid var(--ln);
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .opcao input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .opcao:has(input:checked) {
+    border-color: var(--bl);
+    background: var(--sf2);
+    box-shadow: inset 0 0 0 1px var(--bl);
+    font-weight: 700;
+  }
+  .opcao:has(input:focus-visible) {
+    outline: 3px solid var(--foco);
+    outline-offset: 2px;
+  }
+  .medidas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .campo label,
+  .campo-rotulo {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .campo input {
+    min-height: 52px;
+    padding: 0 14px;
+    border: 2px solid var(--ln);
+    border-radius: 14px;
+    background: var(--sf2);
+    color: var(--ink);
+    font: 400 17px var(--sans);
+  }
+  .campo input::placeholder {
+    color: var(--mu);
+    opacity: 1;
+  }
+  .campo input:focus-visible {
+    border-color: var(--bl);
+  }
+  .area {
+    font-size: 15px;
+    color: var(--mu);
+  }
+  .guia-acoes {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 26px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--bl);
+    color: var(--sf);
+    font: 600 17px var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  :root[data-tema='escuro'] .botao {
+    color: #10243a;
+  }
+  .voltar {
+    min-height: 52px;
+    padding: 0 18px;
+    border: 2px solid var(--ln);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: 500 16px var(--sans);
+    cursor: pointer;
+  }
+  .voltar:disabled {
+    visibility: hidden;
+  }
+  .pronto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .pronto[hidden] {
+    display: none;
+  }
+  .mensagem-texto {
+    padding: 14px 16px;
+    border-radius: 16px 16px 16px 4px;
+    background: var(--sf2);
+    font-weight: 500;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .seg {
+      transition: background-color 0.3s ease;
+    }
+  }
+
+  .obra {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 20px 40px;
+    display: grid;
+    gap: 28px;
+    scroll-margin-top: 8px;
+  }
+  .obra-cabeca {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  @media (min-width: 900px) {
+    .obra {
+      grid-template-columns: 320px 1fr;
+      gap: 56px;
+    }
+    .obra-cabeca {
+      position: sticky;
+      top: 24px;
+      align-self: start;
+    }
+  }
+  .linha {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+  .linha::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--tit);
+  }
+  .linha li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 0 28px 62px;
+  }
+  .no {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 41px;
+    height: 41px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--or);
+    color: #303030;
+    font-weight: 700;
+    border: 4px solid var(--bg);
+  }
+  .quem {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mu);
+  }
+  .linha strong {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--tit);
+  }
+  .linha-texto {
+    color: var(--mu);
+  }
+
+  .faixa-clara {
+    background: var(--sf2);
+    padding: 56px 20px;
+    border-radius: 40px;
+    margin: 0 8px;
+    scroll-margin-top: 8px;
+  }
+  .faixa-clara .coluna {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .servicos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .servicos li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--sf);
+    color: var(--tit);
+  }
+  .servicos svg {
+    margin-top: 4px;
+  }
+  .servicos strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .servicos .apoio {
+    font-size: 15px;
+  }
+
+  .duvidas {
+    padding: 56px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-margin-top: 8px;
+  }
+  .duvidas h2 {
+    margin-bottom: 8px;
+  }
+  details {
+    border: 2px solid var(--ln);
+    border-radius: 16px;
+  }
+  summary {
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font-size: 24px;
+    line-height: 1;
+    color: var(--link);
+  }
+  details[open] summary::after {
+    content: '−';
+  }
+  details p {
+    padding: 0 16px 16px;
+    color: var(--mu);
+  }
+
+  .contato {
+    background: #2e4d6c;
+    color: #ffffff;
+    padding: 48px 20px;
+    margin: 0 8px;
+    border-radius: 40px;
+    scroll-margin-top: 8px;
+  }
+  :root[data-tema='escuro'] .contato {
+    background: #172b40;
+  }
+  .contato h2 {
+    color: #ffffff;
+    margin-bottom: 18px;
+  }
+  .contato :focus-visible {
+    outline-color: #fe8500;
+  }
+  .contato dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 14px 24px;
+  }
+  .contato dt {
+    font-size: 14px;
+    color: #d3e3f0;
+  }
+  .contato dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .contato a {
+    color: #ffffff;
+    display: inline-block;
+    padding: 4px 0;
+  }
+
+  .rodape {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 20px;
+    font-size: 14px;
+    color: var(--mu);
+  }
+  .rodape a {
+    color: var(--mu);
+    display: inline-block;
+    padding: 6px 0;
+  }
+  .barra {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--bg);
+    box-shadow: 0 -6px 20px rgb(16 36 58 / 0.12);
+  }
+  .barra a {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--ln);
+    color: var(--ink);
+  }
+  .barra a:first-child {
+    background: var(--bl);
+    border-color: var(--bl);
+    color: var(--sf);
+  }
+  :root[data-tema='escuro'] .barra a:first-child {
+    color: #10243a;
+  }
+  @media (min-width: 860px) {
+    .barra {
+      display: none;
+    }
+    .passos {
+      padding-bottom: 0;
+    }
+  }
+</style>

@@ -17,8 +17,10 @@ interface Props {
   corEscura: string;
   // Fontes para pré-carregar: evita que o título mude de tamanho quando a fonte chega.
   fontes?: string[];
+  // Quando a proposta tem vários modelos: posição deste e links para o índice e os vizinhos.
+  modelo?: { n: number; total: number; indice: string; anterior?: string; proximo?: string };
 }
-const { titulo, descricao, empresa, corClara, corEscura, fontes = [] } = Astro.props;
+const { titulo, descricao, empresa, corClara, corEscura, fontes = [], modelo } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
@@ -58,6 +60,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         Fotos, textos de exemplo e WhatsApp a confirmar com a empresa.
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </p>
+      {
+        modelo && (
+          <nav class="p-modelos" aria-label="Modelos da proposta">
+            <span>
+              Modelo {modelo.n} de {modelo.total}
+            </span>
+            {modelo.anterior && <a href={modelo.anterior}>Anterior</a>}
+            <a href={modelo.indice}>Ver os {modelo.total} modelos</a>
+            {modelo.proximo && <a href={modelo.proximo}>Próximo</a>}
+          </nav>
+        )
+      }
     </aside>
     <slot />
     <p class="p-aviso" id="p-aviso" role="status" aria-live="polite"></p>
@@ -149,6 +163,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     text-underline-offset: 2px;
     display: inline-block;
     padding: 4px 2px;
+  }
+  .p-modelos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0 18px;
+    margin-top: 2px;
+    font-weight: 600;
   }
   .p-aviso {
     position: fixed;

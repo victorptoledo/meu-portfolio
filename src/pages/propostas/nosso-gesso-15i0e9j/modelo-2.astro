@@ -1,11 +1,11 @@
 ---
 // Proposta de conceito para a Nosso Gesso (forro, sanca, drywall e loja de material na
-// Água Rasa, São Paulo): conceito B, "Prancha". O site inteiro é uma folha de projeto:
-// planta com cotas na capa, perfis de teto em corte, obras com legenda, loja como lista
+// Água Rasa, São Paulo): modelo 2 de 5, "Prancha" (era o conceito B). O site inteiro é
+// uma folha de projeto: planta com cotas na capa, perfis de teto em corte, obras com legenda, loja como lista
 // de material e um pedido de orçamento que monta a mensagem com as medidas.
 //
-// Endereço não listado (código aleatório no nome), noindex, fora do sitemap e sem link a
-// partir do portfólio. Para tirar do ar: apagar este arquivo e mergear (veja o README).
+// Endereço não listado (código aleatório na pasta), noindex, fora do sitemap e sem link a
+// partir do portfólio. Para tirar do ar: apagar a pasta e mergear (veja o README).
 //
 // Regras do conteúdo: só dados públicos da empresa (nome, serviços, categorias da loja,
 // endereço, telefone fixo e e-mail, conferidos no site deles em 2026-12-17). Sem logo, sem
@@ -13,19 +13,9 @@
 // O WhatsApp da empresa fica "a confirmar": o site atual mostra dois celulares diferentes.
 import '@fontsource-variable/archivo/standard.css';
 import '@fontsource-variable/red-hat-mono/wght.css';
-import Proposta from '../../layouts/Proposta.astro';
+import Proposta from '../../../layouts/Proposta.astro';
+import { EMPRESA, AVISO_WHATS, navModelo } from './_dados';
 import fonteTitulo from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
-
-const EMPRESA = {
-  nome: 'Nosso Gesso',
-  endereco: 'Av. Sapopemba, 129, Água Rasa, São Paulo',
-  telefone: '(11) 2028-1260',
-  telefoneLink: 'tel:+551120281260',
-  email: 'nossogesso@gmail.com',
-};
-
-const AVISO_WHATS =
-  'Proposta de conceito: no site de verdade, este botão abre o WhatsApp da Nosso Gesso com a mensagem pronta. O número ainda será confirmado com a empresa, então nada é enviado daqui.';
 
 // Perfis em corte (viewBox 0 0 400 200). base = laje e paredes (cinza), d = o gesso (traço
 // principal), luz = luz ou spots (laranja). Desenhos ilustrativos, sem escala.
@@ -132,12 +122,13 @@ const servicosForm = perfis.map((p) => p.nome).concat(['Material da loja']);
 ---
 
 <Proposta
-  titulo="Nosso Gesso: proposta de site, conceito Prancha"
+  titulo="Nosso Gesso: proposta de site, modelo 2 (Prancha)"
   descricao="Proposta de conceito de site para a Nosso Gesso, criada por Victor Toledo. Não é o site oficial da empresa."
   empresa="Nosso Gesso"
   corClara="#65ccf7"
   corEscura="#142538"
   fontes={[fonteTitulo]}
+  modelo={navModelo(2)}
 >
   <div class="prancha">
     <div class="folha">
@@ -359,7 +350,7 @@ const servicosForm = perfis.map((p) => p.nome).concat(['Material da loja']);
     </div>
 
     <footer class="rodape">
-      <p>Conceito B, Prancha. Proposta de Victor Toledo, dezembro de 2026. Página fora do Google.</p>
+      <p>Modelo 2, Prancha. Proposta de Victor Toledo, dezembro de 2026. Página fora do Google.</p>
       <p><a href="https://victorptoledo.dev/">victorptoledo.dev</a> · <a href="mailto:contato@victorptoledo.dev">contato@victorptoledo.dev</a></p>
     </footer>
 
