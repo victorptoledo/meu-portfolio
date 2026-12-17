@@ -54,7 +54,7 @@ export const MODELOS: ModeloProposta[] = [
     nome: 'Balcão',
     ideia: 'A página abre com duas portas: quem vai reformar e quem é gesseiro. Cada um segue para o seu balcão.',
     paraQuem: 'Separar logo de cara o cliente da obra do cliente da loja.',
-    fontes: 'Bricolage Grotesque e Atkinson Hyperlegible',
+    fontes: 'Bricolage Grotesque e Atkinson Hyperlegible Next',
   },
   {
     n: 2,
