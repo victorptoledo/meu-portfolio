@@ -135,8 +135,8 @@ const servicosForm = perfis.map((p) => p.nome).concat(['Material da loja']);
   titulo="Nosso Gesso: proposta de site, conceito Prancha"
   descricao="Proposta de conceito de site para a Nosso Gesso, criada por Victor Toledo. Não é o site oficial da empresa."
   empresa="Nosso Gesso"
-  corClara="#f7f8f5"
-  corEscura="#0d2350"
+  corClara="#65ccf7"
+  corEscura="#142538"
   fontes={[fonteTitulo]}
 >
   <div class="prancha">
@@ -456,47 +456,64 @@ const servicosForm = perfis.map((p) => p.nome).concat(['Material da loja']);
 </Proposta>
 
 <style is:global>
+  /* Paleta do site atual da Nosso Gesso (medida em 2026-12-16): azul-marinho do topo #2e4d6c,
+     azul da faixa do menu e dos títulos #2b6ca3, azul-claro do fundo #65ccf7, laranja do logo
+     e das bordas #fe8500, texto #303030. Ajustes só para contraste AA: laranja mais escuro da
+     própria paleta deles (#c26600) onde a cor precisa de 3:1 (foco), e no tema escuro o
+     azul-claro vira o botão. */
   :root {
-    --bg: #f7f8f5;
-    --sf: #ffffff;
-    --ink: #0f1a2e;
-    --mu: #465068;
-    --ln: #c9d0dc;
-    --gr: rgb(29 63 158 / 0.07);
-    --bl: #1d3f9e;
+    --page: #65ccf7;
+    --bg: #ffffff;
+    --sf: #eef8fe;
+    --ink: #2e4d6c;
+    --txt: #303030;
+    --mu: #56606a;
+    --ln: #c3dbea;
+    --gr: rgb(43 108 163 / 0.07);
+    --bl: #2b6ca3;
     --btx: #ffffff;
-    --or: #b85a08;
-    --link: #1d3f9e;
-    --hach: rgb(15 26 46 / 0.08);
-    --faixa-fundo: #0f1a2e;
+    --or: #fe8500;
+    --foco: #c26600;
+    --link: #2b6ca3;
+    --hach: rgb(43 108 163 / 0.1);
+    --topo: #2e4d6c;
+    --topo-txt: #ffffff;
+    --topo-mu: #c9dcec;
+    --topo-foco: #fe8500;
+    --rodape: #10243a;
+    --faixa-fundo: #303030;
     --faixa-texto: #ffffff;
     --mono: 'Red Hat Mono Variable', ui-monospace, monospace;
     --sans: 'Archivo Variable', system-ui, sans-serif;
     color-scheme: light;
   }
   :root[data-tema='escuro'] {
-    --bg: #0d2350;
-    --sf: #112b60;
-    --ink: #eef3ff;
-    --mu: #b9c6e4;
-    --ln: #3b5590;
-    --gr: rgb(255 255 255 / 0.06);
-    --bl: #eef3ff;
-    --btx: #0d2350;
-    --or: #ffad5c;
-    --link: #ffffff;
+    --page: #142538;
+    --bg: #1c324b;
+    --sf: #233d5a;
+    --ink: #eef6fc;
+    --txt: #dfe9f2;
+    --mu: #b3c6d6;
+    --ln: #3d5d7e;
+    --gr: rgb(101 204 247 / 0.06);
+    --bl: #65ccf7;
+    --btx: #10243a;
+    --or: #fe8500;
+    --foco: #fe8500;
+    --link: #8fdcff;
     --hach: rgb(255 255 255 / 0.07);
-    --faixa-fundo: #eef3ff;
-    --faixa-texto: #0d2350;
+    --topo: #2b6ca3;
+    --topo-txt: #ffffff;
+    --topo-mu: #dceaf5;
+    --topo-foco: #ffffff;
+    --rodape: #b3c6d6;
+    --faixa-fundo: #65ccf7;
+    --faixa-texto: #10243a;
     color-scheme: dark;
   }
   body {
-    background-color: var(--bg);
-    background-image:
-      linear-gradient(var(--gr) 1px, transparent 1px),
-      linear-gradient(90deg, var(--gr) 1px, transparent 1px);
-    background-size: 24px 24px;
-    color: var(--ink);
+    background-color: var(--page);
+    color: var(--txt);
     font: 400 17px/1.55 var(--sans);
   }
   h1,
@@ -511,7 +528,7 @@ const servicosForm = perfis.map((p) => p.nome).concat(['Material da loja']);
     text-underline-offset: 3px;
   }
   :focus-visible {
-    outline: 3px solid var(--or);
+    outline: 3px solid var(--foco);
     outline-offset: 3px;
   }
   main:focus {
@@ -549,7 +566,16 @@ const servicosForm = perfis.map((p) => p.nome).concat(['Material da loja']);
     max-width: 1240px;
     margin: 0 auto;
     border: 2px solid var(--ink);
-    background: color-mix(in srgb, var(--bg) 70%, transparent);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--gr) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gr) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--ink);
   }
   .topo {
     display: flex;
@@ -558,6 +584,11 @@ const servicosForm = perfis.map((p) => p.nome).concat(['Material da loja']);
     gap: 4px 16px;
     padding: 8px 12px 8px 16px;
     border-bottom: 2px solid var(--ink);
+    background: var(--topo);
+    color: var(--topo-txt);
+  }
+  .topo :focus-visible {
+    outline-color: var(--topo-foco);
   }
   .marca {
     font-weight: 800;
@@ -565,7 +596,7 @@ const servicosForm = perfis.map((p) => p.nome).concat(['Material da loja']);
     font-size: 26px;
     letter-spacing: 0.01em;
     text-transform: uppercase;
-    color: var(--ink);
+    color: var(--topo-txt);
     text-decoration: none;
     padding: 6px 0;
     margin-right: auto;
@@ -590,23 +621,23 @@ const servicosForm = perfis.map((p) => p.nome).concat(['Material da loja']);
     align-items: center;
     gap: 6px;
     min-height: 44px;
-    color: var(--ink);
+    color: var(--topo-txt);
     text-decoration: none;
   }
   .menu a:hover {
     text-decoration: underline;
   }
   .menu .num {
-    color: var(--mu);
+    color: var(--topo-mu);
   }
   .tema {
     width: 44px;
     height: 44px;
     display: grid;
     place-items: center;
-    border: 2px solid var(--ink);
+    border: 2px solid var(--topo-txt);
     background: transparent;
-    color: var(--ink);
+    color: var(--topo-txt);
     cursor: pointer;
   }
   @media (min-width: 900px) {
@@ -812,8 +843,8 @@ const servicosForm = perfis.map((p) => p.nome).concat(['Material da loja']);
     background: var(--hach);
   }
   .perfil[aria-pressed='true'] {
-    background: var(--ink);
-    color: var(--bg);
+    background: var(--topo);
+    color: var(--topo-txt);
   }
   .perfil-quadro {
     display: grid;
@@ -1143,13 +1174,13 @@ const servicosForm = perfis.map((p) => p.nome).concat(['Material da loja']);
     gap: 4px 20px;
     font-family: var(--mono);
     font-size: 14px;
-    color: var(--mu);
+    color: var(--rodape);
   }
   .rodape p {
     margin: 0;
   }
   .rodape a {
-    color: var(--ink);
+    color: var(--rodape);
     display: inline-block;
     padding: 6px 0;
   }
