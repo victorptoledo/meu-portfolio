@@ -5,13 +5,13 @@
 // orçamento e onde fica a loja. Cantos redondos, botões em pílula assimétrica.
 // Regras do conteúdo e como tirar do ar: veja _dados.ts.
 import '@fontsource-variable/bricolage-grotesque/wght.css';
-import '@fontsource/atkinson-hyperlegible/400.css';
-import '@fontsource/atkinson-hyperlegible/700.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import Proposta from '../../../layouts/Proposta.astro';
 import { EMPRESA, AVISO_WHATS, SERVICOS, LOJA, navModelo } from './_dados';
 import fonteTitulo from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
-import fonteTexto from '@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2?url';
-import fonteNegrito from '@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2?url';
+// Atkinson em fonte variável: um arquivo só para o normal e o negrito (menos um pedido
+// no carregamento do que as duas fontes fixas).
+import fonteTexto from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
 
 // Ambientes do filtro do balcão da reforma: o que costuma ir em cada um (texto da proposta).
 const ambientes = [
@@ -38,7 +38,7 @@ const opcoes = SERVICOS.map((s) => s.nome).concat(['Comprar material']);
   empresa="Nosso Gesso"
   corClara="#eef7fd"
   corEscura="#0f1d2b"
-  fontes={[fonteTitulo, fonteTexto, fonteNegrito]}
+  fontes={[fonteTitulo, fonteTexto]}
   modelo={navModelo(1)}
 >
   <div class="balcao-site">
@@ -258,7 +258,7 @@ const opcoes = SERVICOS.map((s) => s.nome).concat(['Comprar material']);
     --link: #2b6ca3;
     --vaga: #d6ecf8;
     --vaga2: #b5def4;
-    --sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+    --sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
     --tit-f: 'Bricolage Grotesque Variable', system-ui, sans-serif;
     --faixa-fundo: #2e4d6c;
     --faixa-texto: #ffffff;
