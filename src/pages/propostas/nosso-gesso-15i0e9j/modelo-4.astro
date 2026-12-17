@@ -1,0 +1,859 @@
+---
+// Proposta para a Nosso Gesso, modelo 4 de 5: "Depósito". A loja vem primeiro: busca,
+// categorias, itens com quantidade e uma lista de material que vira mensagem para o
+// WhatsApp. Os serviços de instalação aparecem depois, numa faixa compacta. Grade densa,
+// letra pequena e números tabulares, cara de balcão de depósito.
+// Regras do conteúdo e como tirar do ar: veja _dados.ts.
+import '@fontsource-variable/public-sans/wght.css';
+import Proposta from '../../../layouts/Proposta.astro';
+import { EMPRESA, AVISO_WHATS, SERVICOS, LOJA, navModelo } from './_dados';
+import fonte from '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url';
+
+const itens = LOJA.flatMap((c) => c.itens.map((nome) => ({ nome, cat: c.nome })));
+const slug = (t: string) =>
+  t
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-');
+---
+
+<Proposta
+  titulo="Nosso Gesso: proposta de site, modelo 4 (Depósito)"
+  descricao="Proposta de conceito de site para a Nosso Gesso, criada por Victor Toledo. Não é o site oficial da empresa."
+  empresa="Nosso Gesso"
+  corClara="#2e4d6c"
+  corEscura="#0e1a26"
+  fontes={[fonte]}
+  modelo={navModelo(4)}
+>
+  <div class="deposito">
+    <header class="topo">
+      <div class="topo-linha">
+        <a class="marca" href="#conteudo">Nosso Gesso <span>loja e instalação</span></a>
+        <a class="lista-atalho" href="#lista">Minha lista <span class="contador" data-contador>0</span></a>
+        <button class="tema" type="button" data-botao-tema aria-pressed="false" aria-label="Modo escuro">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"></path></svg>
+        </button>
+      </div>
+      <div class="busca">
+        <label for="busca" class="so-leitor">Buscar material</label>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        <input id="busca" type="search" placeholder="Buscar material: placa, perfil, moldura..." autocomplete="off" />
+      </div>
+    </header>
+
+    <nav class="categorias" aria-label="Categorias da loja">
+      <div class="categorias-lista" role="group" aria-label="Filtrar por categoria">
+        <button type="button" data-cat="" aria-pressed="true">Tudo</button>
+        {LOJA.map((c) => <button type="button" data-cat={c.nome} aria-pressed="false">{c.nome}</button>)}
+      </div>
+    </nav>
+
+    <main id="conteudo" tabindex="-1">
+      <div class="intro">
+        <h1>Material de gesso e drywall na Água Rasa</h1>
+        <p>Monte a lista com as quantidades e mande para a loja. Preço e estoque do dia vêm na resposta.</p>
+      </div>
+
+      <div class="loja">
+        <section class="catalogo" aria-labelledby="t-catalogo">
+          <div class="catalogo-topo">
+            <h2 id="t-catalogo">Catálogo</h2>
+            <p class="contagem" id="contagem" aria-live="polite">{itens.length} itens</p>
+          </div>
+          <ul class="itens">
+            {
+              itens.map((it) => (
+                <li class="item" data-item={it.nome} data-cat={it.cat}>
+                  <span class="item-foto" aria-hidden="true">
+                    <span>foto</span>
+                  </span>
+                  <span class="item-cat">{it.cat}</span>
+                  <h3 class="item-nome">{it.nome}</h3>
+                  <p class="item-preco">Unidade e preço: consultar</p>
+                  <div class="item-acao">
+                    <div class="qtd">
+                      <button type="button" data-menos aria-label={`Diminuir quantidade de ${it.nome}`}>−</button>
+                      <input type="number" inputmode="numeric" min="1" value="1" id={`q-${slug(it.nome)}`} aria-label={`Quantidade de ${it.nome}`} />
+                      <button type="button" data-mais aria-label={`Aumentar quantidade de ${it.nome}`}>+</button>
+                    </div>
+                    <button type="button" class="adicionar" data-adicionar aria-label={`Adicionar ${it.nome} à lista`}>
+                      Adicionar
+                    </button>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="nota">Itens e fotos de exemplo: a lista real, com unidades e marcas, vem da loja.</p>
+        </section>
+
+        <aside id="lista" class="lista" aria-labelledby="t-lista">
+          <h2 id="t-lista">Minha lista</h2>
+          <p class="lista-vazia" id="lista-vazia">Nenhum item ainda. Use "Adicionar" no catálogo.</p>
+          <ul class="lista-itens" id="lista-itens"></ul>
+          <button type="button" class="ver-mensagem" id="ver-mensagem">Ver a mensagem do WhatsApp</button>
+          <div class="mensagem" id="mensagem" hidden>
+            <p class="mensagem-texto" id="mensagem-texto"></p>
+            <p class="nota">Nesta proposta nada é enviado. No site de verdade, o botão abre o WhatsApp da loja (número a confirmar).</p>
+          </div>
+          <dl class="retirada">
+            <div><dt>Retirada</dt><dd>{EMPRESA.enderecoCurto}</dd></div>
+            <div><dt>Entrega</dt><dd>a confirmar</dd></div>
+            <div><dt>Horário</dt><dd>a confirmar</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <section class="servicos" aria-labelledby="t-servicos">
+        <div class="servicos-topo">
+          <h2 id="t-servicos">Também instalamos</h2>
+          <p>Orçamento de instalação pelo WhatsApp, com medidas e fotos do ambiente.</p>
+        </div>
+        <ul class="servicos-lista">
+          {
+            SERVICOS.map((s) => (
+              <li>
+                <strong>{s.nome}</strong>
+                <span>{s.curto}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <a href="#lista" class="pedir" data-exemplo={AVISO_WHATS}>Pedir orçamento de instalação</a>
+      </section>
+
+      <section class="contato" aria-labelledby="t-contato">
+        <h2 id="t-contato">Loja</h2>
+        <dl>
+          <div><dt>Endereço</dt><dd>{EMPRESA.endereco}</dd></div>
+          <div><dt>Telefone</dt><dd><a href={EMPRESA.telefoneLink}>{EMPRESA.telefone}</a></dd></div>
+          <div><dt>WhatsApp</dt><dd>a confirmar com a empresa</dd></div>
+          <div><dt>E-mail</dt><dd><a href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a></dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>Modelo 4, Depósito. Proposta de Victor Toledo, dezembro de 2026. Página fora do Google.</p>
+      <p><a href="https://victorptoledo.dev/">victorptoledo.dev</a> · <a href="mailto:contato@victorptoledo.dev">contato@victorptoledo.dev</a></p>
+    </footer>
+
+    <nav class="barra" aria-label="Atalhos">
+      <a href="#lista">Minha lista <span class="contador" data-contador>0</span></a>
+      <a href={EMPRESA.telefoneLink}>Ligar</a>
+    </nav>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const itens = [...document.querySelectorAll('[data-item]')];
+      const tira = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+      // Filtro por categoria e busca, juntos.
+      let cat = '';
+      const filtra = () => {
+        const q = tira($('busca').value.trim());
+        let n = 0;
+        itens.forEach((li) => {
+          const ok = (!cat || li.dataset.cat === cat) && (!q || tira(li.dataset.item + ' ' + li.dataset.cat).includes(q));
+          li.hidden = !ok;
+          if (ok) n++;
+        });
+        $('contagem').textContent = n === 1 ? '1 item' : `${n} itens`;
+      };
+      const cats = document.querySelectorAll('[data-cat]:not(li)');
+      cats.forEach((b) =>
+        b.addEventListener('click', () => {
+          cat = b.dataset.cat;
+          cats.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          filtra();
+        })
+      );
+      // Buscar procura em todas as categorias.
+      $('busca').addEventListener('input', () => {
+        cat = '';
+        cats.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.cat === '')));
+        filtra();
+      });
+
+      // Lista de material.
+      const lista = new Map();
+      const desenha = () => {
+        const ul = $('lista-itens');
+        ul.textContent = '';
+        let total = 0;
+        lista.forEach((q, nome) => {
+          total += q;
+          const li = document.createElement('li');
+          const t = document.createElement('span');
+          t.textContent = `${q} × ${nome}`;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'tirar';
+          b.textContent = 'Tirar';
+          b.setAttribute('aria-label', `Tirar ${nome} da lista`);
+          b.addEventListener('click', () => {
+            lista.delete(nome);
+            desenha();
+          });
+          li.append(t, b);
+          ul.append(li);
+        });
+        $('lista-vazia').hidden = lista.size > 0;
+        document.querySelectorAll('[data-contador]').forEach((c) => (c.textContent = String(lista.size)));
+        $('mensagem').hidden = true;
+        return total;
+      };
+      itens.forEach((li) => {
+        const campo = li.querySelector('input');
+        const val = () => Math.max(1, parseInt(campo.value, 10) || 1);
+        li.querySelector('[data-menos]').addEventListener('click', () => (campo.value = String(Math.max(1, val() - 1))));
+        li.querySelector('[data-mais]').addEventListener('click', () => (campo.value = String(val() + 1)));
+        li.querySelector('[data-adicionar]').addEventListener('click', () => {
+          lista.set(li.dataset.item, (lista.get(li.dataset.item) || 0) + val());
+          desenha();
+          window.propostaAviso(`${li.dataset.item} na lista (${lista.get(li.dataset.item)}).`);
+        });
+      });
+      $('ver-mensagem').addEventListener('click', () => {
+        const linhas = [...lista].map(([nome, q]) => `${q} × ${nome}`);
+        $('mensagem-texto').textContent = linhas.length
+          ? `Olá, Nosso Gesso! Quero consultar preço e estoque: ${linhas.join('; ')}. Retiro na loja.`
+          : 'Olá, Nosso Gesso! Quero consultar preço de material.';
+        $('mensagem').hidden = false;
+      });
+    })();
+  </script>
+</Proposta>
+
+<style is:global>
+  /* Paleta do site atual da Nosso Gesso: marinho #2e4d6c no topo, azul-claro #65ccf7 na
+     faixa de categorias, azul #2b6ca3 nos links, laranja #fe8500 no botão de adicionar (com
+     texto #303030, 5,4:1), texto #303030. */
+  :root {
+    --bg: #f4f8fb;
+    --sf: #ffffff;
+    --ink: #303030;
+    --tit: #2e4d6c;
+    --mu: #535e69;
+    --ln: #cddbe6;
+    --topo: #2e4d6c;
+    --cat: #65ccf7;
+    --cat-txt: #303030;
+    --cat-on: #2e4d6c;
+    --cat-on-txt: #ffffff;
+    --link: #2b6ca3;
+    --foco: #c26600;
+    --foto: #e4f2fb;
+    --hach: rgb(43 108 163 / 0.14);
+    --sans: 'Public Sans Variable', system-ui, sans-serif;
+    --faixa-fundo: #303030;
+    --faixa-texto: #ffffff;
+    color-scheme: light;
+  }
+  :root[data-tema='escuro'] {
+    --bg: #0e1a26;
+    --sf: #152636;
+    --ink: #e6eef5;
+    --tit: #ffffff;
+    --mu: #a9bccc;
+    --ln: #2c4660;
+    --topo: #10243a;
+    --cat: #1d3a55;
+    --cat-txt: #ffffff;
+    --cat-on: #65ccf7;
+    --cat-on-txt: #10243a;
+    --link: #8fdcff;
+    --foco: #fe8500;
+    --foto: #1d354d;
+    --hach: rgb(101 204 247 / 0.12);
+    --faixa-fundo: #65ccf7;
+    --faixa-texto: #10243a;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.5 var(--sans);
+    font-variant-numeric: tabular-nums;
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  h1,
+  h2 {
+    color: var(--tit);
+    letter-spacing: -0.01em;
+  }
+  a {
+    color: var(--link);
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 2px;
+  }
+  main:focus {
+    outline: none;
+  }
+  .so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .nota {
+    font-size: 14px;
+    color: var(--mu);
+  }
+  .deposito {
+    padding-bottom: 72px;
+  }
+
+  .topo {
+    background: var(--topo);
+    color: #ffffff;
+    padding: 10px 16px 14px;
+    display: grid;
+    gap: 10px;
+  }
+  .topo :focus-visible {
+    outline-color: #fe8500;
+  }
+  .topo-linha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .marca {
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 21px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .marca span {
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #d3e3f0;
+  }
+  .lista-atalho {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #9fc0da;
+    border-radius: 4px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .contador {
+    min-width: 24px;
+    padding: 0 6px;
+    border-radius: 12px;
+    background: #fe8500;
+    color: #303030;
+    font-weight: 800;
+    font-size: 14px;
+    text-align: center;
+  }
+  .tema {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #9fc0da;
+    border-radius: 4px;
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .busca {
+    position: relative;
+    max-width: 760px;
+  }
+  .busca svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #535e69;
+  }
+  .busca input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 12px 0 42px;
+    border: 0;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #303030;
+    font: 400 16px var(--sans);
+  }
+  .busca input::placeholder {
+    color: #5d6772;
+    opacity: 1;
+  }
+  @media (min-width: 900px) {
+    .topo {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      padding: 12px 24px;
+      gap: 24px;
+    }
+    .topo-linha {
+      display: contents;
+    }
+    .marca {
+      order: 0;
+    }
+    .busca {
+      order: 1;
+      width: 100%;
+    }
+    .lista-atalho {
+      order: 2;
+    }
+    .tema {
+      order: 3;
+    }
+    .topo {
+      grid-template-columns: auto 1fr auto auto;
+    }
+  }
+
+  .categorias {
+    background: var(--cat);
+    overflow-x: auto;
+  }
+  .categorias-lista {
+    display: flex;
+    gap: 4px;
+    padding: 6px 12px;
+    width: max-content;
+  }
+  .categorias button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--cat-txt);
+    font: 600 16px var(--sans);
+    cursor: pointer;
+  }
+  .categorias button[aria-pressed='true'] {
+    background: var(--cat-on);
+    color: var(--cat-on-txt);
+  }
+  .categorias :focus-visible {
+    outline-color: #303030;
+  }
+  :root[data-tema='escuro'] .categorias :focus-visible {
+    outline-color: #fe8500;
+  }
+
+  .intro {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 22px 16px 8px;
+    display: grid;
+    gap: 4px;
+  }
+  h1 {
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.15;
+    font-weight: 800;
+  }
+  .intro p {
+    color: var(--mu);
+  }
+  .loja {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 12px 16px 32px;
+    display: grid;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (min-width: 1000px) {
+    .loja {
+      grid-template-columns: 1fr 320px;
+    }
+    .lista {
+      position: sticky;
+      top: 12px;
+    }
+  }
+  .catalogo {
+    display: grid;
+    gap: 10px;
+  }
+  .catalogo-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--tit);
+  }
+  .catalogo h2,
+  .lista h2 {
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .contagem {
+    color: var(--mu);
+    font-size: 14px;
+  }
+  .itens {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+    gap: 8px;
+  }
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+    border: 1px solid var(--ln);
+    border-radius: 4px;
+    background: var(--sf);
+  }
+  .item[hidden] {
+    display: none;
+  }
+  .item-foto {
+    aspect-ratio: 16 / 9;
+    display: grid;
+    place-items: center;
+    margin-bottom: 4px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(135deg, transparent 0 8px, var(--hach) 8px 10px), var(--foto);
+    font-size: 13px;
+    color: var(--mu);
+  }
+  .item-foto span {
+    background: var(--sf);
+    padding: 0 6px;
+  }
+  .item-cat {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--mu);
+  }
+  .item-nome {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .item-preco {
+    font-size: 14px;
+    color: var(--mu);
+  }
+  .item-acao {
+    display: flex;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .qtd {
+    display: flex;
+    border: 1px solid var(--mu);
+    border-radius: 4px;
+  }
+  .qtd button {
+    width: 36px;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 700 18px var(--sans);
+    cursor: pointer;
+  }
+  .qtd input {
+    width: 44px;
+    border: 0;
+    border-inline: 1px solid var(--ln);
+    background: transparent;
+    color: var(--ink);
+    text-align: center;
+    font: 600 16px var(--sans);
+    -moz-appearance: textfield;
+  }
+  .qtd input::-webkit-inner-spin-button,
+  .qtd input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .adicionar {
+    flex: 1;
+    min-height: 44px;
+    border: 0;
+    border-radius: 4px;
+    background: #fe8500;
+    color: #303030;
+    font: 700 15px var(--sans);
+    cursor: pointer;
+  }
+  .adicionar:hover {
+    background: #ff9a2e;
+  }
+  /* No celular cada item vira uma linha: foto pequena à esquerda, ações embaixo. */
+  @media (max-width: 599px) {
+    .item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      column-gap: 12px;
+      row-gap: 2px;
+    }
+    .item-foto {
+      grid-row: span 3;
+      aspect-ratio: 1;
+      margin: 0;
+    }
+    .item-acao {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .lista {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border: 2px solid var(--tit);
+    border-radius: 4px;
+    background: var(--sf);
+    scroll-margin-top: 8px;
+  }
+  .lista-vazia {
+    color: var(--mu);
+    font-size: 15px;
+  }
+  .lista-vazia[hidden] {
+    display: none;
+  }
+  .lista-itens {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .lista-itens li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--ln);
+    font-weight: 600;
+  }
+  .tirar {
+    min-height: 40px;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    color: var(--link);
+    font: 600 14px var(--sans);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .ver-mensagem {
+    min-height: 48px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--tit);
+    color: var(--sf);
+    font: 700 16px var(--sans);
+    cursor: pointer;
+  }
+  .mensagem {
+    display: grid;
+    gap: 6px;
+    padding: 10px;
+    background: var(--bg);
+    border-radius: 4px;
+  }
+  .mensagem[hidden] {
+    display: none;
+  }
+  .mensagem-texto {
+    font-weight: 600;
+  }
+  .retirada {
+    margin: 0;
+    display: grid;
+    gap: 2px;
+    font-size: 14px;
+  }
+  .retirada div {
+    display: flex;
+    gap: 8px;
+  }
+  .retirada dt {
+    font-weight: 700;
+    min-width: 72px;
+  }
+  .retirada dd {
+    margin: 0;
+    color: var(--mu);
+  }
+
+  .servicos {
+    background: var(--sf);
+    border-top: 1px solid var(--ln);
+    border-bottom: 1px solid var(--ln);
+    padding: 28px 16px;
+  }
+  .servicos > * {
+    max-width: 1320px;
+    margin-inline: auto;
+  }
+  .servicos-topo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 24px;
+    margin-bottom: 14px;
+  }
+  .servicos h2 {
+    font-size: 24px;
+    font-weight: 800;
+  }
+  .servicos-topo p {
+    color: var(--mu);
+  }
+  .servicos-lista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 0 24px;
+  }
+  .servicos-lista li {
+    display: grid;
+    padding: 10px 0;
+    border-top: 1px solid var(--ln);
+  }
+  .servicos-lista span {
+    color: var(--mu);
+    font-size: 15px;
+  }
+  .pedir {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 12px;
+    font-weight: 700;
+  }
+
+  .contato {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 28px 16px;
+  }
+  .contato h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .contato dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 10px 24px;
+  }
+  .contato dt {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--mu);
+  }
+  .contato dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .contato a {
+    display: inline-block;
+    padding: 4px 0;
+  }
+
+  .rodape {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 16px;
+    border-top: 1px solid var(--ln);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 20px;
+    font-size: 14px;
+    color: var(--mu);
+  }
+  .rodape a {
+    color: var(--mu);
+    display: inline-block;
+    padding: 6px 0;
+  }
+  .barra {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--topo);
+  }
+  .barra a {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #ffffff;
+    border: 1px solid #9fc0da;
+  }
+  .barra :focus-visible {
+    outline-color: #fe8500;
+  }
+  @media (min-width: 1000px) {
+    .barra {
+      display: none;
+    }
+    .deposito {
+      padding-bottom: 0;
+    }
+  }
+</style>

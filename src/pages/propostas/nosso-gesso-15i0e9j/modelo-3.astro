@@ -1,0 +1,702 @@
+---
+// Proposta para a Nosso Gesso, modelo 3 de 5: "Vitrine". Foto grande de antes e depois
+// com um comparador que se arrasta, título enorme, lista gigante de ambientes, mosaico de
+// obras, prateleiras que deslizam e uma faixa laranja de contato. Cantos retos, pouca
+// explicação, a foto manda. Regras do conteúdo e como tirar do ar: veja _dados.ts.
+import '@fontsource/anton/400.css';
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow/700.css';
+import Proposta from '../../../layouts/Proposta.astro';
+import { EMPRESA, AVISO_WHATS, LOJA, navModelo } from './_dados';
+import fonteTitulo from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
+import fonteTexto from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+
+const ambientes = [
+  { nome: 'Sala', serv: 'sanca aberta, forro, moldura' },
+  { nome: 'Quarto', serv: 'sanca, forro com spots' },
+  { nome: 'Cozinha', serv: 'forro, sanca fechada' },
+  { nome: 'Banheiro', serv: 'forro rebaixado' },
+  { nome: 'Comércio', serv: 'forro e divisória drywall' },
+  { nome: 'Escritório', serv: 'divisória drywall, forro' },
+];
+
+const obras = [
+  { classe: 'm1', rotulo: 'Sanca aberta · [bairro]' },
+  { classe: 'm2', rotulo: 'Painel 3D · [bairro]' },
+  { classe: 'm3', rotulo: 'Moldura · [bairro]' },
+  { classe: 'm4', rotulo: 'Drywall · [bairro]' },
+  { classe: 'm5', rotulo: 'Forro em comércio · [bairro]' },
+  { classe: 'm6', rotulo: 'Sanca fechada · [bairro]' },
+];
+---
+
+<Proposta
+  titulo="Nosso Gesso: proposta de site, modelo 3 (Vitrine)"
+  descricao="Proposta de conceito de site para a Nosso Gesso, criada por Victor Toledo. Não é o site oficial da empresa."
+  empresa="Nosso Gesso"
+  corClara="#ffffff"
+  corEscura="#0b1520"
+  fontes={[fonteTitulo, fonteTexto]}
+  modelo={navModelo(3)}
+>
+  <div class="vitrine">
+    <header class="topo">
+      <a class="marca" href="#conteudo">Nosso Gesso</a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="#ambientes">Ambientes</a></li>
+          <li><a href="#obras">Obras</a></li>
+          <li><a href="#loja">Loja</a></li>
+          <li><a href="#fale">Orçamento</a></li>
+        </ul>
+      </nav>
+      <button class="tema" type="button" data-botao-tema aria-pressed="false" aria-label="Modo escuro">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"></path></svg>
+      </button>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <section class="capa" aria-labelledby="t-capa">
+        <div class="comparador" style="--pos: 50%">
+          <div class="painel antes" aria-hidden="true">
+            <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><path d="M0 120 H800 M0 120 V500 M800 120 V500" class="linha-antes" stroke-width="6" fill="none"></path><circle cx="400" cy="150" r="10" class="lamp-antes"></circle><path d="M400 120 V140" class="linha-antes" stroke-width="3"></path></svg>
+            <span class="painel-rotulo">Antes: foto da obra</span>
+          </div>
+          <div class="painel depois" aria-hidden="true">
+            <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><path d="M0 120 H800" class="linha-depois" stroke-width="6"></path><path d="M0 220 H170 V180 M800 220 H630 V180" class="linha-depois" stroke-width="6" fill="none"></path><path d="M160 170 Q190 120 260 108 M640 170 Q610 120 540 108" stroke="#fe8500" stroke-width="7" fill="none" stroke-linecap="round"></path><path d="M300 220 V236 M400 220 V236 M500 220 V236" stroke="#fe8500" stroke-width="7" stroke-linecap="round"></path></svg>
+            <span class="painel-rotulo">Depois: mesma vista</span>
+          </div>
+          <div class="divisa" aria-hidden="true"></div>
+          <div class="alca" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#303030" stroke-width="2.4"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg>
+          </div>
+          <label for="corte" class="so-leitor">Comparar antes e depois</label>
+          <input id="corte" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="capa-texto">
+          <h1 id="t-capa">Antes<span class="barra-h1">/</span>depois</h1>
+          <div class="capa-linha">
+            <p class="sub">Forro, sanca, molduras e drywall em São Paulo. Arraste a foto e veja o que muda num teto.</p>
+            <a class="botao" href="#fale">Quero um orçamento</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="ambientes" class="secao" aria-labelledby="t-amb">
+        <h2 id="t-amb" class="rotulo">Comece pelo ambiente</h2>
+        <ul class="ambientes">
+          {
+            ambientes.map((a) => (
+              <li>
+                <a class="amb" href="#obras">
+                  <span class="amb-nome">{a.nome}</span>
+                  <span class="amb-serv">{a.serv}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="obras" class="secao" aria-labelledby="t-obras">
+        <div class="cabeca">
+          <h2 id="t-obras" class="grande">Obras</h2>
+          <p class="apoio">Espaços para as fotos reais. Cada foto leva serviço, bairro e ano, informados pela empresa.</p>
+        </div>
+        <ul class="mosaico" aria-label="Espaços para fotos de obras">
+          {obras.map((o) => <li class={`vaga ${o.classe}`}><span>{o.rotulo}</span></li>)}
+        </ul>
+      </section>
+
+      <section class="secao fatos" aria-label="Por que pedir aqui">
+        <ul>
+          <li><span class="fato">Loja de portas abertas</span><span class="apoio">Na {EMPRESA.enderecoCurto}. Dá para ir ver o material e conversar.</span></li>
+          <li><span class="fato">Serviço e material juntos</span><span class="apoio">Quem instala e quem vende estão no mesmo endereço.</span></li>
+          <li><span class="fato">Avaliações reais</span><span class="apoio">Espaço para as notas do perfil da empresa no Google, se ela quiser mostrar.</span></li>
+        </ul>
+      </section>
+
+      <section id="loja" class="secao" aria-labelledby="t-loja">
+        <div class="cabeca">
+          <h2 id="t-loja" class="grande">Loja do gesseiro</h2>
+          <p class="apoio">Deslize as prateleiras. Preço e estoque pelo WhatsApp. Itens de exemplo.</p>
+        </div>
+        <ul class="prateleiras">
+          {
+            LOJA.map((c) => (
+              <li>
+                <a href="#fale" class="prat">
+                  <span class="prat-desenho" aria-hidden="true" />
+                  <span class="prat-nome">{c.nome}</span>
+                  <span class="prat-itens">{c.itens.join(', ')}</span>
+                  <span class="prat-acao">Consultar preço</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="fale" class="fale" aria-labelledby="t-fale">
+        <h2 id="t-fale">Mande a foto do seu teto.</h2>
+        <p class="fale-texto">Pelo WhatsApp, com o bairro e a medida aproximada. A resposta vem com o próximo passo.</p>
+        <div class="fale-acoes">
+          <a href="#fale" class="fale-whats" data-exemplo={AVISO_WHATS}>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12Z"></path></svg>
+            WhatsApp (a confirmar)
+          </a>
+          <a href={EMPRESA.telefoneLink} class="fale-tel">{EMPRESA.telefone}</a>
+        </div>
+        <p class="fale-dados">{EMPRESA.endereco} · <a href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a></p>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>Modelo 3, Vitrine. Proposta de Victor Toledo, dezembro de 2026. Página fora do Google.</p>
+      <p><a href="https://victorptoledo.dev/">victorptoledo.dev</a> · <a href="mailto:contato@victorptoledo.dev">contato@victorptoledo.dev</a></p>
+    </footer>
+
+    <nav class="barra" aria-label="Contato rápido">
+      <a href="#obras">Ver obras</a>
+      <a href="#fale" class="barra-whats" data-exemplo={AVISO_WHATS}>WhatsApp</a>
+    </nav>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const comp = document.querySelector('.comparador');
+      const corte = document.getElementById('corte');
+      const move = () => comp.style.setProperty('--pos', `${corte.value}%`);
+      corte.addEventListener('input', move);
+    })();
+  </script>
+</Proposta>
+
+<style is:global>
+  /* Paleta do site atual da Nosso Gesso: marinho #2e4d6c, azul #2b6ca3, azul-claro #65ccf7,
+     laranja #fe8500, texto #303030. Laranja só com texto escuro. */
+  :root {
+    --bg: #ffffff;
+    --ink: #303030;
+    --tit: #2e4d6c;
+    --mu: #4f5a66;
+    --ln: #2e4d6c;
+    --sl: #e3f3fc;
+    --sl2: #2e4d6c;
+    --or: #fe8500;
+    --foco: #c26600;
+    --link: #2b6ca3;
+    --hach: rgb(43 108 163 / 0.14);
+    --tit-f: 'Anton', Impact, 'Arial Narrow', sans-serif;
+    --sans: 'Barlow', system-ui, sans-serif;
+    --faixa-fundo: #303030;
+    --faixa-texto: #ffffff;
+    color-scheme: light;
+  }
+  :root[data-tema='escuro'] {
+    --bg: #0b1520;
+    --ink: #eef4f9;
+    --tit: #ffffff;
+    --mu: #a9bccc;
+    --ln: #65ccf7;
+    --sl: #182b3e;
+    --sl2: #2b6ca3;
+    --foco: #fe8500;
+    --link: #8fdcff;
+    --hach: rgb(101 204 247 / 0.1);
+    --faixa-fundo: #fe8500;
+    --faixa-texto: #303030;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 18px/1.5 var(--sans);
+  }
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+  a {
+    color: var(--ink);
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
+  }
+  main:focus {
+    outline: none;
+  }
+  .so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .vitrine {
+    padding-bottom: 72px;
+  }
+
+  .topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 22px;
+    padding: 8px 20px;
+  }
+  .marca {
+    font: 400 28px var(--tit-f);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--tit);
+    margin-right: auto;
+    padding: 6px 0;
+  }
+  .topo nav {
+    order: 3;
+    width: 100%;
+  }
+  .menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    font-weight: 600;
+  }
+  .menu a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .tema {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  @media (min-width: 860px) {
+    .topo nav {
+      order: 0;
+      width: auto;
+    }
+  }
+
+  /* Comparador antes/depois: a camada "depois" é recortada pela posição do controle. */
+  .comparador {
+    position: relative;
+    height: clamp(300px, 56vw, 620px);
+    overflow: hidden;
+    background: var(--sl);
+  }
+  .painel {
+    position: absolute;
+    inset: 0;
+  }
+  .painel svg {
+    width: 100%;
+    height: 100%;
+  }
+  .antes {
+    background: repeating-linear-gradient(135deg, transparent 0 14px, var(--hach) 14px 16px), var(--sl);
+  }
+  .linha-antes {
+    stroke: var(--mu);
+  }
+  .lamp-antes {
+    fill: var(--mu);
+  }
+  .depois {
+    background: #2e4d6c;
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .linha-depois {
+    stroke: #65ccf7;
+  }
+  .painel-rotulo {
+    position: absolute;
+    top: 16px;
+    padding: 4px 10px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .antes .painel-rotulo {
+    left: 16px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .depois .painel-rotulo {
+    right: 16px;
+    background: #ffffff;
+    color: #2e4d6c;
+  }
+  .divisa {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 4px;
+    margin-left: -2px;
+    background: var(--or);
+  }
+  .alca {
+    position: absolute;
+    top: 50%;
+    left: var(--pos);
+    width: 54px;
+    height: 54px;
+    margin: -27px 0 0 -27px;
+    border-radius: 50%;
+    background: var(--or);
+    display: grid;
+    place-items: center;
+  }
+  .comparador input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  .comparador:has(input:focus-visible) .alca {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .capa-texto {
+    padding: 0 20px;
+  }
+  h1 {
+    display: inline-block;
+    margin-top: clamp(-70px, -6vw, -28px);
+    position: relative;
+    padding: 6px 16px 0 0;
+    background: var(--bg);
+    font: 400 clamp(54px, 12vw, 168px) / 0.9 var(--tit-f);
+    text-transform: uppercase;
+    color: var(--tit);
+  }
+  .barra-h1 {
+    color: var(--link);
+  }
+  .capa-linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding-top: 18px;
+  }
+  .sub {
+    font-size: clamp(19px, 2vw, 23px);
+    max-width: 38ch;
+  }
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0 26px;
+    background: var(--tit);
+    color: var(--bg);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  .secao {
+    padding: 56px 20px 24px;
+    scroll-margin-top: 8px;
+  }
+  .rotulo {
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mu);
+    margin-bottom: 14px;
+  }
+  .ambientes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ln);
+  }
+  .ambientes li {
+    border-bottom: 2px solid var(--ln);
+  }
+  .amb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 20px;
+    padding: 12px 0;
+    text-decoration: none;
+  }
+  .amb-nome {
+    font: 400 clamp(42px, 7vw, 96px) / 1 var(--tit-f);
+    text-transform: uppercase;
+    color: var(--tit);
+  }
+  .amb-serv {
+    color: var(--mu);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .amb-nome {
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+    .amb:hover .amb-nome {
+      transform: translateX(12px);
+    }
+  }
+
+  .cabeca {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 10px 24px;
+    margin-bottom: 18px;
+  }
+  .grande {
+    font: 400 clamp(44px, 6vw, 84px) / 1 var(--tit-f);
+    text-transform: uppercase;
+    color: var(--tit);
+  }
+  .apoio {
+    color: var(--mu);
+    max-width: 44ch;
+  }
+  .mosaico {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 120px;
+    gap: 6px;
+  }
+  .vaga {
+    display: grid;
+    place-items: end start;
+    padding: 10px;
+    background: repeating-linear-gradient(135deg, transparent 0 14px, var(--hach) 14px 16px), var(--sl);
+  }
+  .vaga span {
+    background: var(--bg);
+    padding: 2px 8px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .m1 {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .m4,
+  .m5,
+  .m6 {
+    grid-column: span 2;
+  }
+  @media (min-width: 860px) {
+    .mosaico {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 170px;
+    }
+    .m2 {
+      grid-row: span 2;
+    }
+    .m4 {
+      grid-column: auto;
+    }
+  }
+
+  .fatos {
+    margin-top: 40px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    border-top: 2px solid var(--ln);
+    border-bottom: 2px solid var(--ln);
+  }
+  .fatos ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 24px;
+  }
+  .fatos li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .fato {
+    font: 400 34px / 1.05 var(--tit-f);
+    text-transform: uppercase;
+    color: var(--tit);
+  }
+
+  .prateleiras {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 10px;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .prateleiras li {
+    flex: 0 0 min(78%, 300px);
+    scroll-snap-align: start;
+  }
+  .prat {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 2px solid var(--ln);
+    text-decoration: none;
+  }
+  .prat-desenho {
+    height: 90px;
+    background: repeating-linear-gradient(0deg, var(--sl2) 0 14px, transparent 14px 18px);
+  }
+  .prat-nome {
+    font: 400 32px / 1 var(--tit-f);
+    text-transform: uppercase;
+    color: var(--tit);
+  }
+  .prat-itens {
+    color: var(--mu);
+    font-size: 16px;
+  }
+  .prat-acao {
+    margin-top: auto;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 860px) {
+    .prateleiras li {
+      flex: 1 1 0;
+    }
+  }
+
+  .fale {
+    margin-top: 48px;
+    padding: clamp(40px, 6vw, 84px) 20px;
+    background: #fe8500;
+    color: #303030;
+    scroll-margin-top: 8px;
+  }
+  .fale :focus-visible {
+    outline-color: #303030;
+  }
+  .fale h2 {
+    font: 400 clamp(50px, 9vw, 132px) / 0.92 var(--tit-f);
+    text-transform: uppercase;
+  }
+  .fale-texto {
+    font-size: 20px;
+    margin: 16px 0 22px;
+    max-width: 44ch;
+  }
+  .fale-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .fale-whats,
+  .fale-tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 58px;
+    padding: 0 26px;
+    font-weight: 700;
+    font-size: 19px;
+    text-decoration: none;
+  }
+  .fale-whats {
+    background: #303030;
+    color: #ffffff;
+  }
+  .fale-tel {
+    border: 2px solid #303030;
+    color: #303030;
+  }
+  .fale-dados {
+    margin-top: 22px;
+    font-weight: 600;
+  }
+  .fale-dados a {
+    color: #303030;
+    display: inline-block;
+    padding: 4px 0;
+  }
+
+  .rodape {
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 20px;
+    font-size: 15px;
+    color: var(--mu);
+  }
+  .rodape a {
+    color: var(--mu);
+    display: inline-block;
+    padding: 6px 0;
+  }
+  .barra {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border-top: 2px solid var(--ln);
+  }
+  .barra a {
+    flex: 1;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .barra .barra-whats {
+    background: var(--tit);
+    border-color: var(--tit);
+    color: var(--bg);
+  }
+  @media (min-width: 860px) {
+    .barra {
+      display: none;
+    }
+    .vitrine {
+      padding-bottom: 0;
+    }
+  }
+</style>

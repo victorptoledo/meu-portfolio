@@ -34,10 +34,10 @@ O Astro confere o cabeçalho no build: se faltar um campo obrigatório, o build 
 
 ## Propostas para clientes (páginas não listadas)
 Exemplos navegáveis feitos para mostrar a um possível cliente, em `src/pages/propostas/`, com a casca `src/layouts/Proposta.astro` (faixa "Proposta de conceito... Não é o site oficial", tema claro/escuro, aviso dos botões de exemplo).
-- Endereço com código aleatório no nome do arquivo (ex.: `nosso-gesso-9uyif5a.astro` vira `/propostas/nosso-gesso-9uyif5a/`), para ninguém achar por tentativa.
+- Endereço com código aleatório no nome do arquivo ou da pasta, para ninguém achar por tentativa. Proposta com vários modelos vira uma pasta: `nosso-gesso-15i0e9j/index.astro` é o índice (`/propostas/nosso-gesso-15i0e9j/`) e `modelo-1.astro` a `modelo-5.astro` são os modelos; arquivos com `_` no começo (`_dados.ts`, `_previas/`) não viram página.
 - Fora do Google: `noindex, nofollow` no HTML e no cabeçalho `X-Robots-Tag` (`public/_headers`), fora do sitemap (filtro no `astro.config.mjs`) e sem link a partir do portfólio. O `robots.txt` não bloqueia a pasta de propósito: bloqueada, o Google não leria o noindex.
 - Só dados públicos da empresa; nada de logo, fotos, textos copiados do site dela, depoimentos ou números inventados. O que falta fica marcado como exemplo ou "a confirmar".
-- **Tirar uma proposta do ar** (se o dono não quiser): apagar o arquivo dela em `src/pages/propostas/` e mergear no `master`. A Cloudflare publica em um ou dois minutos e o endereço passa a dar 404. Para trocar o endereço sem apagar, renomear o arquivo com outro código.
+- **Tirar uma proposta do ar** (se o dono não quiser): apagar o arquivo ou a pasta dela em `src/pages/propostas/` e mergear no `master`. A Cloudflare publica em um ou dois minutos e o endereço passa a dar 404. Para trocar o endereço sem apagar, renomear o arquivo com outro código.
 
 ## Publicação
 O site principal fica na Cloudflare, em https://victorptoledo.dev/ (na raiz, sem subpasta). A Cloudflare acompanha o `master`: cada push roda `npm run build` e `npx wrangler deploy`, que sobe a pasta `dist` conforme o `wrangler.jsonc`. Endereço do site e caminho base saem do `astro.config.mjs` (`SITE_URL` e `BASE_PATH`, padrão `https://victorptoledo.dev` e `/`).
